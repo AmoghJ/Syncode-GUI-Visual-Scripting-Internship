@@ -3,26 +3,30 @@
 #include "glm.hpp"
 #include <string>
 #include "Enum.h"
+#include "RenderElement.h"
 
 class TextRenderer;
 
-class TextLabel {
+class TextLabel : RenderElement {
 	friend class TextRenderer;
 
+private:
+
 	int index;
-	bool update = false;
+
+	std::string text;
+	float fontSize;
 
 public:
 
-	TextLabel(const std::string& _text, float fontSize, BoundingBox bbox, glm::vec2 pos = glm::vec2(0.0f,0.0f), Pivot pivot = Pivot::BOTTOM_LEFT, float zDepth = 0.0f);
+	TextLabel(const std::string& _text, float fontSize, glm::vec2 pos = glm::vec2(0.0f,0.0f), Pivot pivot = Pivot::BOTTOM_LEFT, float zDepth = 0.0f);
 
-	glm::vec2 pos;
-	std::string text;
-	Pivot pivot;
-	float zDepth;
-	BoundingBox box;
-	float fontSize;
 
 	//Calculates font size based on bounding box given
 	void wrapHorizontalInBoundingBox();
+	void setHorizontalWidth(float width);
+	float getTotalWidth();
+
+	void updateText(const std::string& text);
+	void setFontSize(float fontSize);
 };

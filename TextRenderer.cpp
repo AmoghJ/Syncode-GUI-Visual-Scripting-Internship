@@ -125,25 +125,13 @@ TextLabel* TextRenderer::addText(const std::string& text, BoundingBox bbox, floa
     //TODO: Text- Bounding Box Logic and Wrapping
     //TODO: Text- Left and Right Align
 
-    TextLabel* label = new TextLabel(text, fontSize, bbox, pos, pivot, zDepth);
+    TextLabel* label = new TextLabel(text, fontSize, pos, pivot, zDepth);
     label->index = labels.size();
     labels.push_back(label);
 
     const char* txt = label->text.c_str();
 
-    float totalWidth = 0;
-
-    //Calculate total width and skip over spaces (unicode 32)
-    for (int i = 0; i < label->text.length(); i++) {
-        GlyphInfo g1 = TextRenderer::GetInstance()->getGlyphInfo(txt[i]);
-
-        if ((int)txt[i] == 32) {
-            totalWidth += g1.advance * atlasInfo.fontSize * label->fontSize;
-        }
-        else if (g1.size.x != 0 && ((int)txt[i]) != 32) {
-            totalWidth += (g1.size.x + g1.advance) * atlasInfo.fontSize * label->fontSize;
-        }
-    }
+    float totalWidth = label->getTotalWidth();
 
     float offsetX = 0;
 
@@ -294,18 +282,7 @@ void TextRenderer::updateLabel(TextLabel* label) {
    //TODO: Text- Left and Right Align
     const char* txt = label->text.c_str();
 
-    float totalWidth = 0;
-
-    //Calculate total width and skip over spaces (unicode 32)
-    for (int i = 0; i < label->text.length(); i++) {
-        GlyphInfo g1 = TextRenderer::GetInstance()->getGlyphInfo(txt[i]);
-
-        if ((int)txt[i] == 32) {
-            totalWidth += g1.advance * atlasInfo.fontSize * label->fontSize;
-        } else if (g1.size.x != 0 && ((int)txt[i]) != 32) {
-            totalWidth += (g1.advance) * atlasInfo.fontSize * label->fontSize;
-        }
-    }
+    float totalWidth = label->getTotalWidth();
 
     float offsetX = 0;
 

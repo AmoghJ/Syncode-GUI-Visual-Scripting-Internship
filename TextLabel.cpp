@@ -3,17 +3,47 @@
 #include "TextLabel.h"
 #include "TextRenderer.h"
 
-TextLabel::TextLabel(const std::string& _text, float _fontSize, BoundingBox bbox, glm::vec2 _pos, Pivot _pivot, float _zDepth) {
+TextLabel::TextLabel(const std::string& _text, float _fontSize, glm::vec2 _pos, Pivot _pivot, float _zDepth) {
 	text = _text;
 	pos = _pos;
 	pivot = _pivot;
 	zDepth = _zDepth;
-	box = bbox;
     fontSize = _fontSize;
+
+    //TODO: Add pivot functionality
+    box.x0 = pos.x;
+    box.y0 = pos.y;
+
+    float totalWidth = getTotalWidth();
+
+    box.x1 = totalWidth + pos.x;
+
+    //TODO: Height is something else?
+    box.y1 = TextRenderer::GetInstance()->atlasInfo.fontSize;
 }
 
 void TextLabel::wrapHorizontalInBoundingBox() {
 
+    float totalWidth = getTotalWidth();
+
+    float scaleFactor = (box.x1 - box.x0) / totalWidth;
+
+    fontSize *= scaleFactor;
+
+    update = true;
+}
+
+void TextLabel::setHorizontalWidth(float width) {
+
+    box.x1 = box.x0 + width;
+
+    wrapHorizontalInBoundingBox();
+
+    update = true;
+
+}
+
+float TextLabel::getTotalWidth() {
     const char* txt = text.c_str();
 
     float totalWidth = 0;
@@ -30,9 +60,15 @@ void TextLabel::wrapHorizontalInBoundingBox() {
         }
     }
 
-    float scaleFactor = (box.x1 - box.x0) / totalWidth;
+    return totalWidth;
+}
 
-    fontSize *= scaleFactor;
+void TextLabel::updateText(const std::string& str) {
+    text = str;
 
     update = true;
+}
+
+void TextLabel::setFontSize(float _fontSize) {
+    fontSize = _fontSize;
 }

@@ -42,3 +42,11 @@ x64\
 *.pdb
 .vs/GuiBase/v16/.suo
 .vs/GuiBase/v16/Browse.VC.db
+.vs/GuiBase/v16/.suo
+.vs/GuiBase/v16/.suo
+.vs/GuiBase/v16/Browse.VC.db
+*.tlog
+*.idb
+*.pdb
+*.log
+*.pdb

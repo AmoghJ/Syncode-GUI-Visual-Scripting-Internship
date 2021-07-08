@@ -930,6 +930,9 @@
     <ClInclude Include="Enum.h">
       <Filter>src</Filter>
     </ClInclude>
+    <ClInclude Include="RenderElement.h">
+      <Filter>src</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="libs\gl3w\GL\gl3w.c">
@@ -963,6 +966,9 @@
       <Filter>src</Filter>
     </ClCompile>
     <ClCompile Include="TextLabel.cpp">
+      <Filter>src</Filter>
+    </ClCompile>
+    <ClCompile Include="RenderElement.cpp">
       <Filter>src</Filter>
     </ClCompile>
   </ItemGroup>

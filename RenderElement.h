@@ -1,0 +1,21 @@
+#pragma once
+
+#include "glm.hpp"
+#include "Enum.h"
+
+class RenderElement {
+protected:
+
+	bool update = false;
+	glm::vec2 pos;
+	Pivot pivot;
+	BoundingBox box;
+	float zDepth;
+
+public:
+	RenderElement();
+
+	void setPosition(glm::vec2 pos);
+	void setZDepth(float depth);
+
+};
