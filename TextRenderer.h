@@ -77,7 +77,7 @@ public:
 	void deinit();
     void render();
 
-	TextLabel* addText(const std::string& text,BoundingBox bbox, float fontSize = 1.0f, glm::vec2 pos = glm::vec2(0.0f, 0.0f), Pivot _pivot = Pivot::BOTTOM_LEFT, float zDepth = 0.0f);
+	TextLabel* addText(const std::string& text, float fontSize = 1.0f, glm::vec2 pos = glm::vec2(0.0f, 0.0f), Pivot _pivot = Pivot::BOTTOM_LEFT, float zDepth = 0.0f);
 
 	void enableGlyphBox();
 	void enableBoundingBox();

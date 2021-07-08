@@ -21,6 +21,7 @@
 #include "Rectangle.h"
 #include "TextLabel.h"
 #include "TextRenderer.h"
+#include "RenderElement.h"
 
 #include "gtc/random.hpp"
 /*Basic OpenGL setup code
@@ -123,31 +124,33 @@ int main(int, char**)
 	//glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
 
 
-	Camera::GetInstance()->setPosition(glm::vec3(-frameWidth/2.0f, -frameHeight/2.0f, 0.0f));
+	Camera::GetInstance()->setPosition(glm::vec3(-frameWidth, -frameHeight, 0.0f));
 	glfwSetKeyCallback(window, Camera::GetInstance()->key_callback);
 
 	TextRenderer::GetInstance()->initializeFont();
+	//TextRenderer::GetInstance()->enableBoundingBox();
 
-	BoundingBox bb;
-	bb.x0 = 0.0f;
-	bb.y0 = 0.0f;
-	bb.x1 = 200.0f;
-	bb.y1 = 200.0f;
+	RectangleRenderer::GetInstance()->addRectangle(glm::vec2(0.0f), glm::vec2(120.0f,70.0f), 3.0f, 3.0f, 3.0f, 3.0f, glm::vec3(115.0f / 255.0f), 0.0f);
+	RectangleRenderer::GetInstance()->addRectangle(glm::vec2(0.0f), glm::vec2(120.0f, 4.0f), 3.0f, 3.0f, 0.0f, 0.0f, glm::vec3(232.0f / 255.0f, 93.0f / 255.0f, 77.0f / 255.0f), 0.0001f);
 
-	TextLabel* label = TextRenderer::GetInstance()->addText("The quick brown fox jumps over the lazy dog", bb, 1.0f, glm::vec2(0.0f),Pivot::TOP_LEFT,0.0f);
-	label->wrapHorizontalInBoundingBox();
+	TextLabel* label = TextRenderer::GetInstance()->addText("Add", 0.1f, glm::vec2(0.0f,12.0f), Pivot::CENTER);
+	label->setFontSize(0.15f);
+	((RenderElement*)label)->setBox(glm::vec2(0.0f, 0.0f), glm::vec2(120.0f, 9.0f));
+	((RenderElement*)label)->setZDepth(0.0001f);
 
-	TextRenderer::GetInstance()->enableBoundingBox();
+	RectangleRenderer::GetInstance()->addRectangle(glm::vec2(0.0f, 24.0f), glm::vec2(115.0f, 15.0f), 0.0f, 2.0f, 0.0f, 0.0f, glm::vec3(51.0f/255.0f), 0.0001f);
+	RectangleRenderer::GetInstance()->addRectangle(glm::vec2(-7.5f, 24.0f), glm::vec2(7.5f, 15.0f), 7.5f, 0.0f, 0.0f, 7.5f, glm::vec3(65.0f/255.0f,169.0f/255.0f,213.0f/255.0f), 0.0001f);
 
-	//RectangleRenderer::GetInstance()->addRectangle(glm::vec2(-250.0f, -250.0f), glm::vec2(500.0f, 500.0f), 250.0f, 250.0f, 250.0f, 250.0f, glm::vec3(1.0f, 0.0f, 0.0f),-0.1f);
-	//Rectangle* rect = RectangleRenderer::GetInstance()->addRectangle(glm::vec2(550.0f, -250.0f), glm::vec2(500.0f, 500.0f), 250.0f, 250.0f, 250.0f, 250.0f, glm::vec3(1.0f, 0.0f, 0.0f), 0.1f);
-	
+	RectangleRenderer::GetInstance()->addRectangle(glm::vec2(0.0f, 42.0f), glm::vec2(115.0f, 15.0f), 0.0f, 0.0f, 2.0f, 0.0f, glm::vec3(51.0f / 255.0f), 0.0001f);
+	RectangleRenderer::GetInstance()->addRectangle(glm::vec2(-7.5f, 42.0f), glm::vec2(7.5f, 15.0f), 7.5f, 0.0f, 0.0f, 7.5f, glm::vec3(65.0f / 255.0f, 169.0f / 255.0f, 213.0f / 255.0f), 0.0001f);
+
 	float t = 0;
 	// Main loop
 	while (!glfwWindowShouldClose(window))
 	{
 
 		glfwWaitEvents();
+		//glfwPollEvents();
 
 		std::chrono::high_resolution_clock::time_point t1 = std::chrono::high_resolution_clock::now();
 
@@ -164,19 +167,19 @@ int main(int, char**)
 		RectangleRenderer::GetInstance()->render();
 		TextRenderer::GetInstance()->render();
 
-		glBindFramebuffer(GL_FRAMEBUFFER, 0);
+		glBindFramebuffer(GL_DRAW_FRAMEBUFFER, 0);
 		glDisable(GL_DEPTH_TEST);
 		glViewport(0, 0, width, height);
 		glClear(GL_COLOR_BUFFER_BIT|GL_DEPTH_BUFFER_BIT);
 		glUseProgram(screenShader);
 		glBindVertexArray(screenVAO);
-		glActiveTexture(0);
+		//glActiveTexture(0);
 		glBindTexture(GL_TEXTURE_2D, texture);
 		glDrawArrays(GL_TRIANGLES, 0, 6);
 
 		std::chrono::high_resolution_clock::time_point t2 = std::chrono::high_resolution_clock::now();
 		std::chrono::duration<double, std::milli> time_span = t2 - t1;
-		//std::cout << time_span.count() << " ms " << 1000.0f/time_span.count() << " fps " << std::endl;
+		std::cout << time_span.count() << " ms " << 1000.0f/time_span.count() << " fps " << std::endl;
 
 		//Swap forward and backward buffer
 		glfwSwapBuffers(window);

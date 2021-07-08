@@ -8,8 +8,6 @@ void Camera::setWindowSize(glm::vec2 size) {
 	windowSize = size;
 	proj = glm::ortho(0.0f, windowSize.x, windowSize.y, 0.0f, -1.0f, 1.0f);
 	center = glm::vec3(windowSize.x / 2.0f, windowSize.y / 2.0f, 0.0f);
-
-	std::cout << size.x << " " << size.y << std::endl;
 }
 
 Camera* Camera::GetInstance()

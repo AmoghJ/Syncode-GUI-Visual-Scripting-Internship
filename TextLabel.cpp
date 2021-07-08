@@ -19,7 +19,7 @@ TextLabel::TextLabel(const std::string& _text, float _fontSize, glm::vec2 _pos, 
     box.x1 = totalWidth + pos.x;
 
     //TODO: Height is something else?
-    box.y1 = TextRenderer::GetInstance()->atlasInfo.fontSize;
+    box.y1 = -TextRenderer::GetInstance()->atlasInfo.fontSize;
 }
 
 void TextLabel::wrapHorizontalInBoundingBox() {
