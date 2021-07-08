@@ -146,6 +146,7 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClInclude Include="Camera.h" />
+    <ClInclude Include="Enum.h" />
     <ClInclude Include="Error.h" />
     <ClInclude Include="JsonParserAtlas.h" />
     <ClInclude Include="libs\gl3w\GL\gl3w.h" />
@@ -438,6 +439,7 @@
     <ClInclude Include="stb_image.h" />
     <ClInclude Include="stb_image_write.h" />
     <ClInclude Include="stb_truetype.h" />
+    <ClInclude Include="TextLabel.h" />
     <ClInclude Include="TextRenderer.h" />
   </ItemGroup>
   <ItemGroup>
@@ -450,6 +452,7 @@
     <ClCompile Include="stb_image.cpp" />
     <ClCompile Include="stb_image_write.cpp" />
     <ClCompile Include="stb_truetype.cpp" />
+    <ClCompile Include="TextLabel.cpp" />
     <ClCompile Include="TextRenderer.cpp" />
   </ItemGroup>
   <ItemGroup>
@@ -591,6 +594,7 @@
     <None Include="libs\glm\gtx\wrap.inl" />
     <None Include="res\shaders\Basic.shader" />
     <None Include="res\shaders\Rectangle.shader" />
+    <None Include="res\shaders\Screen.shader" />
     <None Include="res\shaders\Text.shader" />
   </ItemGroup>
   <ItemGroup>

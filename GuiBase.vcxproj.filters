@@ -924,6 +924,12 @@
     <ClInclude Include="JsonParserAtlas.h">
       <Filter>src</Filter>
     </ClInclude>
+    <ClInclude Include="TextLabel.h">
+      <Filter>src</Filter>
+    </ClInclude>
+    <ClInclude Include="Enum.h">
+      <Filter>src</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="libs\gl3w\GL\gl3w.c">
@@ -954,6 +960,9 @@
       <Filter>src</Filter>
     </ClCompile>
     <ClCompile Include="stb_image_write.cpp">
+      <Filter>src</Filter>
+    </ClCompile>
+    <ClCompile Include="TextLabel.cpp">
       <Filter>src</Filter>
     </ClCompile>
   </ItemGroup>
@@ -1373,6 +1382,9 @@
       <Filter>res\shaders</Filter>
     </None>
     <None Include="res\shaders\Text.shader">
+      <Filter>res\shaders</Filter>
+    </None>
+    <None Include="res\shaders\Screen.shader">
       <Filter>res\shaders</Filter>
     </None>
   </ItemGroup>

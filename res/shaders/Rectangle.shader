@@ -10,7 +10,7 @@ layout(location = 5) in vec4 edge;
 
 layout(location = 6) in vec4 instance1;
 layout(location = 7) in vec4 instance2;
-layout(location = 8) in vec3 instance3;
+layout(location = 8) in vec4 instance3;
 
 uniform mat4 u_MVP;
 uniform mat4 u_MV;
@@ -26,14 +26,15 @@ void main() {
 	vec2 s = vec2(instance1.zw);
 	vec4 cR = instance2;
 	float mn = min(s.x, s.y) / 2.0f;
+	float zDepth = instance3.w;
 
-	v_color = instance3;
+	v_color = instance3.rgb;
 
 	//Calculates vertex position to draw triangles
 	vec2 vertex;
 	vertex.x = cR.x * position1.x + cR.y * position1.y + cR.z * position1.z + cR.w * position1.w + s.x * position2.x + s.y * position2.y + mn * position2.z;
 	vertex.y = cR.x * position3.x + cR.y * position3.y + cR.z * position3.z + cR.w * position3.w + s.x * position4.x + s.y * position4.y + mn * position4.z;
-	gl_Position = u_MVP *vec4(vertex.x+p.x,vertex.y+p.y,0.0f,1.0f);
+	gl_Position = u_MVP *vec4(vertex.x+p.x,vertex.y+p.y,zDepth,1.0f);
 
 	//Calculates center of edge for circle or boundary of rectangle to pass to fragment shader
 	vec2 e;
@@ -65,6 +66,9 @@ void main() {
 	//For Aliasing
 	float pixel_opacity = clamp(0.5 - distance_to_edge, 0, 1);
 
-	color = vec4(v_color.x, v_color.y, v_color.z, 1.0f * pixel_opacity);
-	//color = vec4(1.0f);
+	if (pixel_opacity < 0.5f)
+		discard;
+
+	color = vec4(v_color.x, v_color.y, v_color.z, 1.0f);
+	//color = vec4(1.0f,0.0f,0.0f,1.0f);
 };

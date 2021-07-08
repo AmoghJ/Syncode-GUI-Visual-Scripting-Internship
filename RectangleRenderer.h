@@ -16,6 +16,7 @@ protected:
 	static RectangleRenderer* rectangleRenderer_;
 
 	RectangleRenderer();
+	
 
 public:
 	unsigned int vertexArrayObject;
@@ -46,7 +47,7 @@ public:
 	void render();
 	void deinit();
 
-	Rectangle* addRectangle(glm::vec2 pos, glm::vec2 size, float r1, float r2, float r3, float r4, glm::vec3 color);
+	Rectangle* addRectangle(glm::vec2 pos, glm::vec2 size, float r1, float r2, float r3, float r4, glm::vec3 color, float zDepth);
 
 	unsigned int getRectangleShader();
 

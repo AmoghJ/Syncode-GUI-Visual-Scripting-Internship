@@ -4,6 +4,14 @@
 
 Camera* Camera::camera_ = nullptr;
 
+void Camera::setWindowSize(glm::vec2 size) {
+	windowSize = size;
+	proj = glm::ortho(0.0f, windowSize.x, windowSize.y, 0.0f, -1.0f, 1.0f);
+	center = glm::vec3(windowSize.x / 2.0f, windowSize.y / 2.0f, 0.0f);
+
+	std::cout << size.x << " " << size.y << std::endl;
+}
+
 Camera* Camera::GetInstance()
 {
 	/**
@@ -22,9 +30,10 @@ Camera::Camera() {
 
 	//Setup projection matrix with 16:9 aspect ratio
 	//TODO: Make dynamic screen size
-	proj = glm::ortho(0.0f, 1280.0f, 720.0f, 0.0f, -1.0f, 1.0f);
 
-	center = glm::vec3(640.0f, 360.0f,0.0f);
+	proj = glm::ortho(0.0f, 1000.0f, 1000.0f, 0.0f, -1.0f, 1.0f);
+
+	center = glm::vec3(windowSize.x/2.0f, windowSize.y/2.0f,0.0f);
 
 	view = glm::translate(glm::mat4(1.0f), -position) * glm::translate(glm::mat4(1.0f), center) * glm::scale(glm::mat4(1.0f), zoom) * glm::translate(glm::mat4(1.0f), -center);
 	mvp = proj * view;
@@ -32,7 +41,7 @@ Camera::Camera() {
 
 void Camera::update() {
 
-	center = glm::vec3(640.0f, 360.0f, 0.0f) + position;
+	center = glm::vec3(windowSize.x/2.0f, windowSize.y/2.0f, 0.0f) + position;
 
 	view = glm::translate(glm::mat4(1.0f), -position) * glm::translate(glm::mat4(1.0f), center) * glm::scale(glm::mat4(1.0f),zoom) * glm::translate(glm::mat4(1.0f), -center);
 	

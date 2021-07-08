@@ -3,7 +3,7 @@
 #include "Rectangle.h"
 #include "RectangleRenderer.h"
 
-Rectangle::Rectangle(glm::vec2 pos_, glm::vec2 size_, float r0_, float r1_, float r2_, float r3_, glm::vec3 color_) {
+Rectangle::Rectangle(glm::vec2 pos_, glm::vec2 size_, float r0_, float r1_, float r2_, float r3_, glm::vec3 color_, float zDepth_) {
 	pos = pos_;
 	size = size_;
 	r0 = r0_;
@@ -11,6 +11,7 @@ Rectangle::Rectangle(glm::vec2 pos_, glm::vec2 size_, float r0_, float r1_, floa
 	r2 = r2_;
 	r3 = r3_;
 	color = color_;
+	zDepth = zDepth_;
 }
 
 void Rectangle::setColor(glm::vec3 color_) {

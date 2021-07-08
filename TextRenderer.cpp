@@ -1,11 +1,26 @@
 #pragma once
 
 #include "TextRenderer.h"
+#include "TextLabel.h"
 
 #include <stdio.h>
 
+TextRenderer* TextRenderer::textRenderer_ = nullptr;
+
 TextRenderer::TextRenderer() {
 
+}
+
+TextRenderer* TextRenderer::GetInstance()
+{
+    /**
+     * This is a safer way to create an instance. instance = new Singleton is
+     * dangeruous in case two instance threads wants to access at the same time
+     */
+    if (textRenderer_ == nullptr) {
+        textRenderer_ = new TextRenderer();
+    }
+    return textRenderer_;
 }
 
 void TextRenderer::initializeFont() {
@@ -46,15 +61,17 @@ void TextRenderer::initializeFont() {
     }
 
     stbi_set_flip_vertically_on_load(1);
-    atlasBuffer = stbi_load("atlas.png", &atlasWidth, &atlasHeight, &bpp, 4);
+    atlasBuffer = stbi_load("atlas.bmp", &atlasWidth, &atlasHeight, &bpp, 4);
   
+
+    i.close();
 
     glGenTextures(1, &atlasTextureBuffer);
     glBindTexture(GL_TEXTURE_2D, atlasTextureBuffer);
     glPixelStorei(GL_UNPACK_ALIGNMENT, 1);
     glTexImage2D(GL_TEXTURE_2D, 0, GL_RGB, atlasWidth, atlasHeight, 0, GL_RGBA, GL_UNSIGNED_BYTE, atlasBuffer);
-    glHint(GL_GENERATE_MIPMAP_HINT, GL_NICEST);
-    glGenerateMipmap(GL_TEXTURE_2D);
+    //glHint(GL_GENERATE_MIPMAP_HINT, GL_NICEST);
+    //glGenerateMipmap(GL_TEXTURE_2D);
     
 
     glGenVertexArrays(1, &vao);
@@ -62,13 +79,13 @@ void TextRenderer::initializeFont() {
 
     glGenBuffers(1, &vbo);
     glBindBuffer(GL_ARRAY_BUFFER, vbo);
-    glBufferData(GL_ARRAY_BUFFER, sizeof(float)*4*glyphVertices.size(), glyphVertices.data(), GL_DYNAMIC_DRAW);
+    glBufferData(GL_ARRAY_BUFFER, sizeof(float)*5*glyphVertices.size(), glyphVertices.data(), GL_DYNAMIC_DRAW);
 
     glEnableVertexAttribArray(0);
-    glVertexAttribPointer(0, 2, GL_FLOAT, GL_FALSE, sizeof(float)*4, nullptr);
+    glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, sizeof(float)*5, nullptr);
 
     glEnableVertexAttribArray(1);
-    glVertexAttribPointer(1, 2, GL_FLOAT, GL_FALSE, sizeof(float)*4, (GLvoid*)(sizeof(float)*2));
+    glVertexAttribPointer(1, 2, GL_FLOAT, GL_FALSE, sizeof(float)*5, (GLvoid*)(sizeof(float)*3));
 
 
     //Initialize Shaders
@@ -79,33 +96,114 @@ void TextRenderer::initializeFont() {
     debugShader = CreateShader(source1.VertexSource, source1.FragmentSource);
 
     glBindTexture(GL_TEXTURE_2D, atlasTextureBuffer);
-    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_NEAREST_MIPMAP_NEAREST);
-    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_NEAREST_MIPMAP_NEAREST);
-    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_CLAMP_TO_EDGE);
-    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_CLAMP_TO_EDGE);
-    glTexParameterf(GL_TEXTURE_2D, GL_TEXTURE_MAX_ANISOTROPY_EXT, 8);
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR);
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
+    //glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_CLAMP_TO_EDGE);
+    //glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_CLAMP_TO_EDGE);
+    //glTexParameterf(GL_TEXTURE_2D, GL_TEXTURE_MAX_ANISOTROPY_EXT, 8);
     glActiveTexture(GL_TEXTURE0);
+
+
+
+    //For Bounding Box rendering:
+    glGenVertexArrays(1, &bbVAO);
+    glBindVertexArray(bbVAO);
+
+    glGenBuffers(1, &bbVBO);
+    glBindBuffer(GL_ARRAY_BUFFER, bbVBO);
+    glBufferData(GL_ARRAY_BUFFER, sizeof(float) * 4 * 8, nullptr, GL_DYNAMIC_DRAW);
+    glEnableVertexAttribArray(0);
+    glVertexAttribPointer(0, 4, GL_FLOAT, GL_FALSE, 0, 0);
+
+    //Fill with empty data
+    for (int i = 0; i < 6; i++)
+        bbVertices.push_back(glm::vec4(0.0f));
 }
 
-void TextRenderer::setText(const std::string& str) {
-   
-    const char* txt = str.c_str();
+TextLabel* TextRenderer::addText(const std::string& text, BoundingBox bbox, float fontSize, glm::vec2 pos, Pivot pivot, float zDepth) {
+
+    //TODO: Text- Bounding Box Logic and Wrapping
+    //TODO: Text- Left and Right Align
+
+    TextLabel* label = new TextLabel(text, fontSize, bbox, pos, pivot, zDepth);
+    label->index = labels.size();
+    labels.push_back(label);
+
+    const char* txt = label->text.c_str();
+
+    float totalWidth = 0;
+
+    //Calculate total width and skip over spaces (unicode 32)
+    for (int i = 0; i < label->text.length(); i++) {
+        GlyphInfo g1 = TextRenderer::GetInstance()->getGlyphInfo(txt[i]);
+
+        if (g1.size.x != 0 && ((int)txt[i]) != 32) {
+            totalWidth += g1.size.x * atlasInfo.fontSize * fontSize;
+        }
+    }
 
     float offsetX = 0;
 
-    for (int i = 0; i < str.length(); i++) {
+    float posOffsetX = 0.0f;
+    float posOffsetY = 0.0f;
 
-        GlyphInfo g1 = glyphs.at((int)txt[i]);
+    if (pivot == Pivot::BOTTOM_LEFT) {
+        posOffsetX = 0.0f;
+        posOffsetY = 0.0f;
+    }
+    else if (pivot == Pivot::CENTER) {
+        posOffsetX = -totalWidth / 2.0f;
+        posOffsetY = (bbox.y1 - bbox.y0) / 2.0f;
+    }
+    else if (pivot == Pivot::TOP_LEFT) {
+        posOffsetX = 0.0f;
+        posOffsetY = atlasInfo.fontSize * fontSize;
+    }
 
-        if (g1.size.x != 0 && g1.size.y != 0) {
+    for (int i = 0; i < label->text.length(); i++) {
 
-            glyphVertices.push_back(glm::vec4((g1.pos.x + offsetX) * atlasInfo.fontSize, -g1.pos.y * atlasInfo.fontSize, g1.uv.x / atlasInfo.size.x, g1.uv.y / atlasInfo.size.y));
-            glyphVertices.push_back(glm::vec4((g1.pos.x + g1.size.x + offsetX) * atlasInfo.fontSize, -(g1.pos.y + g1.size.y) * atlasInfo.fontSize, g1.uv.z / atlasInfo.size.x, g1.uv.w / atlasInfo.size.y));
-            glyphVertices.push_back(glm::vec4((g1.pos.x + offsetX) * atlasInfo.fontSize, -(g1.pos.y + g1.size.y) * atlasInfo.fontSize, g1.uv.x / atlasInfo.size.x, g1.uv.w / atlasInfo.size.y));
+        GlyphInfo g1 = TextRenderer::GetInstance()->getGlyphInfo(txt[i]);
 
-            glyphVertices.push_back(glm::vec4((g1.pos.x + g1.size.x + offsetX) * atlasInfo.fontSize, -(g1.pos.y + g1.size.y) * atlasInfo.fontSize, g1.uv.z / atlasInfo.size.x, g1.uv.w / atlasInfo.size.y));
-            glyphVertices.push_back(glm::vec4((g1.pos.x + offsetX) * atlasInfo.fontSize, -g1.pos.y * atlasInfo.fontSize, g1.uv.x / atlasInfo.size.x, g1.uv.y / atlasInfo.size.y));
-            glyphVertices.push_back(glm::vec4((g1.pos.x + g1.size.x + offsetX) * atlasInfo.fontSize, -g1.pos.y * atlasInfo.fontSize, g1.uv.z / atlasInfo.size.x, g1.uv.y / atlasInfo.size.y));
+        if (g1.size.x != 0 && g1.size.y != 0 ((int)txt[i]) != 32) {
+
+            glyphVertices.push_back((g1.pos.x + offsetX) * atlasInfo.fontSize * fontSize + posOffsetX); //x
+            glyphVertices.push_back(-g1.pos.y * atlasInfo.fontSize * fontSize + posOffsetY); //y
+            glyphVertices.push_back(zDepth); //z
+            glyphVertices.push_back(g1.uv.x / atlasInfo.size.x); // UVx
+            glyphVertices.push_back(g1.uv.y / atlasInfo.size.y); //UVy
+
+            glyphVertices.push_back((g1.pos.x + g1.size.x + offsetX) * atlasInfo.fontSize * fontSize + posOffsetX);//X
+            glyphVertices.push_back(-(g1.pos.y + g1.size.y) * atlasInfo.fontSize * fontSize + posOffsetY); //Y
+            glyphVertices.push_back(zDepth);//z
+            glyphVertices.push_back(g1.uv.z / atlasInfo.size.x); //UVx
+            glyphVertices.push_back(g1.uv.w / atlasInfo.size.y); //UVy
+
+            glyphVertices.push_back((g1.pos.x + offsetX) * atlasInfo.fontSize * fontSize + posOffsetX); //x
+            glyphVertices.push_back(-(g1.pos.y + g1.size.y) * atlasInfo.fontSize * fontSize + posOffsetY); //y
+            glyphVertices.push_back(zDepth);//z
+            glyphVertices.push_back(g1.uv.x / atlasInfo.size.x); //UVx
+            glyphVertices.push_back(g1.uv.w / atlasInfo.size.y); //UVy
+    
+
+
+            glyphVertices.push_back((g1.pos.x + g1.size.x + offsetX) * atlasInfo.fontSize * fontSize + posOffsetX);//X
+            glyphVertices.push_back(-(g1.pos.y + g1.size.y) * atlasInfo.fontSize * fontSize + posOffsetY); //Y
+            glyphVertices.push_back(zDepth);//z
+            glyphVertices.push_back(g1.uv.z / atlasInfo.size.x); //UVx
+            glyphVertices.push_back(g1.uv.w / atlasInfo.size.y); //UVy
+
+            glyphVertices.push_back((g1.pos.x + offsetX) * atlasInfo.fontSize * fontSize + posOffsetX); //x
+            glyphVertices.push_back(-g1.pos.y * atlasInfo.fontSize * fontSize + posOffsetY); //y
+            glyphVertices.push_back(zDepth);//z
+            glyphVertices.push_back(g1.uv.x / atlasInfo.size.x); // UVx
+            glyphVertices.push_back(g1.uv.y / atlasInfo.size.y); //UVy
+
+            glyphVertices.push_back((g1.pos.x + g1.size.x + offsetX) * atlasInfo.fontSize * fontSize + posOffsetX); //x
+            glyphVertices.push_back(-g1.pos.y * atlasInfo.fontSize * fontSize + posOffsetY); //y
+            glyphVertices.push_back(zDepth);//z
+            glyphVertices.push_back(g1.uv.z / atlasInfo.size.x); //UVx
+            glyphVertices.push_back(g1.uv.y / atlasInfo.size.y); //UVy
+            
         }
 
         offsetX += g1.advance;
@@ -113,15 +211,24 @@ void TextRenderer::setText(const std::string& str) {
 
     glBindVertexArray(vao);
     glBindBuffer(GL_ARRAY_BUFFER, vbo);
-    glBufferData(GL_ARRAY_BUFFER, sizeof(float) * 4 * glyphVertices.size(), glyphVertices.data(), GL_DYNAMIC_DRAW);
+    glBufferData(GL_ARRAY_BUFFER, sizeof(float) * glyphVertices.size(), glyphVertices.data(), GL_DYNAMIC_DRAW);
 
+    return label;
 }
 
 void TextRenderer::render() {
     
+    for (int i = 0; i < labels.size(); i++) {
+        if (labels.at(i)->update)
+            updateLabel(labels.at(i));
+    }
+
     glBindVertexArray(vao);
 
     glUseProgram(textShader);
+
+    glActiveTexture(GL_TEXTURE0);
+    glBindTexture(GL_TEXTURE_2D, atlasTextureBuffer);
 
     GLCall(int mvp = glGetUniformLocation(textShader, "u_MVP"));
     ASSERT(mvp != -1);
@@ -133,7 +240,9 @@ void TextRenderer::render() {
 
     glDrawArrays(GL_TRIANGLES, 0, glyphVertices.size());
 
-    if (debug) {
+
+    //Draw Glyph Rects
+    if (glyphDebug) {
         glUseProgram(debugShader);
 
         GLCall(int mvp1 = glGetUniformLocation(textShader, "u_MVP"));
@@ -142,6 +251,128 @@ void TextRenderer::render() {
 
         glDrawArrays(GL_LINES, 0, glyphVertices.size());
     }
+
+    //Draw Bounding Box
+    if (bbDebug) {
+
+        glBindVertexArray(bbVAO);
+        glBindBuffer(GL_ARRAY_BUFFER, bbVBO);
+        glUseProgram(debugShader);
+
+        GLCall(int mvp1 = glGetUniformLocation(textShader, "u_MVP"));
+        ASSERT(mvp1 != -1);
+        GLCall(glUniformMatrix4fv(mvp1, 1, GL_FALSE, &Camera::GetInstance()->getMVP()[0][0]));
+
+        for (int i = 0; i < labels.size(); i++) {
+
+            BoundingBox bb = labels.at(i)->box;
+
+            float screenVertices[] = {
+               bb.x0, bb.y0, 0.0f, 1.0f,
+               bb.x0, bb.y1, 0.0f, 1.0f,
+               bb.x0, bb.y1, 0.0f, 1.0f,
+               bb.x1, bb.y1, 0.0f, 1.0f,
+               bb.x1, bb.y1, 0.0f, 1.0f,
+               bb.x1, bb.y0, 0.0f, 1.0f,
+               bb.x1, bb.y0, 0.0f, 1.0f,
+               bb.x0, bb.y0, 0.0f, 1.0f,
+            };
+
+            glBufferData(GL_ARRAY_BUFFER, sizeof(float) * 4 * 8, screenVertices, GL_DYNAMIC_DRAW);
+            glDrawArrays(GL_LINES, 0, 8);
+        }
+    }
+}
+
+void TextRenderer::updateLabel(TextLabel* label) {
+    int index = label->index;
+
+    //TODO: Text- Bounding Box Logic and Wrapping
+   //TODO: Text- Left and Right Align
+    const char* txt = label->text.c_str();
+
+    float totalWidth = 0;
+
+    //Calculate total width and skip over spaces (unicode 32)
+    for (int i = 0; i < label->text.length(); i++) {
+        GlyphInfo g1 = TextRenderer::GetInstance()->getGlyphInfo(txt[i]);
+
+        if (g1.size.x != 0 && ((int)txt[i]) != 32) {
+            totalWidth += g1.size.x * atlasInfo.fontSize * label->fontSize;
+        }
+    }
+
+    float offsetX = 0;
+
+    float posOffsetX = 0.0f;
+    float posOffsetY = 0.0f;
+
+    if (label->pivot == Pivot::BOTTOM_LEFT) {
+        posOffsetX = 0.0f;
+        posOffsetY = 0.0f;
+    }
+    else if (label->pivot == Pivot::CENTER) {
+        posOffsetX = -totalWidth / 2.0f;
+        posOffsetY = (label->box.y1 - label->box.y0) / 2.0f;
+    }
+    else if (label->pivot == Pivot::TOP_LEFT) {
+        posOffsetX = 0.0f;
+        posOffsetY = atlasInfo.fontSize * label->fontSize;
+    }
+
+    for (int i = 0; i < label->text.length(); i++) {
+
+        GlyphInfo g1 = TextRenderer::GetInstance()->getGlyphInfo(txt[i]);
+
+        if (g1.size.x != 0 && g1.size.y != 0 ((int)txt[i]) != 32) {
+
+            glyphVertices.at(i*30 + 0) = ((g1.pos.x + offsetX) * atlasInfo.fontSize * label->fontSize + posOffsetX); //x
+            glyphVertices.at(i*30 + 1) = (-g1.pos.y * atlasInfo.fontSize * label->fontSize + posOffsetY); //y
+            glyphVertices.at(i*30 + 2) = (label->zDepth); //z
+            glyphVertices.at(i*30 + 3) = (g1.uv.x / atlasInfo.size.x); // UVx
+            glyphVertices.at(i*30 + 4) = (g1.uv.y / atlasInfo.size.y); //UVy
+                                       
+            glyphVertices.at(i*30 + 5) = ((g1.pos.x + g1.size.x + offsetX) * atlasInfo.fontSize * label->fontSize + posOffsetX);//X
+            glyphVertices.at(i*30 + 6) = (-(g1.pos.y + g1.size.y) * atlasInfo.fontSize * label->fontSize + posOffsetY); //Y
+            glyphVertices.at(i*30 + 7) = (label->zDepth);//z
+            glyphVertices.at(i*30 + 8) = (g1.uv.z / atlasInfo.size.x); //UVx
+            glyphVertices.at(i*30 + 9) = (g1.uv.w / atlasInfo.size.y); //UVy
+                                       
+            glyphVertices.at(i*30 + 10) = ((g1.pos.x + offsetX) * atlasInfo.fontSize * label->fontSize + posOffsetX); //x
+            glyphVertices.at(i*30 + 11) = (-(g1.pos.y + g1.size.y) * atlasInfo.fontSize * label->fontSize + posOffsetY); //y
+            glyphVertices.at(i*30 + 12) = (label->zDepth);//z
+            glyphVertices.at(i*30 + 13) = (g1.uv.x / atlasInfo.size.x); //UVx
+            glyphVertices.at(i*30 + 14) = (g1.uv.w / atlasInfo.size.y); //UVy
+                                      
+
+            glyphVertices.at(i*30 + 15) = ((g1.pos.x + g1.size.x + offsetX) * atlasInfo.fontSize * label->fontSize + posOffsetX);//X
+            glyphVertices.at(i*30 + 16) = (-(g1.pos.y + g1.size.y) * atlasInfo.fontSize * label->fontSize + posOffsetY); //Y
+            glyphVertices.at(i*30 + 17) = (label->zDepth);//z
+            glyphVertices.at(i*30 + 18) = (g1.uv.z / atlasInfo.size.x); //UVx
+            glyphVertices.at(i*30 + 19) = (g1.uv.w / atlasInfo.size.y); //UVy
+                                       
+            glyphVertices.at(i*30 + 20) = ((g1.pos.x + offsetX) * atlasInfo.fontSize * label->fontSize + posOffsetX); //x
+            glyphVertices.at(i*30 + 21) = (-g1.pos.y * atlasInfo.fontSize * label->fontSize + posOffsetY); //y
+            glyphVertices.at(i*30 + 22) = (label->zDepth);//z
+            glyphVertices.at(i*30 + 23) = (g1.uv.x / atlasInfo.size.x); // UVx
+            glyphVertices.at(i*30 + 24) = (g1.uv.y / atlasInfo.size.y); //UVy
+                                       
+            glyphVertices.at(i*30 + 25) = ((g1.pos.x + g1.size.x + offsetX) * atlasInfo.fontSize * label->fontSize + posOffsetX); //x
+            glyphVertices.at(i*30 + 26) = (-g1.pos.y * atlasInfo.fontSize * label->fontSize + posOffsetY); //y
+            glyphVertices.at(i*30 + 27) = (label->zDepth);//z
+            glyphVertices.at(i*30 + 28) = (g1.uv.z / atlasInfo.size.x); //UVx
+            glyphVertices.at(i*30 + 29) = (g1.uv.y / atlasInfo.size.y); //UVy
+
+        }
+
+        offsetX += g1.advance;
+    }
+
+    glBindVertexArray(vao);
+    glBindBuffer(GL_ARRAY_BUFFER, vbo);
+    glBufferSubData(GL_ARRAY_BUFFER, index * sizeof(float) * 30, sizeof(float) * 30 * label->text.size(), &glyphVertices[index * 30]);
+
+    label->update = false;
 }
 
 void TextRenderer::deinit() {
@@ -149,7 +380,29 @@ void TextRenderer::deinit() {
     //free(bitmap);
 
     glDeleteVertexArrays(1, &vao);
+    glDeleteVertexArrays(1, &bbVAO);
     glDeleteBuffers(1,&vbo);
+    glDeleteBuffers(1, &bbVBO);
     glDeleteProgram(textShader);
     glDeleteProgram(debugShader);
+    
+    for (int i = 0; i < labels.size(); i++) {
+        delete labels.at(i);
+    }
+}
+
+void TextRenderer::enableGlyphBox() {
+    glyphDebug = true;
+}
+
+void TextRenderer::enableBoundingBox() {
+    bbDebug = true;
+}
+
+GlyphInfo TextRenderer::getGlyphInfo(char c) {
+    return glyphs.at((int)c);
+}
+
+AtlasInfo TextRenderer::getAtlasInfo() {
+    return atlasInfo;
 }

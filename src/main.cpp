@@ -1,5 +1,8 @@
-#include <stdio.h>
+#define _CRTDBG_MAP_ALLOC
 #include <stdlib.h>
+#include <crtdbg.h>
+
+#include <stdio.h>
 #include <iostream>
 #include <string>
 #include <fstream>
@@ -16,12 +19,17 @@
 #include "Camera.h"
 #include "RectangleRenderer.h"
 #include "Rectangle.h"
+#include "TextLabel.h"
 #include "TextRenderer.h"
 
 #include "gtc/random.hpp"
 /*Basic OpenGL setup code
 Draws rounded rectangle*/
 
+void window_size_callback(GLFWwindow* window, int width, int height)
+{
+	Camera::GetInstance()->setWindowSize(glm::vec2(width*2, height*2));
+}
 
 int main(int, char**)
 {
@@ -38,13 +46,19 @@ int main(int, char**)
 	glfwWindowHint(GLFW_CONTEXT_VERSION_MINOR, 3);
 	glfwWindowHint(GLFW_OPENGL_PROFILE, GLFW_OPENGL_CORE_PROFILE);
 
+	//Setup frame width + height
+	int frameWidth = 1280;
+	int frameHeight = 720;
+
 	// Create window with graphics context
-	GLFWwindow* window = glfwCreateWindow(1280, 720, "Syncode GUI", NULL, NULL);
+	GLFWwindow* window = glfwCreateWindow(frameWidth, frameHeight, "Syncode GUI", NULL, NULL);
 	if (window == NULL)
 		return 1;
 	glfwMakeContextCurrent(window);
 	glfwSwapInterval(1); // Enable vsync - limits to screen refresh rate
 
+	glfwSetWindowSizeCallback(window, window_size_callback);
+	Camera::GetInstance()->setWindowSize(glm::vec2(frameWidth*2, frameHeight*2));
 
 	//Check for any errors so far
 	bool err = glewInit() != GLEW_OK;
@@ -55,40 +69,110 @@ int main(int, char**)
 		return 1;
 	}
 
+	unsigned int fbo;
+	glGenFramebuffers(1, &fbo);
+
+	unsigned int texture;
+	glGenTextures(1, &texture);
+	glBindTexture(GL_TEXTURE_2D, texture);
+	glTexImage2D(GL_TEXTURE_2D, 0, GL_RGB, frameWidth*2, frameHeight*2, 0, GL_RGB, GL_UNSIGNED_BYTE, NULL);
+	glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR);
+	glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
+
+	unsigned int rbo;
+	glGenRenderbuffers(1, &rbo);
+	glBindRenderbuffer(GL_RENDERBUFFER, rbo);
+	glRenderbufferStorage(GL_RENDERBUFFER, GL_DEPTH24_STENCIL8, frameWidth*2, frameHeight*2);
+	//glBindRenderbuffer(GL_RENDERBUFFER, 0);
+
+	glBindFramebuffer(GL_FRAMEBUFFER, fbo);
+	glFramebufferTexture2D(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_TEXTURE_2D, texture, 0);
+	glFramebufferRenderbuffer(GL_FRAMEBUFFER, GL_DEPTH_STENCIL_ATTACHMENT, GL_RENDERBUFFER, rbo);
+	glBindFramebuffer(GL_FRAMEBUFFER, 0);
+	ShaderProgramSource screenSource = ParseShader("res/shaders/Screen.shader");
+	unsigned int screenShader = CreateShader(screenSource.VertexSource, screenSource.FragmentSource);
+
+	signed char screenVertices[] = {
+		-1.0f,-1.0f,0.0f,0.0f,
+		1.0f,1.0f,1.0f,1.0f,
+		-1.0f,1.0f,0.0f,1.0f,
+		1.0f,1.0f,1.0f,1.0f,
+		-1.0f,-1.0f,0.0f,0.0f,
+		1.0f,-1.0f,1.0f,0.0f
+	};
+
+	unsigned int screenVAO;
+	glGenVertexArrays(1, &screenVAO);
+	glBindVertexArray(screenVAO);
+
+	unsigned int screenVBO;
+	glGenBuffers(1, &screenVBO);
+	glBindBuffer(GL_ARRAY_BUFFER, screenVBO);
+	glBufferData(GL_ARRAY_BUFFER, sizeof(signed char) * 4 * 6, screenVertices, GL_STATIC_DRAW);
+	glEnableVertexAttribArray(0);
+	glVertexAttribPointer(0, 2, GL_BYTE, GL_FALSE, sizeof(signed char) * 4, 0);
+	glEnableVertexAttribArray(1);
+	glVertexAttribPointer(1, 2, GL_BYTE, GL_FALSE, sizeof(signed char) * 4, (GLvoid*)(sizeof(signed char) * 2));
+
+	if (glCheckFramebufferStatus(GL_FRAMEBUFFER) != GL_FRAMEBUFFER_COMPLETE) {
+		ASSERT(0);
+	}
+
 	//Enable blending for transparent pixels
-	glEnable(GL_BLEND);
-	glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
+	//glEnable(GL_BLEND);
+	//glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
 
 
-
-	Camera::GetInstance()->setPosition(glm::vec3(-640.0f, -360.0f, 0.0f));
+	Camera::GetInstance()->setPosition(glm::vec3(-frameWidth/2.0f, -frameHeight/2.0f, 0.0f));
 	glfwSetKeyCallback(window, Camera::GetInstance()->key_callback);
 
-	TextRenderer textRenderer;
-	textRenderer.initializeFont();
+	TextRenderer::GetInstance()->initializeFont();
 
-	textRenderer.setText("the quick brown fox jumps over the lazy dog");
+	BoundingBox bb;
+	bb.x0 = 0.0f;
+	bb.y0 = 0.0f;
+	bb.x1 = 200.0f;
+	bb.y1 = 200.0f;
 
-	RectangleRenderer::GetInstance()->addRectangle(glm::vec2(-250.0f, -250.0f), glm::vec2(500.0f, 500.0f), 250.0f, 250.0f, 250.0f, 250.0f, glm::vec3(1.0f, 0.0f, 0.0f));
+	TextLabel* label = TextRenderer::GetInstance()->addText("The quick brown fox jumps over the lazy dog", bb, 1.0f, glm::vec2(0.0f),Pivot::TOP_LEFT,0.0f);
+	label->wrapHorizontalInBoundingBox();
+
+	TextRenderer::GetInstance()->enableBoundingBox();
+
+	//RectangleRenderer::GetInstance()->addRectangle(glm::vec2(-250.0f, -250.0f), glm::vec2(500.0f, 500.0f), 250.0f, 250.0f, 250.0f, 250.0f, glm::vec3(1.0f, 0.0f, 0.0f),-0.1f);
+	//Rectangle* rect = RectangleRenderer::GetInstance()->addRectangle(glm::vec2(550.0f, -250.0f), glm::vec2(500.0f, 500.0f), 250.0f, 250.0f, 250.0f, 250.0f, glm::vec3(1.0f, 0.0f, 0.0f), 0.1f);
 	
+	float t = 0;
 	// Main loop
 	while (!glfwWindowShouldClose(window))
 	{
 
-		//This waits for user input or updates after 1.0 secs
-		glfwWaitEventsTimeout(1.0f);
-		//glfwPollEvents();
+		glfwWaitEvents();
 
 		std::chrono::high_resolution_clock::time_point t1 = std::chrono::high_resolution_clock::now();
 
-		//TODO: Not sure if viewport is depecrated or not
-		//GLCall(glViewport(0, 0, display_w, display_h));
+		glBindFramebuffer(GL_DRAW_FRAMEBUFFER, fbo);
+		glEnable(GL_DEPTH_TEST);
+		glDepthFunc(GL_LESS);
+		int width, height;
+		glfwGetFramebufferSize(window, &width, &height);
+		glViewport(0, 0, width*2, height*2);
+		
 		glClear(GL_COLOR_BUFFER_BIT|GL_DEPTH_BUFFER_BIT);
 
 		Camera::GetInstance()->update();
-
 		RectangleRenderer::GetInstance()->render();
-		textRenderer.render();
+		TextRenderer::GetInstance()->render();
+
+		glBindFramebuffer(GL_FRAMEBUFFER, 0);
+		glDisable(GL_DEPTH_TEST);
+		glViewport(0, 0, width, height);
+		glClear(GL_COLOR_BUFFER_BIT|GL_DEPTH_BUFFER_BIT);
+		glUseProgram(screenShader);
+		glBindVertexArray(screenVAO);
+		glActiveTexture(0);
+		glBindTexture(GL_TEXTURE_2D, texture);
+		glDrawArrays(GL_TRIANGLES, 0, 6);
 
 		std::chrono::high_resolution_clock::time_point t2 = std::chrono::high_resolution_clock::now();
 		std::chrono::duration<double, std::milli> time_span = t2 - t1;
@@ -97,14 +181,28 @@ int main(int, char**)
 		//Swap forward and backward buffer
 		glfwSwapBuffers(window);
 
+		t += 0.1f;
 	}
 
 	RectangleRenderer::GetInstance()->deinit();
-	textRenderer.deinit();
+	TextRenderer::GetInstance()->deinit();
+	
+	glDeleteTextures(1, &texture);
+	glDeleteBuffers(1, &screenVBO);
+	glDeleteVertexArrays(1, &screenVAO);
+	glDeleteRenderbuffers(1, &rbo);
+	glDeleteProgram(screenShader);
+	glDeleteFramebuffers(1, &fbo);
+
+	delete RectangleRenderer::GetInstance();
+	delete Camera::GetInstance();
+	delete TextRenderer::GetInstance();
 
 	//Cleanup
 	glfwDestroyWindow(window);
 	glfwTerminate();
+
+	_CrtDumpMemoryLeaks();
 
 	return 0;
 }

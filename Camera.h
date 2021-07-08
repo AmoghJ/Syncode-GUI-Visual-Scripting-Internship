@@ -12,6 +12,8 @@ protected:
 
 	Camera();
 
+	glm::vec2 windowSize;
+
 public:
 	glm::vec3 position;
 	glm::vec3 zoom;
@@ -43,6 +45,8 @@ public:
 	glm::mat4 getMVP();
 	glm::mat4 getViewMatrix();
 	void setPosition(glm::vec3 _p);
+
+	void setWindowSize(glm::vec2 size);
 
 	static void key_callback(GLFWwindow* window, int key, int scancode, int action, int mods);
 };
