@@ -31,6 +31,9 @@ Camera::Camera() {
 }
 
 void Camera::update() {
+
+	center = glm::vec3(640.0f, 360.0f, 0.0f) + position;
+
 	view = glm::translate(glm::mat4(1.0f), -position) * glm::translate(glm::mat4(1.0f), center) * glm::scale(glm::mat4(1.0f),zoom) * glm::translate(glm::mat4(1.0f), -center);
 	
 	mvp = proj * view;
@@ -55,19 +58,19 @@ void Camera::setPosition(glm::vec3 _p) {
 void Camera::key_callback(GLFWwindow* window, int key, int scancode, int action, int mods) {
 
 	if (key == GLFW_KEY_W) {
-		GetInstance()->position.y -= 3.0f/GetInstance()->zoom.x;
+		GetInstance()->position.y -= 10.0f/GetInstance()->zoom.x;
 	}
 
 	if (key == GLFW_KEY_S) {
-		GetInstance()->position.y += 3.0f/GetInstance()->zoom.x;
+		GetInstance()->position.y += 10.0f/GetInstance()->zoom.x;
 	}
 
 	if (key == GLFW_KEY_A) {
-		GetInstance()->position.x -= 3.0f/ GetInstance()->zoom.x;
+		GetInstance()->position.x -= 10.0f/GetInstance()->zoom.x;
 	}
 
 	if (key == GLFW_KEY_D) {
-		GetInstance()->position.x += 3.0f/ GetInstance()->zoom.x;
+		GetInstance()->position.x += 10.0f/GetInstance()->zoom.x;
 	}
 
 	if (key == GLFW_KEY_Q) {

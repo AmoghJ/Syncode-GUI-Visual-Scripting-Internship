@@ -332,6 +332,10 @@ Rectangle* RectangleRenderer::addRectangle(glm::vec2 pos, glm::vec2 size, float 
 
 void RectangleRenderer::deinit() {
 	deleteRectangleShader();
+
+	glDeleteVertexArrays(1, &vertexArrayObject);
+	glDeleteBuffers(1, &vertexBuffer);
+	glDeleteBuffers(1, &rectBuffer);
 }
 
 unsigned int RectangleRenderer::getRectangleShader() {

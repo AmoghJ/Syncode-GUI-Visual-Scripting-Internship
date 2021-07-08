@@ -16,6 +16,7 @@
 #include "Camera.h"
 #include "RectangleRenderer.h"
 #include "Rectangle.h"
+#include "TextRenderer.h"
 
 #include "gtc/random.hpp"
 /*Basic OpenGL setup code
@@ -59,25 +60,17 @@ int main(int, char**)
 	glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
 
 
-	//setRectangleVertices();
 
-	std::vector<Rectangle*> rects;
-
-	for (int i = 0; i < 10000; i++) {
-		Rectangle* rect = RectangleRenderer::GetInstance()->addRectangle(glm::vec2(glm::linearRand(-1280.0f*4,1280.0f*4),glm::linearRand(-720.0f*4,720.0f*4)), glm::vec2(glm::linearRand(100.0f,500.0f), glm::linearRand(100.0f,500.0f)), glm::linearRand(0.0f,50.0f), glm::linearRand(0.0f, 50.0f), glm::linearRand(0.0f, 50.0f), glm::linearRand(0.0f, 50.0f), glm::vec3(glm::linearRand(0.0f,1.0f), glm::linearRand(0.0f, 1.0f), glm::linearRand(0.0f, 1.0f)));
-
-		rects.push_back(rect);
-	}
-
-	RectangleRenderer::GetInstance()->addRectangle(glm::vec2(0.0f), glm::vec2(400.0f, 200.0f), 5.0f, 5.0f, 5.0f, 5.0f, glm::vec3(1.0f));
-	//RectangleRenderer::GetInstance()->addRectangle(glm::vec2(-50.0f,-50.0f), glm::vec2(50.0f, 50.0f), 5.0f, 5.0f, 5.0f, 5.0f, glm::vec3(1.00f));
-
-	//Camera::GetInstance()->setPosition(glm::vec3(640.0f, 360.0f, 0.0f));
+	Camera::GetInstance()->setPosition(glm::vec3(-640.0f, -360.0f, 0.0f));
 	glfwSetKeyCallback(window, Camera::GetInstance()->key_callback);
 
-	
+	TextRenderer textRenderer;
+	textRenderer.initializeFont();
 
-	float t = 0;
+	textRenderer.setText("the quick brown fox jumps over the lazy dog");
+
+	RectangleRenderer::GetInstance()->addRectangle(glm::vec2(-250.0f, -250.0f), glm::vec2(500.0f, 500.0f), 250.0f, 250.0f, 250.0f, 250.0f, glm::vec3(1.0f, 0.0f, 0.0f));
+	
 	// Main loop
 	while (!glfwWindowShouldClose(window))
 	{
@@ -95,19 +88,19 @@ int main(int, char**)
 		Camera::GetInstance()->update();
 
 		RectangleRenderer::GetInstance()->render();
+		textRenderer.render();
 
 		std::chrono::high_resolution_clock::time_point t2 = std::chrono::high_resolution_clock::now();
 		std::chrono::duration<double, std::milli> time_span = t2 - t1;
-		std::cout << time_span.count() << " ms " << 1000.0f/time_span.count() << " fps " << std::endl;
+		//std::cout << time_span.count() << " ms " << 1000.0f/time_span.count() << " fps " << std::endl;
 
 		//Swap forward and backward buffer
 		glfwSwapBuffers(window);
 
-		t += 0.1f;
-
 	}
 
 	RectangleRenderer::GetInstance()->deinit();
+	textRenderer.deinit();
 
 	//Cleanup
 	glfwDestroyWindow(window);
