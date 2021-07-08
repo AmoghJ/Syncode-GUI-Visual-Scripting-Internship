@@ -22,8 +22,11 @@ void TextLabel::wrapHorizontalInBoundingBox() {
     for (int i = 0; i < text.length(); i++) {
         GlyphInfo g1 = TextRenderer::GetInstance()->getGlyphInfo(txt[i]);
 
-        if (g1.size.x != 0 && ((int)txt[i]) != 32) {
-            totalWidth += g1.size.x * TextRenderer::GetInstance()->getAtlasInfo().fontSize * fontSize;
+        if ((int)txt[i] == 32) {
+            totalWidth += g1.advance * TextRenderer::GetInstance()->atlasInfo.fontSize * fontSize;
+        }
+        else if (g1.size.x != 0 && ((int)txt[i]) != 32) {
+            totalWidth += (g1.advance) * TextRenderer::GetInstance()->atlasInfo.fontSize * fontSize;
         }
     }
 
