@@ -927,6 +927,12 @@
     <ClInclude Include="src\TextRenderer.h">
       <Filter>src</Filter>
     </ClInclude>
+    <ClInclude Include="src\Bezier.h">
+      <Filter>src</Filter>
+    </ClInclude>
+    <ClInclude Include="src\BezierRenderer.h">
+      <Filter>src</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="libs\gl3w\GL\gl3w.c">
@@ -957,6 +963,12 @@
       <Filter>src</Filter>
     </ClCompile>
     <ClCompile Include="src\TextRenderer.cpp">
+      <Filter>src</Filter>
+    </ClCompile>
+    <ClCompile Include="src\BezierRenderer.cpp">
+      <Filter>src</Filter>
+    </ClCompile>
+    <ClCompile Include="src\Bezier.cpp">
       <Filter>src</Filter>
     </ClCompile>
   </ItemGroup>
@@ -1379,6 +1391,9 @@
       <Filter>res\shaders</Filter>
     </None>
     <None Include="res\shaders\Screen.shader">
+      <Filter>res\shaders</Filter>
+    </None>
+    <None Include="res\shaders\Bezier.shader">
       <Filter>res\shaders</Filter>
     </None>
   </ItemGroup>

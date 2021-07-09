@@ -230,6 +230,7 @@ void TextRenderer::render() {
     ASSERT(tex != -1);
     GLCall(glUniform1f(tex, 0));
 
+    //TODO: need to figure out right number of vertices to render
     glDrawArrays(GL_TRIANGLES, 0, glyphVertices.size());
 
 
