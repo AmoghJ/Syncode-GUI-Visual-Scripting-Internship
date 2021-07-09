@@ -145,8 +145,6 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
-    <ClInclude Include="Camera.h" />
-    <ClInclude Include="Error.h" />
     <ClInclude Include="libs\gl3w\GL\gl3w.h" />
     <ClInclude Include="libs\gl3w\GL\glcorearb.h" />
     <ClInclude Include="libs\glm\common.hpp" />
@@ -431,17 +429,29 @@
     <ClInclude Include="libs\glm\vec3.hpp" />
     <ClInclude Include="libs\glm\vec4.hpp" />
     <ClInclude Include="libs\glm\vector_relational.hpp" />
-    <ClInclude Include="Rectangle.h" />
-    <ClInclude Include="RectangleRenderer.h" />
-    <ClInclude Include="Shaders.h" />
+    <ClInclude Include="src\Camera.h" />
+    <ClInclude Include="src\Enum.h" />
+    <ClInclude Include="src\Error.h" />
+    <ClInclude Include="src\JsonParserAtlas.h" />
+    <ClInclude Include="src\Rectangle.h" />
+    <ClInclude Include="src\RectangleRenderer.h" />
+    <ClInclude Include="src\RenderElement.h" />
+    <ClInclude Include="src\Shaders.h" />
+    <ClInclude Include="src\stb_image.h" />
+    <ClInclude Include="src\TextLabel.h" />
+    <ClInclude Include="src\TextRenderer.h" />
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="Camera.cpp" />
     <ClCompile Include="libs\gl3w\GL\gl3w.c" />
     <ClCompile Include="libs\glm\detail\glm.cpp" />
-    <ClCompile Include="Rectangle.cpp" />
-    <ClCompile Include="RectangleRenderer.cpp" />
+    <ClCompile Include="src\Camera.cpp" />
     <ClCompile Include="src\main.cpp" />
+    <ClCompile Include="src\Rectangle.cpp" />
+    <ClCompile Include="src\RectangleRenderer.cpp" />
+    <ClCompile Include="src\RenderElement.cpp" />
+    <ClCompile Include="src\stb_image.cpp" />
+    <ClCompile Include="src\TextLabel.cpp" />
+    <ClCompile Include="src\TextRenderer.cpp" />
   </ItemGroup>
   <ItemGroup>
     <None Include="libs\glm\detail\func_common.inl" />
@@ -582,6 +592,8 @@
     <None Include="libs\glm\gtx\wrap.inl" />
     <None Include="res\shaders\Basic.shader" />
     <None Include="res\shaders\Rectangle.shader" />
+    <None Include="res\shaders\Screen.shader" />
+    <None Include="res\shaders\Text.shader" />
   </ItemGroup>
   <ItemGroup>
     <Text Include="libs\glm\CMakeLists.txt" />

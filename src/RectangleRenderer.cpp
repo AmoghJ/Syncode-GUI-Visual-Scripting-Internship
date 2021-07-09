@@ -289,9 +289,9 @@ void RectangleRenderer::render() {
 //TODO: Add functionality to remove rectangle
 //TODO: Sort rectangle order
 
-Rectangle* RectangleRenderer::addRectangle(glm::vec2 pos, glm::vec2 size, float r1, float r2, float r3, float r4, glm::vec3 color) {
+Rectangle* RectangleRenderer::addRectangle(glm::vec2 pos, glm::vec2 size, float r1, float r2, float r3, float r4, glm::vec3 color, float zDepth) {
 
-	Rectangle* rect = new Rectangle(pos, size, r1, r2, r3, r4, color);
+	Rectangle* rect = new Rectangle(pos, size, r1, r2, r3, r4, color, zDepth);
 	rect->index = rectangles.size();
 
 	rectangles.push_back(rect);
@@ -308,6 +308,7 @@ Rectangle* RectangleRenderer::addRectangle(glm::vec2 pos, glm::vec2 size, float 
 		rectData.push_back(rectangles[i]->color.r);
 		rectData.push_back(rectangles[i]->color.g);
 		rectData.push_back(rectangles[i]->color.b);
+		rectData.push_back(rectangles[i]->zDepth);
 	}
 
 	glBindVertexArray(vertexArrayObject);
@@ -316,15 +317,15 @@ Rectangle* RectangleRenderer::addRectangle(glm::vec2 pos, glm::vec2 size, float 
 	glBufferData(GL_ARRAY_BUFFER, sizeof(float) * rectData.size(), rectData.data(), GL_DYNAMIC_DRAW);
 
 	glEnableVertexAttribArray(6);
-	glVertexAttribPointer(6, 4, GL_FLOAT, GL_FALSE, sizeof(float) * 11, 0);
+	glVertexAttribPointer(6, 4, GL_FLOAT, GL_FALSE, sizeof(float) * 12, 0);
 	glVertexAttribDivisor(6, 1);
 
 	glEnableVertexAttribArray(7);
-	glVertexAttribPointer(7, 4, GL_FLOAT, GL_FALSE, sizeof(float) * 11, (GLvoid*)(sizeof(float) * 4));
+	glVertexAttribPointer(7, 4, GL_FLOAT, GL_FALSE, sizeof(float) * 12, (GLvoid*)(sizeof(float) * 4));
 	glVertexAttribDivisor(7, 1);
 
 	glEnableVertexAttribArray(8);
-	glVertexAttribPointer(8, 3, GL_FLOAT, GL_FALSE, sizeof(float) * 11, (GLvoid*)(sizeof(float) * 8));
+	glVertexAttribPointer(8, 4, GL_FLOAT, GL_FALSE, sizeof(float) * 12, (GLvoid*)(sizeof(float) * 8));
 	glVertexAttribDivisor(8, 1);
 
 	return rect;
@@ -332,6 +333,14 @@ Rectangle* RectangleRenderer::addRectangle(glm::vec2 pos, glm::vec2 size, float 
 
 void RectangleRenderer::deinit() {
 	deleteRectangleShader();
+
+	glDeleteVertexArrays(1, &vertexArrayObject);
+	glDeleteBuffers(1, &vertexBuffer);
+	glDeleteBuffers(1, &rectBuffer);
+
+	for (int i = 0; i < rectangles.size(); i++) {
+		delete rectangles.at(i);
+	}
 }
 
 unsigned int RectangleRenderer::getRectangleShader() {
@@ -353,29 +362,32 @@ void RectangleRenderer::deleteRectangleShader() {
 void RectangleRenderer::updateRectangle(Rectangle* rectangle) {
 	int index = rectangle->index;
 
-	rectangles[index]->pos = rectangle->pos;
+	//Probably redudant so commented it out
+	/*rectangles[index]->pos = rectangle->pos;
 	rectangles[index]->size = rectangle->size;
 	rectangles[index]->r0 = rectangle->r0;
 	rectangles[index]->r1 = rectangle->r1;
 	rectangles[index]->r2 = rectangle->r2;
 	rectangles[index]->r3 = rectangle->r3;
 	rectangles[index]->color = rectangle->color;
+	rectangles[index]->zDepth = rectangle->zDepth;*/
 
-	rectData[index * 11 + 0] = rectangle->pos.x;
-	rectData[index * 11 + 1] = rectangle->pos.y;
-	rectData[index * 11 + 2] = rectangle->size.x;
-	rectData[index * 11 + 3] = rectangle->size.y;
-	rectData[index * 11 + 4] = rectangle->r0;
-	rectData[index * 11 + 5] = rectangle->r1;
-	rectData[index * 11 + 6] = rectangle->r2;
-	rectData[index * 11 + 7] = rectangle->r3;
-	rectData[index * 11 + 8] = rectangle->color.r;
-	rectData[index * 11 + 9] = rectangle->color.g;
-	rectData[index * 11 + 10] = rectangle->color.b;
+	rectData[index * 12 + 0] = rectangle->pos.x;
+	rectData[index * 12 + 1] = rectangle->pos.y;
+	rectData[index * 12 + 2] = rectangle->size.x;
+	rectData[index * 12 + 3] = rectangle->size.y;
+	rectData[index * 12 + 4] = rectangle->r0;
+	rectData[index * 12 + 5] = rectangle->r1;
+	rectData[index * 12 + 6] = rectangle->r2;
+	rectData[index * 12 + 7] = rectangle->r3;
+	rectData[index * 12 + 8] = rectangle->color.r;
+	rectData[index * 12 + 9] = rectangle->color.g;
+	rectData[index * 12 + 10] = rectangle->color.b;
+	rectData[index * 12 + 11] = rectangle->zDepth;
 
 	glBindVertexArray(vertexArrayObject);
 	glBindBuffer(GL_ARRAY_BUFFER,rectBuffer);
-	GLCall(glBufferSubData(GL_ARRAY_BUFFER, index * sizeof(float) * 11, sizeof(float) * 11, rectData.data()));
+	glBufferSubData(GL_ARRAY_BUFFER, index * sizeof(float) * 12, sizeof(float) * 12, &rectData[index*12]);
 
 	rectangle->update = false;
 }
