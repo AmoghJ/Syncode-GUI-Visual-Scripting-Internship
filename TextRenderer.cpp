@@ -25,8 +25,9 @@ TextRenderer* TextRenderer::GetInstance()
 
 void TextRenderer::initializeFont() {
 
+    //TODO: Add functionality to load fonts dynamically
 
-    std::ifstream i("atlas.json");
+    std::ifstream i("fonts/atlas.json");
     nlohmann::json j;
     i >> j;
 
@@ -61,7 +62,7 @@ void TextRenderer::initializeFont() {
     }
 
     stbi_set_flip_vertically_on_load(1);
-    atlasBuffer = stbi_load("atlas.bmp", &atlasWidth, &atlasHeight, &bpp, 4);
+    atlasBuffer = stbi_load("fonts/atlas.bmp", &atlasWidth, &atlasHeight, &bpp, 4);
   
 
     i.close();
