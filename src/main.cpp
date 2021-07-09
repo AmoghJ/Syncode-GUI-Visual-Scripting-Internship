@@ -24,8 +24,6 @@
 #include "RenderElement.h"
 
 #include "gtc/random.hpp"
-/*Basic OpenGL setup code
-Draws rounded rectangle*/
 
 void window_size_callback(GLFWwindow* window, int width, int height)
 {
@@ -128,21 +126,29 @@ int main(int, char**)
 	glfwSetKeyCallback(window, Camera::GetInstance()->key_callback);
 
 	TextRenderer::GetInstance()->initializeFont();
-	//TextRenderer::GetInstance()->enableBoundingBox();
+	TextRenderer::GetInstance()->enableBoundingBox();
 
 	RectangleRenderer::GetInstance()->addRectangle(glm::vec2(0.0f), glm::vec2(120.0f,70.0f), 3.0f, 3.0f, 3.0f, 3.0f, glm::vec3(115.0f / 255.0f), 0.0f);
 	RectangleRenderer::GetInstance()->addRectangle(glm::vec2(0.0f), glm::vec2(120.0f, 4.0f), 3.0f, 3.0f, 0.0f, 0.0f, glm::vec3(232.0f / 255.0f, 93.0f / 255.0f, 77.0f / 255.0f), 0.0001f);
 
-	TextLabel* label = TextRenderer::GetInstance()->addText("Add", 0.1f, glm::vec2(0.0f,12.0f), Pivot::CENTER);
-	label->setFontSize(0.15f);
-	((RenderElement*)label)->setBox(glm::vec2(0.0f, 0.0f), glm::vec2(120.0f, 9.0f));
+	TextLabel* label = TextRenderer::GetInstance()->addText("Add", 0.15f, glm::vec2(0.0f,0.0f), Pivot::CENTER);
+	((RenderElement*)label)->setBox(glm::vec2(0.0f, 5.0f), glm::vec2(120.0f, 14.0f));
 	((RenderElement*)label)->setZDepth(0.0001f);
 
-	RectangleRenderer::GetInstance()->addRectangle(glm::vec2(0.0f, 24.0f), glm::vec2(115.0f, 15.0f), 0.0f, 2.0f, 0.0f, 0.0f, glm::vec3(51.0f/255.0f), 0.0001f);
-	RectangleRenderer::GetInstance()->addRectangle(glm::vec2(-7.5f, 24.0f), glm::vec2(7.5f, 15.0f), 7.5f, 0.0f, 0.0f, 7.5f, glm::vec3(65.0f/255.0f,169.0f/255.0f,213.0f/255.0f), 0.0001f);
+	RectangleRenderer::GetInstance()->addRectangle(glm::vec2(0.0f, 24.0f), glm::vec2(115.0f, 12.0f), 0.0f, 2.0f, 0.0f, 0.0f, glm::vec3(51.0f/255.0f), 0.0001f);
+	RectangleRenderer::GetInstance()->addRectangle(glm::vec2(-6.0f, 24.0f), glm::vec2(6.0f, 12.0f), 6.0f, 0.0f, 0.0f, 6.0f, glm::vec3(65.0f/255.0f,169.0f/255.0f,213.0f/255.0f), 0.0001f);
+	RectangleRenderer::GetInstance()->addRectangle(glm::vec2(0.0f, 24.0f), glm::vec2(50.5f, 12.0f), 0.0f, 0.0f, 0.0f, 0.0f, glm::vec3(65.0f / 255.0f, 169.0f / 255.0f, 213.0f / 255.0f), 0.0002f);
 
-	RectangleRenderer::GetInstance()->addRectangle(glm::vec2(0.0f, 42.0f), glm::vec2(115.0f, 15.0f), 0.0f, 0.0f, 2.0f, 0.0f, glm::vec3(51.0f / 255.0f), 0.0001f);
-	RectangleRenderer::GetInstance()->addRectangle(glm::vec2(-7.5f, 42.0f), glm::vec2(7.5f, 15.0f), 7.5f, 0.0f, 0.0f, 7.5f, glm::vec3(65.0f / 255.0f, 169.0f / 255.0f, 213.0f / 255.0f), 0.0001f);
+	label = TextRenderer::GetInstance()->addText("Value 1", 0.11f, glm::vec2(0.0f, 0.0f));
+	((RenderElement*)label)->setBox(glm::vec2(3.0f, 27.0f), glm::vec2(50.0f, 33.0f));
+	((RenderElement*)label)->setZDepth(0.0003f);
+
+	RectangleRenderer::GetInstance()->addRectangle(glm::vec2(0.0f, 38.0f), glm::vec2(115.0f, 12.0f), 0.0f, 0.0f, 2.0f, 0.0f, glm::vec3(51.0f / 255.0f), 0.0001f);
+	RectangleRenderer::GetInstance()->addRectangle(glm::vec2(-6.0f, 38.0f), glm::vec2(6.0f, 12.0f), 6.0f, 0.0f, 0.0f, 6.0f, glm::vec3(65.0f / 255.0f, 169.0f / 255.0f, 213.0f / 255.0f), 0.0001f);
+
+	label = TextRenderer::GetInstance()->addText("Value 2", 0.11f, glm::vec2(0.0f, 0.0f));
+	((RenderElement*)label)->setBox(glm::vec2(3.0f, 41.0f), glm::vec2(50.0f, 47.0f));
+	((RenderElement*)label)->setZDepth(0.0002f);
 
 	float t = 0;
 	// Main loop

@@ -139,12 +139,12 @@ TextLabel* TextRenderer::addText(const std::string& text, float fontSize, glm::v
     float posOffsetY = 0.0f;
 
     if (pivot == Pivot::BOTTOM_LEFT) {
-        posOffsetX = 0.0f;
-        posOffsetY = 0.0f;
+        posOffsetX = label->box.x0;
+        posOffsetY = label->box.y1;
     }
     else if (pivot == Pivot::CENTER) {
         posOffsetX = -totalWidth / 2.0f;
-        posOffsetY = (label->box.y1 - label->box.y0) / 2.0f;
+        posOffsetY = -(label->box.y1 - label->box.y0) / 2.0f;
     }
     else if (pivot == Pivot::TOP_LEFT) {
         posOffsetX = 0.0f;
@@ -257,16 +257,17 @@ void TextRenderer::render() {
         for (int i = 0; i < labels.size(); i++) {
 
             BoundingBox bb = labels.at(i)->box;
+            float zDepth = labels.at(i)->zDepth;
 
             float screenVertices[] = {
-               bb.x0, bb.y0, 0.0f, 1.0f,
-               bb.x0, bb.y1, 0.0f, 1.0f,
-               bb.x0, bb.y1, 0.0f, 1.0f,
-               bb.x1, bb.y1, 0.0f, 1.0f,
-               bb.x1, bb.y1, 0.0f, 1.0f,
-               bb.x1, bb.y0, 0.0f, 1.0f,
-               bb.x1, bb.y0, 0.0f, 1.0f,
-               bb.x0, bb.y0, 0.0f, 1.0f,
+               bb.x0, bb.y0, zDepth, 1.0f,
+               bb.x0, bb.y1, zDepth, 1.0f,
+               bb.x0, bb.y1, zDepth, 1.0f,
+               bb.x1, bb.y1, zDepth, 1.0f,
+               bb.x1, bb.y1, zDepth, 1.0f,
+               bb.x1, bb.y0, zDepth, 1.0f,
+               bb.x1, bb.y0, zDepth, 1.0f,
+               bb.x0, bb.y0, zDepth, 1.0f,
             };
 
             glBufferData(GL_ARRAY_BUFFER, sizeof(float) * 4 * 8, screenVertices, GL_DYNAMIC_DRAW);
@@ -291,12 +292,12 @@ void TextRenderer::updateLabel(TextLabel* label) {
     float posOffsetY = 0.0f;
 
     if (label->pivot == Pivot::BOTTOM_LEFT) {
-        posOffsetX = 0.0f;
-        posOffsetY = 0.0f;
+        posOffsetX = label->box.x0;
+        posOffsetY = label->box.y1;
     }
     else if (label->pivot == Pivot::CENTER) {
-        posOffsetX = (label->box.x1 - label->box.x0)/2.0f - totalWidth / 2.0f;
-        posOffsetY = (label->box.y1 - label->box.y0) / 2.0f;
+        posOffsetX = label->box.x0 + (label->box.x1 - label->box.x0)/2.0f - totalWidth / 2.0f;
+        posOffsetY = label->box.y0 + (label->box.y1 - label->box.y0) / 2.0f + atlasInfo.fontSize * label->fontSize/2.0f;
     }
     else if (label->pivot == Pivot::TOP_LEFT) {
         posOffsetX = 0.0f;
@@ -360,7 +361,7 @@ void TextRenderer::updateLabel(TextLabel* label) {
 
     glBindVertexArray(vao);
     glBindBuffer(GL_ARRAY_BUFFER, vbo);
-    glBufferSubData(GL_ARRAY_BUFFER, index * sizeof(float) * 30 + bufferOffset, sizeof(float) * 30 * label->text.size(), &glyphVertices[index * 30 + bufferOffset]);
+    glBufferSubData(GL_ARRAY_BUFFER, sizeof(float)*bufferOffset, sizeof(float) * 30 * label->text.size(), &glyphVertices[bufferOffset]);
 
     label->update = false;
 }

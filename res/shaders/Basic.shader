@@ -7,7 +7,7 @@ uniform mat4 u_MVP;
 
 void main() {
 	
-	gl_Position = u_MVP * vec4(position.x,position.y,0.0f,1.0f);
+	gl_Position = u_MVP * vec4(position.x,position.y,position.z,1.0f);
 
 };
 
