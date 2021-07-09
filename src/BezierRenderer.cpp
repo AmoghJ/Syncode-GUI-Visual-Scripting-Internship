@@ -38,6 +38,11 @@ BezierRenderer::BezierRenderer() {
 
 void BezierRenderer::render() {
 
+	for (int i = 0; i < bezierCurves.size(); i++) {
+		if (bezierCurves.at(i)->update)
+			updateBezierCurve(bezierCurves.at(i));
+	}
+
 	glBindVertexArray(vao);
 	glUseProgram(bezierShader);
 
@@ -119,6 +124,70 @@ Bezier* BezierRenderer::addBezierCurve(glm::vec2 v1, glm::vec2 v2, glm::vec2 v3,
 
 void BezierRenderer::updateBezierCurve(Bezier* bezier) {
 
+	int index = bezier->index;
+	int offset = 0;
+
+	for (int i = 0; i < index; i++) {
+		offset += bezierCurves.at(i)->resolution;
+	}
+	//bezierCurves.push_back(bezier);
+
+	std::vector<float> tempCP;
+	tempCP.push_back(bezier->controlPoints[0].x);
+	tempCP.push_back(bezier->controlPoints[0].y);
+	tempCP.push_back(bezier->controlPoints[1].x);
+	tempCP.push_back(bezier->controlPoints[1].y);
+	tempCP.push_back(bezier->controlPoints[2].x);
+	tempCP.push_back(bezier->controlPoints[2].y);
+	tempCP.push_back(bezier->controlPoints[3].x);
+	tempCP.push_back(bezier->controlPoints[3].y);
+
+	int c[4];
+	int n = 3;
+
+	bezierCoefficients(n, c);
+
+	int counter = 0;
+
+	for (float u = 0; u < 1.0f; u += 1.0f / ((float)bezier->resolution - 1)) {
+		float x = 0;
+		float y = 0;
+
+		for (int k = 0; k < 4; k++) {
+			float blend = c[k] * glm::pow(u, k) * glm::pow(1 - u, n - k);
+			x += tempCP[k * 2 + 0] * blend;
+			y += tempCP[k * 2 + 1] * blend;
+		}
+
+		bezierVertices[offset + counter * 7 + 0] = x;
+		bezierVertices[offset + counter * 7 + 1] = y;
+		bezierVertices[offset + counter * 7 + 2] = bezier->zDepth;
+		bezierVertices[offset + counter * 7 + 3] = 1.0f;
+
+		bezierVertices[offset + counter * 7 + 4] = bezier->color.x;
+		bezierVertices[offset + counter * 7 + 5] = bezier->color.y;
+		bezierVertices[offset + counter * 7 + 6] = bezier->color.z;
+
+		counter++;
+	}
+
+	//Push last point in twice
+	//So that GL_LINES_STRIP doesnt extend to next line
+
+	bezierVertices[offset + counter * 7 + 0] = bezier->controlPoints[3].x;
+	bezierVertices[offset + counter * 7 + 1] = bezier->controlPoints[3].y;
+	bezierVertices[offset + counter * 7 + 2] = bezier->zDepth;
+	bezierVertices[offset + counter * 7 + 3] = 1.0f;
+
+	bezierVertices[offset + counter * 7 + 4] = bezier->color.x;
+	bezierVertices[offset + counter * 7 + 5] = bezier->color.y;
+	bezierVertices[offset + counter * 7 + 6] = bezier->color.z;
+
+	glBindVertexArray(vao);
+	glBindBuffer(GL_ARRAY_BUFFER, vbo);
+	glBufferSubData(GL_ARRAY_BUFFER, sizeof(float) * offset * 7, sizeof(float) * 7 * bezier->resolution, &bezierVertices[offset]);
+
+	bezier->update = false;
 }
 
 void BezierRenderer::deinit() {

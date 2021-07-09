@@ -153,9 +153,12 @@ int main(int, char**)
 	TextRenderer::GetInstance()->initializeFont();
 	//TextRenderer::GetInstance()->enableBoundingBox();
 
-	BezierRenderer::GetInstance()->addBezierCurve(glm::vec2(0.0f), glm::vec2(20.0f, 20.0f), glm::vec2(80.0f, 20.0f), glm::vec2(100.0f, 0.0f),glm::vec3(1.0f),10);
+	Bezier* bezier = BezierRenderer::GetInstance()->addBezierCurve(glm::vec2(0.0f), glm::vec2(20.0f, 20.0f), glm::vec2(80.0f, 20.0f), glm::vec2(100.0f, 0.0f),glm::vec3(1.0f),10);
+	bezier->setColor(glm::vec3(0.0f, 1.0f, 0.0f));
 
-	BezierRenderer::GetInstance()->addBezierCurve(glm::vec2(0.0f, 100.0f), glm::vec2(20.0f, 120.0f), glm::vec2(80.0f, 120.0f), glm::vec2(100.0f, 100.0f), glm::vec3(1.0f), 10);
+	bezier = BezierRenderer::GetInstance()->addBezierCurve(glm::vec2(0.0f, 100.0f), glm::vec2(20.0f, 120.0f), glm::vec2(80.0f, 120.0f), glm::vec2(100.0f, 100.0f), glm::vec3(1.0f), 10);
+	bezier->setColor(glm::vec3(0.0f, 0.0f, 1.0f));
+
 
 	float t = 0;
 	// Main loop
