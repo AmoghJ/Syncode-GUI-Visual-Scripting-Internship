@@ -304,7 +304,12 @@ void TextRenderer::updateLabel(TextLabel* label) {
         posOffsetY = label->box.y0 + atlasInfo.fontSize * label->fontSize;
     }
     else if (label->pivot == Pivot::TOP_RIGHT) {
-        //posOffsetX = 
+        posOffsetX = label->box.x1 - totalWidth;
+        posOffsetY = label->box.y0 + atlasInfo.fontSize * label->fontSize;
+    }
+    else if (label->pivot == Pivot::BOTTOM_RIGHT) {
+        posOffsetX = label->box.x1 - totalWidth;
+        posOffsetY = label->box.y1;
     }
 
     //Calculate how far off in the buffer we are, to accomodate for label's text size

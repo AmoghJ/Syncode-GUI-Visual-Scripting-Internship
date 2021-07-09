@@ -5,6 +5,11 @@
 Camera* Camera::camera_ = nullptr;
 
 void Camera::setWindowSize(glm::vec2 size) {
+
+	//TODO: Need to fix camera position when window is resized
+	position.x += (-size.x + windowSize.x)/zoom.x;
+	position.y += (-size.y + windowSize.y )/ zoom.x;
+
 	windowSize = size;
 	proj = glm::ortho(0.0f, windowSize.x, windowSize.y, 0.0f, -1.0f, 1.0f);
 	center = glm::vec3(windowSize.x / 2.0f, windowSize.y / 2.0f, 0.0f);

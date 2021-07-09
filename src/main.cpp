@@ -25,9 +25,34 @@
 
 #include "gtc/random.hpp"
 
+unsigned int fbo;
+unsigned int rbo;
+unsigned int texture;
+
+//TODO: Add these in a proper class and handle inside it
 void window_size_callback(GLFWwindow* window, int width, int height)
 {
 	Camera::GetInstance()->setWindowSize(glm::vec2(width*2, height*2));
+
+	glDeleteTextures(1, &texture);
+	glDeleteRenderbuffers(1, &rbo);
+
+	glGenTextures(1, &texture);
+	glBindTexture(GL_TEXTURE_2D, texture);
+	glTexImage2D(GL_TEXTURE_2D, 0, GL_RGB, width* 2, height * 2, 0, GL_RGB, GL_UNSIGNED_BYTE, NULL);
+	glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR);
+	glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
+
+	unsigned int rbo;
+	glGenRenderbuffers(1, &rbo);
+	glBindRenderbuffer(GL_RENDERBUFFER, rbo);
+	glRenderbufferStorage(GL_RENDERBUFFER, GL_DEPTH24_STENCIL8, width * 2, height * 2);
+	//glBindRenderbuffer(GL_RENDERBUFFER, 0);
+
+	glBindFramebuffer(GL_FRAMEBUFFER, fbo);
+	glFramebufferTexture2D(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_TEXTURE_2D, texture, 0);
+	glFramebufferRenderbuffer(GL_FRAMEBUFFER, GL_DEPTH_STENCIL_ATTACHMENT, GL_RENDERBUFFER, rbo);
+	glBindFramebuffer(GL_FRAMEBUFFER, 0);
 }
 
 int main(int, char**)
@@ -68,17 +93,14 @@ int main(int, char**)
 		return 1;
 	}
 
-	unsigned int fbo;
 	glGenFramebuffers(1, &fbo);
 
-	unsigned int texture;
 	glGenTextures(1, &texture);
 	glBindTexture(GL_TEXTURE_2D, texture);
 	glTexImage2D(GL_TEXTURE_2D, 0, GL_RGB, frameWidth*2, frameHeight*2, 0, GL_RGB, GL_UNSIGNED_BYTE, NULL);
 	glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR);
 	glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
-
-	unsigned int rbo;
+	
 	glGenRenderbuffers(1, &rbo);
 	glBindRenderbuffer(GL_RENDERBUFFER, rbo);
 	glRenderbufferStorage(GL_RENDERBUFFER, GL_DEPTH24_STENCIL8, frameWidth*2, frameHeight*2);
@@ -88,6 +110,7 @@ int main(int, char**)
 	glFramebufferTexture2D(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_TEXTURE_2D, texture, 0);
 	glFramebufferRenderbuffer(GL_FRAMEBUFFER, GL_DEPTH_STENCIL_ATTACHMENT, GL_RENDERBUFFER, rbo);
 	glBindFramebuffer(GL_FRAMEBUFFER, 0);
+
 	ShaderProgramSource screenSource = ParseShader("res/shaders/Screen.shader");
 	unsigned int screenShader = CreateShader(screenSource.VertexSource, screenSource.FragmentSource);
 
@@ -126,7 +149,7 @@ int main(int, char**)
 	glfwSetKeyCallback(window, Camera::GetInstance()->key_callback);
 
 	TextRenderer::GetInstance()->initializeFont();
-	TextRenderer::GetInstance()->enableBoundingBox();
+	//TextRenderer::GetInstance()->enableBoundingBox();
 
 	RectangleRenderer::GetInstance()->addRectangle(glm::vec2(0.0f), glm::vec2(120.0f,70.0f), 3.0f, 3.0f, 3.0f, 3.0f, glm::vec3(115.0f / 255.0f), 0.0f);
 	RectangleRenderer::GetInstance()->addRectangle(glm::vec2(0.0f), glm::vec2(120.0f, 4.0f), 3.0f, 3.0f, 0.0f, 0.0f, glm::vec3(232.0f / 255.0f, 93.0f / 255.0f, 77.0f / 255.0f), 0.0001f);
@@ -143,12 +166,26 @@ int main(int, char**)
 	((RenderElement*)label)->setBox(glm::vec2(3.0f, 27.0f), glm::vec2(50.0f, 33.0f));
 	((RenderElement*)label)->setZDepth(0.0003f);
 
+	label = TextRenderer::GetInstance()->addText("0.489", 0.11f, glm::vec2(0.0f, 0.0f), Pivot::BOTTOM_RIGHT);
+	((RenderElement*)label)->setBox(glm::vec2(50.0f, 27.0f), glm::vec2(113.0f, 33.0f));
+	((RenderElement*)label)->setZDepth(0.0003f);
+
 	RectangleRenderer::GetInstance()->addRectangle(glm::vec2(0.0f, 38.0f), glm::vec2(115.0f, 12.0f), 0.0f, 0.0f, 2.0f, 0.0f, glm::vec3(51.0f / 255.0f), 0.0001f);
 	RectangleRenderer::GetInstance()->addRectangle(glm::vec2(-6.0f, 38.0f), glm::vec2(6.0f, 12.0f), 6.0f, 0.0f, 0.0f, 6.0f, glm::vec3(65.0f / 255.0f, 169.0f / 255.0f, 213.0f / 255.0f), 0.0001f);
 
 	label = TextRenderer::GetInstance()->addText("Value 2", 0.11f, glm::vec2(0.0f, 0.0f));
 	((RenderElement*)label)->setBox(glm::vec2(3.0f, 41.0f), glm::vec2(50.0f, 47.0f));
 	((RenderElement*)label)->setZDepth(0.0002f);
+
+	label = TextRenderer::GetInstance()->addText("0.0", 0.11f, glm::vec2(0.0f, 0.0f), Pivot::BOTTOM_RIGHT);
+	((RenderElement*)label)->setBox(glm::vec2(50.0f, 41.0f), glm::vec2(113.0f, 47.0f));
+	((RenderElement*)label)->setZDepth(0.0003f);
+
+	label = TextRenderer::GetInstance()->addText("Sum", 0.11f, glm::vec2(0.0f, 0.0f), Pivot::BOTTOM_RIGHT);
+	((RenderElement*)label)->setBox(glm::vec2(50.0f, 56.0f), glm::vec2(119.0f, 62.0f));
+	((RenderElement*)label)->setZDepth(0.0002f);
+
+	RectangleRenderer::GetInstance()->addRectangle(glm::vec2(120.0f, 54.0f), glm::vec2(6.0f, 12.0f), 0.0f, 6.0f, 6.0f, 0.0f, glm::vec3(65.0f / 255.0f, 169.0f / 255.0f, 213.0f / 255.0f), 0.0001f);
 
 	float t = 0;
 	// Main loop
@@ -185,7 +222,7 @@ int main(int, char**)
 
 		std::chrono::high_resolution_clock::time_point t2 = std::chrono::high_resolution_clock::now();
 		std::chrono::duration<double, std::milli> time_span = t2 - t1;
-		std::cout << time_span.count() << " ms " << 1000.0f/time_span.count() << " fps " << std::endl;
+		//std::cout << time_span.count() << " ms " << 1000.0f/time_span.count() << " fps " << std::endl;
 
 		//Swap forward and backward buffer
 		glfwSwapBuffers(window);
