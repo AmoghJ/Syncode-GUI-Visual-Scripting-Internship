@@ -20,4 +20,5 @@ public:
 	int resolution;
 
 	void setColor(glm::vec3 col);
+	void setControlPoints(glm::vec2 v1, glm::vec2 v2, glm::vec2 v3, glm::vec2 v4);
 };

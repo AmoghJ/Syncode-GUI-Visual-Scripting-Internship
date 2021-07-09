@@ -50,7 +50,7 @@ void BezierRenderer::render() {
 	ASSERT(mvp != -1);
 	glUniformMatrix4fv(mvp, 1, GL_FALSE, &Camera::GetInstance()->getMVP()[0][0]);
 	
-	glLineWidth(5.0f);
+	glLineWidth(lineWidth * Camera::GetInstance()->zoom.x);
 
 	int offset = 0;
 
@@ -211,4 +211,8 @@ void BezierRenderer::bezierCoefficients(int n, int* c) {
 		for (i = n - k;i >= 2;i--)
 			c[k] /= i;
 	}
+}
+
+void BezierRenderer::setLineWidth(float width) {
+	lineWidth = width;
 }

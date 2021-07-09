@@ -7,8 +7,8 @@ Camera* Camera::camera_ = nullptr;
 void Camera::setWindowSize(glm::vec2 size) {
 
 	//TODO: Need to fix camera position when window is resized
-	position.x += (-size.x + windowSize.x)/zoom.x;
-	position.y += (-size.y + windowSize.y )/ zoom.x;
+	//position.x += (-size.x + windowSize.x)/zoom.x;
+	//position.y += (-size.y + windowSize.y )/ zoom.x;
 
 	windowSize = size;
 	proj = glm::ortho(0.0f, windowSize.x, windowSize.y, 0.0f, -1.0f, 1.0f);
@@ -65,6 +65,14 @@ glm::mat4 Camera::getViewMatrix() {
 
 void Camera::setPosition(glm::vec3 _p) {
 	position = _p;
+}
+
+void Camera::setZoom(glm::vec3 _zoom) {
+	zoom = _zoom;
+}
+
+glm::vec3 Camera::getPosition() {
+	return position;
 }
 
 void Camera::key_callback(GLFWwindow* window, int key, int scancode, int action, int mods) {

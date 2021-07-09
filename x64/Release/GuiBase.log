@@ -49,8 +49,8 @@ D:\Work\ARPM Internship\ImGUI\GuiBase\src\main.cpp(125,14): warning C4244: 'init
 D:\Work\ARPM Internship\ImGUI\GuiBase\src\main.cpp(125,19): warning C4838: conversion from 'float' to 'signed char' requires a narrowing conversion
 D:\Work\ARPM Internship\ImGUI\GuiBase\src\main.cpp(125,19): warning C4244: 'initializing': conversion from 'float' to 'signed char', possible loss of data
   Generating code
-  1 of 2193 functions (<0.1%) were compiled, the rest were copied from previous compilation.
+  1 of 2281 functions (<0.1%) were compiled, the rest were copied from previous compilation.
     0 functions were new in current compilation
-    19 functions had inline decision re-evaluated but remain unchanged
+    14 functions had inline decision re-evaluated but remain unchanged
   Finished generating code
   GuiBase.vcxproj -> D:\Work\ARPM Internship\ImGUI\GuiBase\x64\Release\GuiBase.exe

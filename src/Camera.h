@@ -41,10 +41,13 @@ public:
 	void update();
 
 	glm::mat4 getProjectionMatrix();
-
 	glm::mat4 getMVP();
 	glm::mat4 getViewMatrix();
+
+	glm::vec3 getPosition();
+
 	void setPosition(glm::vec3 _p);
+	void setZoom(glm::vec3 zoom);
 
 	void setWindowSize(glm::vec2 size);
 

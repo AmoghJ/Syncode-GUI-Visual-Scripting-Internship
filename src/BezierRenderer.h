@@ -37,6 +37,8 @@ public:
 	unsigned int vbo;
 	unsigned int bezierShader;
 
+	float lineWidth = 1.0f;
+
 	static BezierRenderer* GetInstance();
 
 	std::vector<Bezier*> bezierCurves;
@@ -44,6 +46,8 @@ public:
 
 	Bezier* addBezierCurve(glm::vec2 v1, glm::vec2 v2, glm::vec2 v3, glm::vec2 v4, glm::vec3 col = glm::vec3(1.0f), int res = 4);
 	void updateBezierCurve(Bezier* bezier);
+
+	void setLineWidth(float width);
 
 	void render();
 	void deinit();

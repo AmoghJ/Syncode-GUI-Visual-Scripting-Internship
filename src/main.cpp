@@ -148,17 +148,53 @@ int main(int, char**)
 
 
 	Camera::GetInstance()->setPosition(glm::vec3(-frameWidth, -frameHeight, 0.0f));
+	Camera::GetInstance()->setZoom(glm::vec3(3.0f));
 	glfwSetKeyCallback(window, Camera::GetInstance()->key_callback);
 
 	TextRenderer::GetInstance()->initializeFont();
 	//TextRenderer::GetInstance()->enableBoundingBox();
 
-	Bezier* bezier = BezierRenderer::GetInstance()->addBezierCurve(glm::vec2(0.0f), glm::vec2(20.0f, 20.0f), glm::vec2(80.0f, 20.0f), glm::vec2(100.0f, 0.0f),glm::vec3(1.0f),10);
-	bezier->setColor(glm::vec3(0.0f, 1.0f, 0.0f));
+	RectangleRenderer::GetInstance()->addRectangle(glm::vec2(0.0f), glm::vec2(120.0f, 70.0f), 3.0f, 3.0f, 3.0f, 3.0f, glm::vec3(115.0f / 255.0f), 0.0f);
+	RectangleRenderer::GetInstance()->addRectangle(glm::vec2(0.0f), glm::vec2(120.0f, 4.0f), 3.0f, 3.0f, 0.0f, 0.0f, glm::vec3(232.0f / 255.0f, 93.0f / 255.0f, 77.0f / 255.0f), 0.0001f);
 
-	bezier = BezierRenderer::GetInstance()->addBezierCurve(glm::vec2(0.0f, 100.0f), glm::vec2(20.0f, 120.0f), glm::vec2(80.0f, 120.0f), glm::vec2(100.0f, 100.0f), glm::vec3(1.0f), 10);
-	bezier->setColor(glm::vec3(0.0f, 0.0f, 1.0f));
+	TextLabel* label = TextRenderer::GetInstance()->addText("Add", 0.15f, glm::vec2(0.0f, 0.0f), Pivot::CENTER);
+	((RenderElement*)label)->setBox(glm::vec2(0.0f, 5.0f), glm::vec2(120.0f, 14.0f));
+	((RenderElement*)label)->setZDepth(0.0001f);
 
+	RectangleRenderer::GetInstance()->addRectangle(glm::vec2(0.0f, 24.0f), glm::vec2(115.0f, 12.0f), 0.0f, 2.0f, 0.0f, 0.0f, glm::vec3(51.0f / 255.0f), 0.0001f);
+	RectangleRenderer::GetInstance()->addRectangle(glm::vec2(-6.0f, 24.0f), glm::vec2(6.0f, 12.0f), 6.0f, 0.0f, 0.0f, 6.0f, glm::vec3(65.0f / 255.0f, 169.0f / 255.0f, 213.0f / 255.0f), 0.0001f);
+	RectangleRenderer::GetInstance()->addRectangle(glm::vec2(0.0f, 24.0f), glm::vec2(50.5f, 12.0f), 0.0f, 0.0f, 0.0f, 0.0f, glm::vec3(65.0f / 255.0f, 169.0f / 255.0f, 213.0f / 255.0f), 0.0002f);
+
+	label = TextRenderer::GetInstance()->addText("Value 1", 0.11f, glm::vec2(0.0f, 0.0f));
+	((RenderElement*)label)->setBox(glm::vec2(3.0f, 27.0f), glm::vec2(50.0f, 33.0f));
+	((RenderElement*)label)->setZDepth(0.0003f);
+
+	label = TextRenderer::GetInstance()->addText("0.489", 0.11f, glm::vec2(0.0f, 0.0f), Pivot::BOTTOM_RIGHT);
+	((RenderElement*)label)->setBox(glm::vec2(50.0f, 27.0f), glm::vec2(113.0f, 33.0f));
+	((RenderElement*)label)->setZDepth(0.0003f);
+
+	RectangleRenderer::GetInstance()->addRectangle(glm::vec2(0.0f, 38.0f), glm::vec2(115.0f, 12.0f), 0.0f, 0.0f, 2.0f, 0.0f, glm::vec3(51.0f / 255.0f), 0.0001f);
+	RectangleRenderer::GetInstance()->addRectangle(glm::vec2(-6.0f, 38.0f), glm::vec2(6.0f, 12.0f), 6.0f, 0.0f, 0.0f, 6.0f, glm::vec3(65.0f / 255.0f, 169.0f / 255.0f, 213.0f / 255.0f), 0.0001f);
+
+	label = TextRenderer::GetInstance()->addText("Value 2", 0.11f, glm::vec2(0.0f, 0.0f));
+	((RenderElement*)label)->setBox(glm::vec2(3.0f, 41.0f), glm::vec2(50.0f, 47.0f));
+	((RenderElement*)label)->setZDepth(0.0002f);
+
+	label = TextRenderer::GetInstance()->addText("0.0", 0.11f, glm::vec2(0.0f, 0.0f), Pivot::BOTTOM_RIGHT);
+	((RenderElement*)label)->setBox(glm::vec2(50.0f, 41.0f), glm::vec2(113.0f, 47.0f));
+	((RenderElement*)label)->setZDepth(0.0003f);
+
+	label = TextRenderer::GetInstance()->addText("Sum", 0.11f, glm::vec2(0.0f, 0.0f), Pivot::BOTTOM_RIGHT);
+	((RenderElement*)label)->setBox(glm::vec2(50.0f, 56.0f), glm::vec2(119.0f, 62.0f));
+	((RenderElement*)label)->setZDepth(0.0002f);
+
+	RectangleRenderer::GetInstance()->addRectangle(glm::vec2(120.0f, 54.0f), glm::vec2(6.0f, 12.0f), 0.0f, 6.0f, 6.0f, 0.0f, glm::vec3(65.0f / 255.0f, 169.0f / 255.0f, 213.0f / 255.0f), 0.0001f);
+
+	Bezier* bezier = BezierRenderer::GetInstance()->addBezierCurve(glm::vec2(0.0f), glm::vec2(20.0f, 20.0f), glm::vec2(80.0f, 20.0f), glm::vec2(100.0f, 0.0f),glm::vec3(1.0f),15);
+	bezier->setColor(glm::vec3(65.0f / 255.0f, 169.0f / 255.0f, 213.0f / 255.0f));
+	((RenderElement*)bezier)->setZDepth(0.0003f);
+
+	BezierRenderer::GetInstance()->setLineWidth(5.0f);
 
 	float t = 0;
 	// Main loop
@@ -178,6 +214,20 @@ int main(int, char**)
 		glViewport(0, 0, width*2, height*2);
 		
 		glClear(GL_COLOR_BUFFER_BIT|GL_DEPTH_BUFFER_BIT);
+
+		double xpos, ypos;
+		glfwGetCursorPos(window, &xpos, &ypos);
+
+		//Convert screen space to world space coordinates
+		glm::vec4 mousePos = glm::inverse(Camera::GetInstance()->getViewMatrix())*glm::vec4(xpos*2.0f, ypos*2.0f,0.0f,1.0f);
+
+		//End point follows mouse position
+		glm::vec2 v1 = glm::vec2(123.0f,60.0f);
+		glm::vec2 v2 = glm::vec2(mousePos.x, mousePos.y);
+		glm::vec2 cp1 = glm::vec2(v1.x + (v2.x - v1.x) * 0.4f, v1.y);
+		glm::vec2 cp2 = glm::vec2(v2.x - (v2.x - v1.x) * 0.4f, v2.y);
+
+		bezier->setControlPoints(v1,cp1,cp2,v2);
 
 		Camera::GetInstance()->update();
 		RectangleRenderer::GetInstance()->render();
