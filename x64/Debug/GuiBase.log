@@ -1,4 +1,54 @@
-﻿  TextRenderer.cpp
+﻿  main.cpp
+  The contents of <optional> are available only with C++17 or later.
+D:\Work\ARPM Internship\ImGUI\GuiBase\src\main.cpp(95,4): warning C4838: conversion from 'float' to 'signed char' requires a narrowing conversion
+D:\Work\ARPM Internship\ImGUI\GuiBase\src\main.cpp(95,4): warning C4244: 'initializing': conversion from 'float' to 'signed char', possible loss of data
+D:\Work\ARPM Internship\ImGUI\GuiBase\src\main.cpp(95,10): warning C4838: conversion from 'float' to 'signed char' requires a narrowing conversion
+D:\Work\ARPM Internship\ImGUI\GuiBase\src\main.cpp(95,10): warning C4244: 'initializing': conversion from 'float' to 'signed char', possible loss of data
+D:\Work\ARPM Internship\ImGUI\GuiBase\src\main.cpp(95,15): warning C4838: conversion from 'float' to 'signed char' requires a narrowing conversion
+D:\Work\ARPM Internship\ImGUI\GuiBase\src\main.cpp(95,15): warning C4244: 'initializing': conversion from 'float' to 'signed char', possible loss of data
+D:\Work\ARPM Internship\ImGUI\GuiBase\src\main.cpp(95,20): warning C4838: conversion from 'float' to 'signed char' requires a narrowing conversion
+D:\Work\ARPM Internship\ImGUI\GuiBase\src\main.cpp(95,20): warning C4244: 'initializing': conversion from 'float' to 'signed char', possible loss of data
+D:\Work\ARPM Internship\ImGUI\GuiBase\src\main.cpp(96,3): warning C4838: conversion from 'float' to 'signed char' requires a narrowing conversion
+D:\Work\ARPM Internship\ImGUI\GuiBase\src\main.cpp(96,3): warning C4244: 'initializing': conversion from 'float' to 'signed char', possible loss of data
+D:\Work\ARPM Internship\ImGUI\GuiBase\src\main.cpp(96,8): warning C4838: conversion from 'float' to 'signed char' requires a narrowing conversion
+D:\Work\ARPM Internship\ImGUI\GuiBase\src\main.cpp(96,8): warning C4244: 'initializing': conversion from 'float' to 'signed char', possible loss of data
+D:\Work\ARPM Internship\ImGUI\GuiBase\src\main.cpp(96,13): warning C4838: conversion from 'float' to 'signed char' requires a narrowing conversion
+D:\Work\ARPM Internship\ImGUI\GuiBase\src\main.cpp(96,13): warning C4244: 'initializing': conversion from 'float' to 'signed char', possible loss of data
+D:\Work\ARPM Internship\ImGUI\GuiBase\src\main.cpp(96,18): warning C4838: conversion from 'float' to 'signed char' requires a narrowing conversion
+D:\Work\ARPM Internship\ImGUI\GuiBase\src\main.cpp(96,18): warning C4244: 'initializing': conversion from 'float' to 'signed char', possible loss of data
+D:\Work\ARPM Internship\ImGUI\GuiBase\src\main.cpp(97,4): warning C4838: conversion from 'float' to 'signed char' requires a narrowing conversion
+D:\Work\ARPM Internship\ImGUI\GuiBase\src\main.cpp(97,4): warning C4244: 'initializing': conversion from 'float' to 'signed char', possible loss of data
+D:\Work\ARPM Internship\ImGUI\GuiBase\src\main.cpp(97,9): warning C4838: conversion from 'float' to 'signed char' requires a narrowing conversion
+D:\Work\ARPM Internship\ImGUI\GuiBase\src\main.cpp(97,9): warning C4244: 'initializing': conversion from 'float' to 'signed char', possible loss of data
+D:\Work\ARPM Internship\ImGUI\GuiBase\src\main.cpp(97,14): warning C4838: conversion from 'float' to 'signed char' requires a narrowing conversion
+D:\Work\ARPM Internship\ImGUI\GuiBase\src\main.cpp(97,14): warning C4244: 'initializing': conversion from 'float' to 'signed char', possible loss of data
+D:\Work\ARPM Internship\ImGUI\GuiBase\src\main.cpp(97,19): warning C4838: conversion from 'float' to 'signed char' requires a narrowing conversion
+D:\Work\ARPM Internship\ImGUI\GuiBase\src\main.cpp(97,19): warning C4244: 'initializing': conversion from 'float' to 'signed char', possible loss of data
+D:\Work\ARPM Internship\ImGUI\GuiBase\src\main.cpp(98,3): warning C4838: conversion from 'float' to 'signed char' requires a narrowing conversion
+D:\Work\ARPM Internship\ImGUI\GuiBase\src\main.cpp(98,3): warning C4244: 'initializing': conversion from 'float' to 'signed char', possible loss of data
+D:\Work\ARPM Internship\ImGUI\GuiBase\src\main.cpp(98,8): warning C4838: conversion from 'float' to 'signed char' requires a narrowing conversion
+D:\Work\ARPM Internship\ImGUI\GuiBase\src\main.cpp(98,8): warning C4244: 'initializing': conversion from 'float' to 'signed char', possible loss of data
+D:\Work\ARPM Internship\ImGUI\GuiBase\src\main.cpp(98,13): warning C4838: conversion from 'float' to 'signed char' requires a narrowing conversion
+D:\Work\ARPM Internship\ImGUI\GuiBase\src\main.cpp(98,13): warning C4244: 'initializing': conversion from 'float' to 'signed char', possible loss of data
+D:\Work\ARPM Internship\ImGUI\GuiBase\src\main.cpp(98,18): warning C4838: conversion from 'float' to 'signed char' requires a narrowing conversion
+D:\Work\ARPM Internship\ImGUI\GuiBase\src\main.cpp(98,18): warning C4244: 'initializing': conversion from 'float' to 'signed char', possible loss of data
+D:\Work\ARPM Internship\ImGUI\GuiBase\src\main.cpp(99,4): warning C4838: conversion from 'float' to 'signed char' requires a narrowing conversion
+D:\Work\ARPM Internship\ImGUI\GuiBase\src\main.cpp(99,4): warning C4244: 'initializing': conversion from 'float' to 'signed char', possible loss of data
+D:\Work\ARPM Internship\ImGUI\GuiBase\src\main.cpp(99,10): warning C4838: conversion from 'float' to 'signed char' requires a narrowing conversion
+D:\Work\ARPM Internship\ImGUI\GuiBase\src\main.cpp(99,10): warning C4244: 'initializing': conversion from 'float' to 'signed char', possible loss of data
+D:\Work\ARPM Internship\ImGUI\GuiBase\src\main.cpp(99,15): warning C4838: conversion from 'float' to 'signed char' requires a narrowing conversion
+D:\Work\ARPM Internship\ImGUI\GuiBase\src\main.cpp(99,15): warning C4244: 'initializing': conversion from 'float' to 'signed char', possible loss of data
+D:\Work\ARPM Internship\ImGUI\GuiBase\src\main.cpp(99,20): warning C4838: conversion from 'float' to 'signed char' requires a narrowing conversion
+D:\Work\ARPM Internship\ImGUI\GuiBase\src\main.cpp(99,20): warning C4244: 'initializing': conversion from 'float' to 'signed char', possible loss of data
+D:\Work\ARPM Internship\ImGUI\GuiBase\src\main.cpp(100,3): warning C4838: conversion from 'float' to 'signed char' requires a narrowing conversion
+D:\Work\ARPM Internship\ImGUI\GuiBase\src\main.cpp(100,3): warning C4244: 'initializing': conversion from 'float' to 'signed char', possible loss of data
+D:\Work\ARPM Internship\ImGUI\GuiBase\src\main.cpp(100,9): warning C4838: conversion from 'float' to 'signed char' requires a narrowing conversion
+D:\Work\ARPM Internship\ImGUI\GuiBase\src\main.cpp(100,9): warning C4244: 'initializing': conversion from 'float' to 'signed char', possible loss of data
+D:\Work\ARPM Internship\ImGUI\GuiBase\src\main.cpp(100,14): warning C4838: conversion from 'float' to 'signed char' requires a narrowing conversion
+D:\Work\ARPM Internship\ImGUI\GuiBase\src\main.cpp(100,14): warning C4244: 'initializing': conversion from 'float' to 'signed char', possible loss of data
+D:\Work\ARPM Internship\ImGUI\GuiBase\src\main.cpp(100,19): warning C4838: conversion from 'float' to 'signed char' requires a narrowing conversion
+D:\Work\ARPM Internship\ImGUI\GuiBase\src\main.cpp(100,19): warning C4244: 'initializing': conversion from 'float' to 'signed char', possible loss of data
+  TextRenderer.cpp
   The contents of <optional> are available only with C++17 or later.
 D:\Work\ARPM Internship\ImGUI\GuiBase\TextRenderer.cpp(38,40): warning C4244: '=': conversion from 'const int64_t' to 'float', possible loss of data
 D:\Work\ARPM Internship\ImGUI\GuiBase\TextRenderer.cpp(55,42): warning C4244: '=': conversion from 'const double' to 'float', possible loss of data
@@ -8,7 +58,8 @@ D:\Work\ARPM Internship\ImGUI\GuiBase\TextRenderer.cpp(158,44): warning C4353: n
 D:\Work\ARPM Internship\ImGUI\GuiBase\TextRenderer.cpp(158,63): warning C4806: '!=': unsafe operation: no value of type 'bool' promoted to type 'int' can equal the given constant
 D:\Work\ARPM Internship\ImGUI\GuiBase\TextRenderer.cpp(232,55): warning C4267: 'argument': conversion from 'size_t' to 'GLsizei', possible loss of data
 D:\Work\ARPM Internship\ImGUI\GuiBase\TextRenderer.cpp(243,55): warning C4267: 'argument': conversion from 'size_t' to 'GLsizei', possible loss of data
-D:\Work\ARPM Internship\ImGUI\GuiBase\TextRenderer.cpp(310,53): warning C4267: '+=': conversion from 'size_t' to 'int', possible loss of data
-D:\Work\ARPM Internship\ImGUI\GuiBase\TextRenderer.cpp(319,44): warning C4353: nonstandard extension used: constant 0 as function expression.  Use '__noop' function intrinsic instead
-D:\Work\ARPM Internship\ImGUI\GuiBase\TextRenderer.cpp(319,63): warning C4806: '!=': unsafe operation: no value of type 'bool' promoted to type 'int' can equal the given constant
+D:\Work\ARPM Internship\ImGUI\GuiBase\TextRenderer.cpp(313,53): warning C4267: '+=': conversion from 'size_t' to 'int', possible loss of data
+D:\Work\ARPM Internship\ImGUI\GuiBase\TextRenderer.cpp(322,44): warning C4353: nonstandard extension used: constant 0 as function expression.  Use '__noop' function intrinsic instead
+D:\Work\ARPM Internship\ImGUI\GuiBase\TextRenderer.cpp(322,63): warning C4806: '!=': unsafe operation: no value of type 'bool' promoted to type 'int' can equal the given constant
+  Generating Code...
   GuiBase.vcxproj -> D:\Work\ARPM Internship\ImGUI\GuiBase\x64\Debug\GuiBase.exe

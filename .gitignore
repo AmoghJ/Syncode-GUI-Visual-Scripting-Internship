@@ -28,25 +28,3 @@
 *.out
 *.app
 
-x64\
-.vs\
-.vs/GuiBase/v16/.suo
-.vs/GuiBase/v16/Browse.VC.db
-.vs/GuiBase/v16/Browse.VC.db-shm
-.vs/GuiBase/v16/Browse.VC.db-wal
-.vs/GuiBase/v16/Browse.VC.opendb
-.vs/GuiBase/v16/.suo
-*.db
-*.tlog
-*.idb
-*.pdb
-.vs/GuiBase/v16/.suo
-.vs/GuiBase/v16/Browse.VC.db
-.vs/GuiBase/v16/.suo
-.vs/GuiBase/v16/.suo
-.vs/GuiBase/v16/Browse.VC.db
-*.tlog
-*.idb
-*.pdb
-*.log
-*.pdb
