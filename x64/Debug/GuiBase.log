@@ -1,17 +1,14 @@
-﻿  TextLabel.cpp
-  The contents of <optional> are available only with C++17 or later.
-  TextRenderer.cpp
+﻿  TextRenderer.cpp
   The contents of <optional> are available only with C++17 or later.
 D:\Work\ARPM Internship\ImGUI\GuiBase\TextRenderer.cpp(38,40): warning C4244: '=': conversion from 'const int64_t' to 'float', possible loss of data
 D:\Work\ARPM Internship\ImGUI\GuiBase\TextRenderer.cpp(55,42): warning C4244: '=': conversion from 'const double' to 'float', possible loss of data
 D:\Work\ARPM Internship\ImGUI\GuiBase\TextRenderer.cpp(58,42): warning C4244: '=': conversion from 'const int64_t' to 'unsigned short', possible loss of data
 D:\Work\ARPM Internship\ImGUI\GuiBase\TextRenderer.cpp(129,33): warning C4267: '=': conversion from 'size_t' to 'int', possible loss of data
-D:\Work\ARPM Internship\ImGUI\GuiBase\TextRenderer.cpp(170,44): warning C4353: nonstandard extension used: constant 0 as function expression.  Use '__noop' function intrinsic instead
-D:\Work\ARPM Internship\ImGUI\GuiBase\TextRenderer.cpp(170,63): warning C4806: '!=': unsafe operation: no value of type 'bool' promoted to type 'int' can equal the given constant
-D:\Work\ARPM Internship\ImGUI\GuiBase\TextRenderer.cpp(244,55): warning C4267: 'argument': conversion from 'size_t' to 'GLsizei', possible loss of data
-D:\Work\ARPM Internship\ImGUI\GuiBase\TextRenderer.cpp(255,55): warning C4267: 'argument': conversion from 'size_t' to 'GLsizei', possible loss of data
-D:\Work\ARPM Internship\ImGUI\GuiBase\TextRenderer.cpp(331,53): warning C4267: '+=': conversion from 'size_t' to 'int', possible loss of data
-D:\Work\ARPM Internship\ImGUI\GuiBase\TextRenderer.cpp(338,44): warning C4353: nonstandard extension used: constant 0 as function expression.  Use '__noop' function intrinsic instead
-D:\Work\ARPM Internship\ImGUI\GuiBase\TextRenderer.cpp(338,63): warning C4806: '!=': unsafe operation: no value of type 'bool' promoted to type 'int' can equal the given constant
-  Generating Code...
+D:\Work\ARPM Internship\ImGUI\GuiBase\TextRenderer.cpp(158,44): warning C4353: nonstandard extension used: constant 0 as function expression.  Use '__noop' function intrinsic instead
+D:\Work\ARPM Internship\ImGUI\GuiBase\TextRenderer.cpp(158,63): warning C4806: '!=': unsafe operation: no value of type 'bool' promoted to type 'int' can equal the given constant
+D:\Work\ARPM Internship\ImGUI\GuiBase\TextRenderer.cpp(232,55): warning C4267: 'argument': conversion from 'size_t' to 'GLsizei', possible loss of data
+D:\Work\ARPM Internship\ImGUI\GuiBase\TextRenderer.cpp(243,55): warning C4267: 'argument': conversion from 'size_t' to 'GLsizei', possible loss of data
+D:\Work\ARPM Internship\ImGUI\GuiBase\TextRenderer.cpp(310,53): warning C4267: '+=': conversion from 'size_t' to 'int', possible loss of data
+D:\Work\ARPM Internship\ImGUI\GuiBase\TextRenderer.cpp(319,44): warning C4353: nonstandard extension used: constant 0 as function expression.  Use '__noop' function intrinsic instead
+D:\Work\ARPM Internship\ImGUI\GuiBase\TextRenderer.cpp(319,63): warning C4806: '!=': unsafe operation: no value of type 'bool' promoted to type 'int' can equal the given constant
   GuiBase.vcxproj -> D:\Work\ARPM Internship\ImGUI\GuiBase\x64\Debug\GuiBase.exe
