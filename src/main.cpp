@@ -22,6 +22,8 @@
 #include "TextLabel.h"
 #include "TextRenderer.h"
 #include "RenderElement.h"
+#include "Bezier.h"
+#include "BezierRenderer.h"
 
 #include "gtc/random.hpp"
 
@@ -146,20 +148,21 @@ int main(int, char**)
 
 
 	Camera::GetInstance()->setPosition(glm::vec3(-frameWidth, -frameHeight, 0.0f));
+	Camera::GetInstance()->setZoom(glm::vec3(3.0f));
 	glfwSetKeyCallback(window, Camera::GetInstance()->key_callback);
 
 	TextRenderer::GetInstance()->initializeFont();
 	//TextRenderer::GetInstance()->enableBoundingBox();
 
-	RectangleRenderer::GetInstance()->addRectangle(glm::vec2(0.0f), glm::vec2(120.0f,70.0f), 3.0f, 3.0f, 3.0f, 3.0f, glm::vec3(115.0f / 255.0f), 0.0f);
+	RectangleRenderer::GetInstance()->addRectangle(glm::vec2(0.0f), glm::vec2(120.0f, 70.0f), 3.0f, 3.0f, 3.0f, 3.0f, glm::vec3(115.0f / 255.0f), 0.0f);
 	RectangleRenderer::GetInstance()->addRectangle(glm::vec2(0.0f), glm::vec2(120.0f, 4.0f), 3.0f, 3.0f, 0.0f, 0.0f, glm::vec3(232.0f / 255.0f, 93.0f / 255.0f, 77.0f / 255.0f), 0.0001f);
 
-	TextLabel* label = TextRenderer::GetInstance()->addText("Add", 0.15f, glm::vec2(0.0f,0.0f), Pivot::CENTER);
+	TextLabel* label = TextRenderer::GetInstance()->addText("Add", 0.15f, glm::vec2(0.0f, 0.0f), Pivot::CENTER);
 	((RenderElement*)label)->setBox(glm::vec2(0.0f, 5.0f), glm::vec2(120.0f, 14.0f));
 	((RenderElement*)label)->setZDepth(0.0001f);
 
-	RectangleRenderer::GetInstance()->addRectangle(glm::vec2(0.0f, 24.0f), glm::vec2(115.0f, 12.0f), 0.0f, 2.0f, 0.0f, 0.0f, glm::vec3(51.0f/255.0f), 0.0001f);
-	RectangleRenderer::GetInstance()->addRectangle(glm::vec2(-6.0f, 24.0f), glm::vec2(6.0f, 12.0f), 6.0f, 0.0f, 0.0f, 6.0f, glm::vec3(65.0f/255.0f,169.0f/255.0f,213.0f/255.0f), 0.0001f);
+	RectangleRenderer::GetInstance()->addRectangle(glm::vec2(0.0f, 24.0f), glm::vec2(115.0f, 12.0f), 0.0f, 2.0f, 0.0f, 0.0f, glm::vec3(51.0f / 255.0f), 0.0001f);
+	RectangleRenderer::GetInstance()->addRectangle(glm::vec2(-6.0f, 24.0f), glm::vec2(6.0f, 12.0f), 6.0f, 0.0f, 0.0f, 6.0f, glm::vec3(65.0f / 255.0f, 169.0f / 255.0f, 213.0f / 255.0f), 0.0001f);
 	RectangleRenderer::GetInstance()->addRectangle(glm::vec2(0.0f, 24.0f), glm::vec2(50.5f, 12.0f), 0.0f, 0.0f, 0.0f, 0.0f, glm::vec3(65.0f / 255.0f, 169.0f / 255.0f, 213.0f / 255.0f), 0.0002f);
 
 	label = TextRenderer::GetInstance()->addText("Value 1", 0.11f, glm::vec2(0.0f, 0.0f));
@@ -187,6 +190,12 @@ int main(int, char**)
 
 	RectangleRenderer::GetInstance()->addRectangle(glm::vec2(120.0f, 54.0f), glm::vec2(6.0f, 12.0f), 0.0f, 6.0f, 6.0f, 0.0f, glm::vec3(65.0f / 255.0f, 169.0f / 255.0f, 213.0f / 255.0f), 0.0001f);
 
+	Bezier* bezier = BezierRenderer::GetInstance()->addBezierCurve(glm::vec2(0.0f), glm::vec2(20.0f, 20.0f), glm::vec2(80.0f, 20.0f), glm::vec2(100.0f, 0.0f),glm::vec3(1.0f),15);
+	bezier->setColor(glm::vec3(65.0f / 255.0f, 169.0f / 255.0f, 213.0f / 255.0f));
+	((RenderElement*)bezier)->setZDepth(0.0003f);
+
+	BezierRenderer::GetInstance()->setLineWidth(5.0f);
+
 	float t = 0;
 	// Main loop
 	while (!glfwWindowShouldClose(window))
@@ -206,9 +215,24 @@ int main(int, char**)
 		
 		glClear(GL_COLOR_BUFFER_BIT|GL_DEPTH_BUFFER_BIT);
 
+		double xpos, ypos;
+		glfwGetCursorPos(window, &xpos, &ypos);
+
+		//Convert screen space to world space coordinates
+		glm::vec4 mousePos = glm::inverse(Camera::GetInstance()->getViewMatrix())*glm::vec4(xpos*2.0f, ypos*2.0f,0.0f,1.0f);
+
+		//End point follows mouse position
+		glm::vec2 v1 = glm::vec2(123.0f,60.0f);
+		glm::vec2 v2 = glm::vec2(mousePos.x, mousePos.y);
+		glm::vec2 cp1 = glm::vec2(v1.x + (v2.x - v1.x) * 0.4f, v1.y);
+		glm::vec2 cp2 = glm::vec2(v2.x - (v2.x - v1.x) * 0.4f, v2.y);
+
+		bezier->setControlPoints(v1,cp1,cp2,v2);
+
 		Camera::GetInstance()->update();
 		RectangleRenderer::GetInstance()->render();
 		TextRenderer::GetInstance()->render();
+		BezierRenderer::GetInstance()->render();
 
 		glBindFramebuffer(GL_DRAW_FRAMEBUFFER, 0);
 		glDisable(GL_DEPTH_TEST);
@@ -232,6 +256,7 @@ int main(int, char**)
 
 	RectangleRenderer::GetInstance()->deinit();
 	TextRenderer::GetInstance()->deinit();
+	BezierRenderer::GetInstance()->deinit();
 	
 	glDeleteTextures(1, &texture);
 	glDeleteBuffers(1, &screenVBO);
