@@ -1,5 +1,6 @@
-﻿  Camera.cpp
-  GUIRenderer.cpp
+﻿  BaseWindow.cpp
+  The contents of <optional> are available only with C++17 or later.
+  main.cpp
   The contents of <optional> are available only with C++17 or later.
   Generating Code...
   GuiBase.vcxproj -> D:\Work\ARPM Internship\ImGUI\GuiBase\x64\Debug\GuiBase.exe

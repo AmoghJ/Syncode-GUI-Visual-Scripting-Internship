@@ -936,6 +936,12 @@
     <ClInclude Include="src\GUIRenderer.h">
       <Filter>src</Filter>
     </ClInclude>
+    <ClInclude Include="src\Component.h">
+      <Filter>src</Filter>
+    </ClInclude>
+    <ClInclude Include="src\BaseWindow.h">
+      <Filter>src</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="libs\gl3w\GL\gl3w.c">
@@ -975,6 +981,12 @@
       <Filter>src</Filter>
     </ClCompile>
     <ClCompile Include="src\GUIRenderer.cpp">
+      <Filter>src</Filter>
+    </ClCompile>
+    <ClCompile Include="src\Component.cpp">
+      <Filter>src</Filter>
+    </ClCompile>
+    <ClCompile Include="src\BaseWindow.cpp">
       <Filter>src</Filter>
     </ClCompile>
   </ItemGroup>

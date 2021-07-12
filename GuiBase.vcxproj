@@ -429,9 +429,11 @@
     <ClInclude Include="libs\glm\vec3.hpp" />
     <ClInclude Include="libs\glm\vec4.hpp" />
     <ClInclude Include="libs\glm\vector_relational.hpp" />
+    <ClInclude Include="src\BaseWindow.h" />
     <ClInclude Include="src\Bezier.h" />
     <ClInclude Include="src\BezierRenderer.h" />
     <ClInclude Include="src\Camera.h" />
+    <ClInclude Include="src\Component.h" />
     <ClInclude Include="src\Enum.h" />
     <ClInclude Include="src\Error.h" />
     <ClInclude Include="src\GUIRenderer.h" />
@@ -447,9 +449,11 @@
   <ItemGroup>
     <ClCompile Include="libs\gl3w\GL\gl3w.c" />
     <ClCompile Include="libs\glm\detail\glm.cpp" />
+    <ClCompile Include="src\BaseWindow.cpp" />
     <ClCompile Include="src\Bezier.cpp" />
     <ClCompile Include="src\BezierRenderer.cpp" />
     <ClCompile Include="src\Camera.cpp" />
+    <ClCompile Include="src\Component.cpp" />
     <ClCompile Include="src\GUIRenderer.cpp" />
     <ClCompile Include="src\main.cpp" />
     <ClCompile Include="src\Rectangle.cpp" />

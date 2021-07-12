@@ -70,3 +70,10 @@ void TextLabel::updateText(const std::string& str) {
 void TextLabel::setFontSize(float _fontSize) {
     fontSize = _fontSize;
 }
+
+void TextLabel::setPosition(glm::vec2 _pos) {
+    float width = box.x1 - box.x0;
+    float height = box.y1 - box.y0;
+
+    setBox(glm::vec2(_pos.x,  _pos.y), glm::vec2(_pos.x+width, _pos.y + height));
+}

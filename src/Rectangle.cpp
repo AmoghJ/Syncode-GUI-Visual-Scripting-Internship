@@ -19,6 +19,7 @@ Rectangle::Rectangle(glm::vec2 pos_, glm::vec2 size_, float r0_, float r1_, floa
 	box.y1 = pos.y + size.y;
 }
 
+
 void Rectangle::setColor(glm::vec3 color_) {
 	color = color_;
 

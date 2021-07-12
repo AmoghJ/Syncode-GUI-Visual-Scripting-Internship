@@ -7,7 +7,7 @@
 
 class TextRenderer;
 
-class TextLabel : RenderElement {
+class TextLabel : public RenderElement {
 	friend class TextRenderer;
 
 private:
@@ -29,4 +29,6 @@ public:
 
 	void updateText(const std::string& text);
 	void setFontSize(float fontSize);
+
+	void setPosition(glm::vec2 _pos);
 };

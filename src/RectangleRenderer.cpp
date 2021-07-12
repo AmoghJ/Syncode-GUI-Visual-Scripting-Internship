@@ -373,7 +373,7 @@ void RectangleRenderer::updateRectangle(Rectangle* rectangle) {
 	rectangles[index]->r3 = rectangle->r3;
 	rectangles[index]->color = rectangle->color;
 	rectangles[index]->zDepth = rectangle->zDepth;*/
-
+	
 	rectData[index * 12 + 0] = rectangle->pos.x;
 	rectData[index * 12 + 1] = rectangle->pos.y;
 	rectData[index * 12 + 2] = rectangle->size.x;
