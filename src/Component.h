@@ -14,7 +14,7 @@ public:
 	glm::vec2 size;
 	std::vector<Component*> childComponents;
 
-	void setPosition(glm::vec2 pos);
+	virtual void setPosition(glm::vec2 pos);
 
 	void addChildComponent(Component* component);
 };

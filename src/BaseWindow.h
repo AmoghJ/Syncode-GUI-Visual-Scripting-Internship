@@ -8,12 +8,15 @@
 #include "RenderElement.h"
 #include <string>
 #include "glm.hpp"
+#include "Slider.h"
 
 class BaseWindow : Component {
 private:
 	Rectangle* backgroundRect;
 	Rectangle* topRect;
 	TextLabel* titleLabel;
+
+	float currentHeight;
 
 public:
 
@@ -23,4 +26,6 @@ public:
 	glm::vec3 color;
 
 	void setPosition(glm::vec2 _pos);
+
+	void addSlider(const std::string& title);
 };

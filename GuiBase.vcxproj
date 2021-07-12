@@ -442,6 +442,7 @@
     <ClInclude Include="src\RectangleRenderer.h" />
     <ClInclude Include="src\RenderElement.h" />
     <ClInclude Include="src\Shaders.h" />
+    <ClInclude Include="src\Slider.h" />
     <ClInclude Include="src\stb_image.h" />
     <ClInclude Include="src\TextLabel.h" />
     <ClInclude Include="src\TextRenderer.h" />
@@ -459,6 +460,7 @@
     <ClCompile Include="src\Rectangle.cpp" />
     <ClCompile Include="src\RectangleRenderer.cpp" />
     <ClCompile Include="src\RenderElement.cpp" />
+    <ClCompile Include="src\Slider.cpp" />
     <ClCompile Include="src\stb_image.cpp" />
     <ClCompile Include="src\TextLabel.cpp" />
     <ClCompile Include="src\TextRenderer.cpp" />

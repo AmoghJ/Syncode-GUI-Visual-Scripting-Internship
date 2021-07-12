@@ -9,11 +9,11 @@ Component::Component(){
 
 void Component::setPosition(glm::vec2 _pos) {
 	pos = _pos;
-
-	glm::vec2 translate = _pos - pos;
+	
+	//glm::vec2 translate = _pos - pos;
 
 	for (int i = 0; i < childComponents.size(); i++) {
-		childComponents.at(i)->setPosition(translate);
+		childComponents.at(i)->setPosition(_pos);
 	}
 }
 

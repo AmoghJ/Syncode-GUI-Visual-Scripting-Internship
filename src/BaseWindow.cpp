@@ -15,6 +15,9 @@ BaseWindow::BaseWindow(const std::string& _title, glm::vec2 _size, glm::vec2 _po
 	((RenderElement*)titleLabel)->setBox(glm::vec2(pos.x, 5.0f), glm::vec2(size.x, 14.0f));
 	((RenderElement*)titleLabel)->setZDepth(0.0001f);
 
+
+	currentHeight = 13.0f;
+
 }
 void BaseWindow::setPosition(glm::vec2 _pos) {
 	Component::setPosition(_pos);
@@ -22,4 +25,13 @@ void BaseWindow::setPosition(glm::vec2 _pos) {
 	backgroundRect->setPosition(_pos);
 	topRect->setPosition(_pos);
 	titleLabel->setPosition(glm::vec2(_pos.x,_pos.y+5.0f));
+}
+
+void BaseWindow::addSlider(const std::string& title) {
+	Slider* slider = new Slider(title, pos + glm::vec2(0.0f, 24.0f), glm::vec2(size.x - 5.0f, 12.0f));
+	addChildComponent(slider);
+
+	currentHeight += 25.0f;
+
+	backgroundRect->setSize(glm::vec2(size.x, currentHeight));
 }
