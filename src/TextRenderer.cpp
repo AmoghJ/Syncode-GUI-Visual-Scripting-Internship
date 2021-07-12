@@ -23,7 +23,7 @@ TextRenderer* TextRenderer::GetInstance()
     return textRenderer_;
 }
 
-void TextRenderer::initializeFont() {
+void TextRenderer::init() {
 
     //TODO: Add functionality to load fonts dynamically
 
@@ -219,16 +219,16 @@ void TextRenderer::render() {
 
     glUseProgram(textShader);
 
-    glActiveTexture(GL_TEXTURE0);
-    glBindTexture(GL_TEXTURE_2D, atlasTextureBuffer);
-
     GLCall(int mvp = glGetUniformLocation(textShader, "u_MVP"));
     ASSERT(mvp != -1);
     GLCall(glUniformMatrix4fv(mvp, 1, GL_FALSE, &Camera::GetInstance()->getMVP()[0][0]));
 
     GLCall(int tex = glGetUniformLocation(textShader, "mainTex"));
     ASSERT(tex != -1);
-    GLCall(glUniform1f(tex, 0));
+    GLCall(glUniform1i(tex, 0));
+
+    glActiveTexture(GL_TEXTURE0);
+    glBindTexture(GL_TEXTURE_2D, atlasTextureBuffer);
 
     //TODO: need to figure out right number of vertices to render
     glDrawArrays(GL_TRIANGLES, 0, glyphVertices.size());

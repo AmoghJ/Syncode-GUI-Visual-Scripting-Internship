@@ -222,6 +222,9 @@ static signed char rectVerts[24 * (6 * 8 + 3 * 8)] = {
 
 RectangleRenderer::RectangleRenderer() {
 
+}
+
+void RectangleRenderer::init() {
 	createRectangleShader();
 
 	//Generate VAO and VBO and bind attrib pointers
@@ -258,12 +261,11 @@ RectangleRenderer::RectangleRenderer() {
 	GLCall(glVertexAttribPointer(5, 4, GL_BYTE, GL_FALSE, sizeof(signed char) * 24, (GLvoid*)(sizeof(signed char) * 20)));
 
 	glGenBuffers(1, &rectBuffer);
-
 }
 
 
 void RectangleRenderer::render() {
-
+	
 	//Checks to see if rectangle has update flag
 	for (int i = 0; i < rectangles.size(); i++) {
 		if (rectangles.at(i)->update)

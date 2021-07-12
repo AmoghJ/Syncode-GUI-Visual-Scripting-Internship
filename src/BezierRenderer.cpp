@@ -17,15 +17,14 @@ BezierRenderer* BezierRenderer::GetInstance()
 	return bezierRenderer_;
 }
 
-BezierRenderer::BezierRenderer() {
-
+void BezierRenderer::init() {
 	glGenVertexArrays(1, &vao);
 	glBindVertexArray(vao);
 
 	glGenBuffers(1, &vbo);
 	glBindBuffer(GL_ARRAY_BUFFER, vbo);
-	glBufferData(GL_ARRAY_BUFFER, sizeof(float)*bezierVertices.size(), bezierVertices.data(), GL_DYNAMIC_DRAW);
-	
+	glBufferData(GL_ARRAY_BUFFER, sizeof(float) * bezierVertices.size(), bezierVertices.data(), GL_DYNAMIC_DRAW);
+
 	glEnableVertexAttribArray(0);
 	glVertexAttribPointer(0, 4, GL_FLOAT, GL_FALSE, sizeof(GL_FLOAT) * 7, NULL);
 
@@ -34,6 +33,11 @@ BezierRenderer::BezierRenderer() {
 
 	ShaderProgramSource source = ParseShader("res/shaders/Bezier.shader");
 	bezierShader = CreateShader(source.VertexSource, source.FragmentSource);
+}
+
+BezierRenderer::BezierRenderer() {
+
+	
 }
 
 void BezierRenderer::render() {

@@ -49,6 +49,7 @@ public:
 
 	void setLineWidth(float width);
 
+	void init();
 	void render();
 	void deinit();
 };

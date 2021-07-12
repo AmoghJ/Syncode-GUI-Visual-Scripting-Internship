@@ -933,6 +933,9 @@
     <ClInclude Include="src\BezierRenderer.h">
       <Filter>src</Filter>
     </ClInclude>
+    <ClInclude Include="src\GUIRenderer.h">
+      <Filter>src</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="libs\gl3w\GL\gl3w.c">
@@ -969,6 +972,9 @@
       <Filter>src</Filter>
     </ClCompile>
     <ClCompile Include="src\Bezier.cpp">
+      <Filter>src</Filter>
+    </ClCompile>
+    <ClCompile Include="src\GUIRenderer.cpp">
       <Filter>src</Filter>
     </ClCompile>
   </ItemGroup>

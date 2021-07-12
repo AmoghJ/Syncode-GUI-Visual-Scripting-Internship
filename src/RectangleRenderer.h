@@ -44,6 +44,7 @@ public:
 
 	static RectangleRenderer* GetInstance();
 
+	void init();
 	void render();
 	void deinit();
 

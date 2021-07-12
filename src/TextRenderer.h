@@ -72,7 +72,7 @@ public:
 	std::map<unsigned short, GlyphInfo> glyphs;
 	std::vector<TextLabel*> labels;
 
-	void initializeFont();
+	void init();
 	void deinit();
     void render();
 
