@@ -45,7 +45,7 @@ int main(int, char**)
 	//Setup window with OpenGL 3.3 Version using Core Profile
 
 	//const char* glsl_version = "#version 130";
-	glfwWindowHint(GLFW_CONTEXT_VERSION_MAJOR, 3);
+	glfwWindowHint(GLFW_CONTEXT_VERSION_MAJOR, 4);
 	glfwWindowHint(GLFW_CONTEXT_VERSION_MINOR, 3);
 	glfwWindowHint(GLFW_OPENGL_PROFILE, GLFW_OPENGL_CORE_PROFILE);
 
@@ -80,10 +80,18 @@ int main(int, char**)
 	glfwSetWindowSizeCallback(window, GUIRenderer::GetInstance()->setScreenSize);
 	glfwSetKeyCallback(window, Camera::GetInstance()->key_callback);
 
-	BaseWindow testWindow = BaseWindow("Test");
-	testWindow.addSlider("Test");
+	//BaseWindow testWindow = BaseWindow("Test");
+	//testWindow.addSlider("Test");
 
-	/*RectangleRenderer::GetInstance()->addRectangle(glm::vec2(0.0f, 24.0f), glm::vec2(115.0f, 12.0f), 0.0f, 2.0f, 0.0f, 0.0f, glm::vec3(51.0f / 255.0f), 0.0001f);
+	RectangleRenderer::GetInstance()->addRectangle(glm::vec2(0.0f), glm::vec2(120.0f, 70.0f), 3.0f, 3.0f, 3.0f, 3.0f, glm::vec3(115.0f / 255.0f), 0.0f);
+	RectangleRenderer::GetInstance()->addRectangle(glm::vec2(0.0f), glm::vec2(120.0f, 4.0f), 3.0f, 3.0f, 0.0f, 0.0f, glm::vec3(232.0f / 255.0f, 93.0f / 255.0f, 77.0f / 255.0f), 0.0001f);
+
+	TextLabel* label = TextRenderer::GetInstance()->addText("Add", 0.15f, glm::vec2(0.0f, 0.0f), Pivot::CENTER);
+	((RenderElement*)label)->setBox(glm::vec2(0.0f, 5.0f), glm::vec2(120.0f, 14.0f));
+	((RenderElement*)label)->setZDepth(0.0001f);
+
+
+	RectangleRenderer::GetInstance()->addRectangle(glm::vec2(0.0f, 24.0f), glm::vec2(115.0f, 12.0f), 0.0f, 2.0f, 0.0f, 0.0f, glm::vec3(51.0f / 255.0f), 0.0001f);
 	RectangleRenderer::GetInstance()->addRectangle(glm::vec2(-6.0f, 24.0f), glm::vec2(6.0f, 12.0f), 6.0f, 0.0f, 0.0f, 6.0f, glm::vec3(65.0f / 255.0f, 169.0f / 255.0f, 213.0f / 255.0f), 0.0001f);
 	RectangleRenderer::GetInstance()->addRectangle(glm::vec2(0.0f, 24.0f), glm::vec2(50.5f, 12.0f), 0.0f, 0.0f, 0.0f, 0.0f, glm::vec3(65.0f / 255.0f, 169.0f / 255.0f, 213.0f / 255.0f), 0.0002f);
 
@@ -111,12 +119,12 @@ int main(int, char**)
 	((RenderElement*)label)->setZDepth(0.0002f);
 
 	RectangleRenderer::GetInstance()->addRectangle(glm::vec2(120.0f, 54.0f), glm::vec2(6.0f, 12.0f), 0.0f, 6.0f, 6.0f, 0.0f, glm::vec3(65.0f / 255.0f, 169.0f / 255.0f, 213.0f / 255.0f), 0.0001f);
-	*/
+	
 
-	/*Bezier* bezier = BezierRenderer::GetInstance()->addBezierCurve(glm::vec2(0.0f), glm::vec2(20.0f, 20.0f), glm::vec2(80.0f, 20.0f), glm::vec2(100.0f, 0.0f), glm::vec3(1.0f), 15);
+	Bezier* bezier = BezierRenderer::GetInstance()->addBezierCurve(glm::vec2(0.0f), glm::vec2(20.0f, 20.0f), glm::vec2(80.0f, 20.0f), glm::vec2(100.0f, 0.0f), glm::vec3(1.0f), 15);
 	bezier->setColor(glm::vec3(65.0f / 255.0f, 169.0f / 255.0f, 213.0f / 255.0f));
-	bezier->setZDepth(0.0003f);
-	BezierRenderer::GetInstance()->setLineWidth(5.0f);*/
+	bezier->setZDepth(0.0005f);
+	//BezierRenderer::GetInstance()->setLineWidth(5.0f);
 
 	
 	//TextRenderer::GetInstance()->enableBoundingBox();
@@ -137,13 +145,13 @@ int main(int, char**)
 		//Convert screen space to world space coordinates
 		glm::vec4 mousePos = glm::inverse(Camera::GetInstance()->getViewMatrix())*glm::vec4(xpos*2.0f, ypos*2.0f,0.0f,1.0f);
 
-		/*glm::vec2 v1 = glm::vec2(123.0f, 60.0f);
+		glm::vec2 v1 = glm::vec2(123.0f, 60.0f);
 		glm::vec2 v2 = glm::vec2(mousePos.x, mousePos.y);
-		glm::vec2 cp1 = glm::vec2(v1.x + (v2.x - v1.x) * 0.4f, v1.y);
-		glm::vec2 cp2 = glm::vec2(v2.x - (v2.x - v1.x) * 0.4f, v2.y);
-		bezier->setControlPoints(v1, cp1, cp2, v2);*/
+		glm::vec2 cp1 = glm::vec2(v1.x + glm::abs((v2.x - v1.x)) * 0.6f, v1.y);
+		glm::vec2 cp2 = glm::vec2(v2.x - glm::abs((v2.x - v1.x)) * 0.6f, v2.y);
+		bezier->setControlPoints(v1, cp1, cp2, v2);
 
-		testWindow.setPosition(glm::vec2(mousePos.x, mousePos.y));
+		//testWindow.setPosition(glm::vec2(mousePos.x, mousePos.y));
 
 		GUIRenderer::GetInstance()->update();
 		GUIRenderer::GetInstance()->render();

@@ -37,6 +37,11 @@ public:
 	unsigned int vbo;
 	unsigned int bezierShader;
 
+	unsigned int expBezierShader;
+	unsigned int expSSBO;
+	std::vector<glm::vec4> expArray;
+	unsigned int expVAO;
+
 	float lineWidth = 1.0f;
 
 	static BezierRenderer* GetInstance();

@@ -603,6 +603,7 @@
     <None Include="libs\glm\gtx\vector_query.inl" />
     <None Include="libs\glm\gtx\wrap.inl" />
     <None Include="res\shaders\Basic.shader" />
+    <None Include="res\shaders\Bezier-Exp.shader" />
     <None Include="res\shaders\Bezier.shader" />
     <None Include="res\shaders\Rectangle.shader" />
     <None Include="res\shaders\Screen.shader" />
