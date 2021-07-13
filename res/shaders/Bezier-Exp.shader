@@ -10,6 +10,8 @@ uniform mat4  u_mvp;
 uniform vec2  u_resolution;
 uniform float u_thickness;
 
+uniform vec3 u_color;
+
 out vec4 col;
 
 void main()
@@ -35,11 +37,11 @@ void main()
         vec2 v_miter = normalize(nv_line + vec2(-v_pred.y, v_pred.x));
 
         pos = va[1];
-        float d = dot(v_miter, nv_line);
+       // float d = dot(v_miter, nv_line);
 
-        if (d < radians(90.0f)) {
-            pos.xy += v_miter * u_thickness * (tri_i == 1 ? -0.5 : 0.5)/d;
-        }
+        //if (d < radians(90.0f)) {
+        pos.xy += v_miter * u_thickness * (tri_i == 1 ? -0.5 : 0.5);///d;
+        //}
     }
     else
     {
@@ -47,19 +49,19 @@ void main()
         vec2 v_miter = normalize(nv_line + vec2(-v_succ.y, v_succ.x));
 
         pos = va[2];
-        float d = dot(v_miter, nv_line);
+       // float d = dot(v_miter, nv_line);
 
-        if (d > radians(90.0f)) {
-            pos.xy += v_miter * u_thickness * (tri_i == 5 ? 0.5 : -0.5)/d;
-        }
+        //if (d > radians(90.0f)) {
+        pos.xy += v_miter * u_thickness * (tri_i == 5 ? 0.5 : -0.5);///d;
+        //}
     }
 
     pos.xy = pos.xy / u_resolution * 2.0 - 1.0;
     pos.xyz *= pos.w;
     gl_Position = pos;
 
-    float op = tri_i % 2;
-    col = vec4(65.0f / 255.0f, 169.0f / 255.0f, 213.0f / 255.0f, 1.0f);
+    //float op = tri_i % 2;
+    col = vec4(u_color.x,u_color.y,u_color.z, 1.0f);
 }
 
 #shader fragment
