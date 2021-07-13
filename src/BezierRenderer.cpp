@@ -62,15 +62,22 @@ void BezierRenderer::render() {
 
 	for (int i = 0; i < bezierCurves.size(); i++) {
 		
-		GLsizei N1 = (GLsizei)bezierCurves.at(i)->resolution + 3;
+		GLsizei N1 = (GLsizei)bezierCurves.at(i)->resolution + 2;
 		glm::vec3 c = bezierCurves.at(i)->color;
 
 		GLCall(glUniform3f(color, c.x, c.y, c.z));
-		glDrawArrays(GL_TRIANGLES, offset, 6 * (N1 - 1));
+		glDrawArrays(GL_TRIANGLES, offset*6, 6 * (N1 - 1));
 
 		offset += bezierCurves.at(i)->resolution + 3;
 	}
 
+}
+
+float getPt(float n1, float n2, float perc)
+{
+	float diff = n2 - n1;
+
+	return n1 + (diff * perc);
 }
 
 Bezier* BezierRenderer::addBezierCurve(glm::vec2 v1, glm::vec2 v2, glm::vec2 v3, glm::vec2 v4, glm::vec3 col, int res) {
@@ -79,45 +86,40 @@ Bezier* BezierRenderer::addBezierCurve(glm::vec2 v1, glm::vec2 v2, glm::vec2 v3,
 	bezier->index = bezierCurves.size();
 	bezierCurves.push_back(bezier);
 
-	std::vector<float> tempCP;
-	tempCP.push_back(v1.x);
-	tempCP.push_back(v1.y);
-	tempCP.push_back(v2.x);
-	tempCP.push_back(v2.y);
-	tempCP.push_back(v3.x);
-	tempCP.push_back(v3.y);
-	tempCP.push_back(v4.x);
-	tempCP.push_back(v4.y);
-
-	int c[4];
-	int n = 3;
-	
-	bezierCoefficients(n, c);
+	bezier->zDepth = 0.005f;
 
 	bezierVertices.push_back(glm::vec4(v1.x, v1.y, bezier->zDepth, 1.0f));
 
-	for (float u = 0; u < 1.0f; u += 1.0f/((float)res)) {
-		float x = 0;
-		float y = 0;
-		
-		for (int k = 0; k < 4; k++) {
-			float blend = c[k] * glm::pow(u, k) * glm::pow(1 - u, n - k);
-			x += tempCP[k*2 + 0] * blend;
-			y += tempCP[k*2 + 1] * blend;
-		}
+	for (float i = 0; i < 1; i += 1.0f / ((float)bezier->resolution))
+	{
+		float xa = getPt(v1.x, v2.x, i);
+		float ya = getPt(v1.y, v2.y, i);
+		float xb = getPt(v2.x, v3.x, i);
+		float yb = getPt(v2.y, v3.y, i);
+		float xc = getPt(v3.x, v4.x, i);
+		float yc = getPt(v3.y, v4.y, i);
+
+		float xm = getPt(xa, xb, i);
+		float ym = getPt(ya, yb, i);
+		float xn = getPt(xb, xc, i);
+		float yn = getPt(yb, yc, i);
+
+		float x = getPt(xm, xn, i);
+		float y = getPt(ym, yn, i);
 
 		bezierVertices.push_back(glm::vec4(x, y, bezier->zDepth, 1.0f));
 	}
 
+
 	//Push last point in twice
 	//So that GL_LINES_STRIP doesnt extend to next line
 	bezierVertices.push_back(glm::vec4(v4.x, v4.y, bezier->zDepth, 1.0f));
-	bezierVertices.push_back(glm::vec4(v4.x+0.5f, v4.y+0.5f, bezier->zDepth, 1.0f));
+	bezierVertices.push_back(glm::vec4(v4.x, v4.y, bezier->zDepth, 1.0f));
 
-
+	glBindVertexArray(VAO);
 	glBindBuffer(GL_SHADER_STORAGE_BUFFER, SSBO);
 	glBufferData(GL_SHADER_STORAGE_BUFFER, bezierVertices.size() * sizeof(glm::vec4), bezierVertices.data(), GL_DYNAMIC_DRAW);
-	
+
 	return bezier;
 }
 
@@ -129,48 +131,47 @@ void BezierRenderer::updateBezierCurve(Bezier* bezier) {
 	for (int i = 0; i < index; i++) {
 		offset += bezierCurves.at(i)->resolution+3;
 	}
-	//bezierCurves.push_back(bezier);
-
-	std::vector<float> tempCP;
-	tempCP.push_back(bezier->controlPoints[0].x);
-	tempCP.push_back(bezier->controlPoints[0].y);
-	tempCP.push_back(bezier->controlPoints[1].x);
-	tempCP.push_back(bezier->controlPoints[1].y);
-	tempCP.push_back(bezier->controlPoints[2].x);
-	tempCP.push_back(bezier->controlPoints[2].y);
-	tempCP.push_back(bezier->controlPoints[3].x);
-	tempCP.push_back(bezier->controlPoints[3].y);
-
-	int c[4];
-	int n = 3;
-
-	bezierCoefficients(n, c);
+	
+	glm::vec2 p1 = glm::vec2(bezier->controlPoints[0].x, bezier->controlPoints[0].y);
+	glm::vec2 p2 = glm::vec2(bezier->controlPoints[1].x, bezier->controlPoints[1].y);
+	glm::vec2 p3 = glm::vec2(bezier->controlPoints[2].x, bezier->controlPoints[2].y);
+	glm::vec2 p4 = glm::vec2(bezier->controlPoints[3].x, bezier->controlPoints[3].y);
 
 	int counter = 0;
 
-	bezierVertices[offset] = glm::vec4(glm::vec4(bezier->controlPoints[0].x, bezier->controlPoints[0].y, bezier->zDepth, 1.0f));
-	
-	//Perform bezier calculations
-	for (float u = 0; u < 1.0f; u += 1.0f / ((float)bezier->resolution)) {
-		float x = 0;
-		float y = 0;
+	bezierVertices[offset] = glm::vec4(glm::vec4(p1.x, p1.y, bezier->zDepth, 1.0f));
 
-		for (int k = 0; k < 4; k++) {
-			float blend = c[k] * glm::pow(u, k) * glm::pow(1 - u, n - k);
-			x += tempCP[k * 2 + 0] * blend;
-			y += tempCP[k * 2 + 1] * blend;
-		}
+	for (float i = 0; i < 1; i += 1.0f/((float)bezier->resolution))
+	{
+		// The Green Lines
+		float xa = getPt(p1.x, p2.x, i);
+		float ya = getPt(p1.y, p2.y, i);
+		float xb = getPt(p2.x, p3.x, i);
+		float yb = getPt(p2.y, p3.y, i);
+		float xc = getPt(p3.x, p4.x, i);
+		float yc = getPt(p3.y, p4.y, i);
 
+		// The Blue Line
+		float xm = getPt(xa, xb, i);
+		float ym = getPt(ya, yb, i);
+		float xn = getPt(xb, xc, i);
+		float yn = getPt(yb, yc, i);
+
+		// The Black Dot
+		float x = getPt(xm, xn, i);
+		float y = getPt(ym, yn, i);
 
 		bezierVertices[offset + 1 + counter] = glm::vec4(x, y, bezier->zDepth, 1.0f);
 
 		counter++;
 	}
 
+	//Algorithm causes a problem with point V0 being at (0,0) or multiple of 30
+
 	//Push last point in twice
 	//So that GL_LINES_STRIP doesnt extend to next line
-	bezierVertices[offset + counter + 1] = glm::vec4(bezier->controlPoints[3].x, bezier->controlPoints[3].y, bezier->zDepth, 1.0f);
-	bezierVertices[offset + counter + 2] = glm::vec4(bezier->controlPoints[3].x + 0.5f, bezier->controlPoints[3].y + 0.5f, bezier->zDepth, 1.0f);
+	bezierVertices[offset + counter + 1] = glm::vec4(p4.x,p4.y, bezier->zDepth, 1.0f);
+	bezierVertices[offset + counter + 2] = glm::vec4(p4.x, p4.y, bezier->zDepth, 1.0f);
 
 	glBindVertexArray(VAO);
 	glBindBuffer(GL_SHADER_STORAGE_BUFFER, SSBO);
