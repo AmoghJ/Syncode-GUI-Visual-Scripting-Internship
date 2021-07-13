@@ -1420,6 +1420,9 @@
     <None Include="res\shaders\Bezier.shader">
       <Filter>res\shaders</Filter>
     </None>
+    <None Include="res\shaders\Bezier-Exp.shader">
+      <Filter>res\shaders</Filter>
+    </None>
   </ItemGroup>
   <ItemGroup>
     <Text Include="libs\glm\CMakeLists.txt">

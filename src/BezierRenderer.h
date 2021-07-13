@@ -33,16 +33,20 @@ public:
 	 * object stored in the static field.
 	 */
 
-	unsigned int vao;
-	unsigned int vbo;
-	unsigned int bezierShader;
+	//unsigned int vao;
+	//unsigned int vbo;
+	//unsigned int bezierShader;
+
+	unsigned int BezierShader;
+	unsigned int SSBO;
+	unsigned int VAO;
 
 	float lineWidth = 1.0f;
 
 	static BezierRenderer* GetInstance();
 
 	std::vector<Bezier*> bezierCurves;
-	std::vector<float> bezierVertices;
+	std::vector<glm::vec4> bezierVertices;
 
 	Bezier* addBezierCurve(glm::vec2 v1, glm::vec2 v2, glm::vec2 v3, glm::vec2 v4, glm::vec3 col = glm::vec3(1.0f), int res = 4);
 	void updateBezierCurve(Bezier* bezier);

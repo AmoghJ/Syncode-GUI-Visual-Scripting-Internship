@@ -1,3 +1,3 @@
-﻿  main.cpp
-  The contents of <optional> are available only with C++17 or later.
+﻿  BezierRenderer.cpp
+D:\Work\ARPM Internship\ImGUI\GuiBase\src\BezierRenderer.cpp(86,37): warning C4267: '=': conversion from 'size_t' to 'int', possible loss of data
   GuiBase.vcxproj -> D:\Work\ARPM Internship\ImGUI\GuiBase\x64\Debug\GuiBase.exe
