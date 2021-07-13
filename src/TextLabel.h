@@ -2,7 +2,6 @@
 
 #include "glm.hpp"
 #include <string>
-#include "Enum.h"
 #include "RenderElement.h"
 
 class TextRenderer;

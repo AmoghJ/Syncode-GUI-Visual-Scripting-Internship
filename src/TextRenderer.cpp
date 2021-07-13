@@ -99,9 +99,9 @@ void TextRenderer::init() {
     glBindTexture(GL_TEXTURE_2D, atlasTextureBuffer);
     glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR);
     glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
-    //glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_CLAMP_TO_EDGE);
-    //glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_CLAMP_TO_EDGE);
-    //glTexParameterf(GL_TEXTURE_2D, GL_TEXTURE_MAX_ANISOTROPY_EXT, 8);
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_CLAMP_TO_EDGE);
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_CLAMP_TO_EDGE);
+    glTexParameterf(GL_TEXTURE_2D, GL_TEXTURE_MAX_ANISOTROPY_EXT, 8);
     glActiveTexture(GL_TEXTURE0);
 
 
@@ -386,6 +386,8 @@ void TextRenderer::deinit() {
     glDeleteBuffers(1, &bbVBO);
     glDeleteProgram(textShader);
     glDeleteProgram(debugShader);
+
+    glDeleteTextures(1, &atlasTextureBuffer);
     
     for (int i = 0; i < labels.size(); i++) {
         delete labels.at(i);

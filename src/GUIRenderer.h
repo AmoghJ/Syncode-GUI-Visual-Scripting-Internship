@@ -8,6 +8,7 @@
 #include "TextRenderer.h"
 #include "BezierRenderer.h"
 #include "RectangleRenderer.h"
+#include "IconRenderer.h"
 
 class GUIRenderer {
 protected:

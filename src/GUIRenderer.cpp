@@ -78,6 +78,7 @@ void GUIRenderer::init(int width, int height) {
 	TextRenderer::GetInstance()->init();
 	BezierRenderer::GetInstance()->init();
 	RectangleRenderer::GetInstance()->init();
+	IconRenderer::GetInstance()->init();
 }
 
 void GUIRenderer::render() {
@@ -92,6 +93,7 @@ void GUIRenderer::render() {
 	RectangleRenderer::GetInstance()->render();
 	TextRenderer::GetInstance()->render();
 	BezierRenderer::GetInstance()->render();
+	IconRenderer::GetInstance()->render();
 	
 
 	GLCall(glBindFramebuffer(GL_DRAW_FRAMEBUFFER, 0));
@@ -145,6 +147,7 @@ void GUIRenderer::deinit() {
 	BezierRenderer::GetInstance()->deinit();
 	TextRenderer::GetInstance()->deinit();
 	Camera::GetInstance()->deinit();
+	IconRenderer::GetInstance()->deinit();
 
 	glDeleteTextures(1, &screenTexture);
 	glDeleteBuffers(1, &screenVBO);

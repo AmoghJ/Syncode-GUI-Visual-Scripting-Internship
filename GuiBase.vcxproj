@@ -437,6 +437,8 @@
     <ClInclude Include="src\Enum.h" />
     <ClInclude Include="src\Error.h" />
     <ClInclude Include="src\GUIRenderer.h" />
+    <ClInclude Include="src\Icon.h" />
+    <ClInclude Include="src\IconRenderer.h" />
     <ClInclude Include="src\JsonParserAtlas.h" />
     <ClInclude Include="src\Rectangle.h" />
     <ClInclude Include="src\RectangleRenderer.h" />
@@ -456,6 +458,8 @@
     <ClCompile Include="src\Camera.cpp" />
     <ClCompile Include="src\Component.cpp" />
     <ClCompile Include="src\GUIRenderer.cpp" />
+    <ClCompile Include="src\Icon.cpp" />
+    <ClCompile Include="src\IconRenderer.cpp" />
     <ClCompile Include="src\main.cpp" />
     <ClCompile Include="src\Rectangle.cpp" />
     <ClCompile Include="src\RectangleRenderer.cpp" />
@@ -605,6 +609,7 @@
     <None Include="res\shaders\Basic.shader" />
     <None Include="res\shaders\Bezier-Exp.shader" />
     <None Include="res\shaders\Bezier.shader" />
+    <None Include="res\shaders\Icon.shader" />
     <None Include="res\shaders\Rectangle.shader" />
     <None Include="res\shaders\Screen.shader" />
     <None Include="res\shaders\Text.shader" />
