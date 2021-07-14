@@ -14,6 +14,7 @@ private:
 	int index;
 
 	std::string text;
+	std::string updatedText;
 	float fontSize;
 
 public:

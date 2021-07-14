@@ -5,6 +5,7 @@
 
 TextLabel::TextLabel(const std::string& _text, float _fontSize, glm::vec2 _pos, Pivot _pivot, float _zDepth) {
 	text = _text;
+    updatedText = _text;
 	pos = _pos;
 	pivot = _pivot;
 	zDepth = _zDepth;
@@ -62,13 +63,14 @@ float TextLabel::getTotalWidth() {
 }
 
 void TextLabel::updateText(const std::string& str) {
-    text = str;
-
+    //text = str;
+    updatedText = str;
     update = true;
 }
 
 void TextLabel::setFontSize(float _fontSize) {
     fontSize = _fontSize;
+    update = true;
 }
 
 void TextLabel::setPosition(glm::vec2 _pos) {
@@ -78,6 +80,8 @@ void TextLabel::setPosition(glm::vec2 _pos) {
     float height = box.y1 - box.y0;
 
     setBox(glm::vec2(_pos.x,  _pos.y), glm::vec2(_pos.x+width, _pos.y + height));
+
+    update = true;
 }
 
 void TextLabel::translate(glm::vec2 translate) {
@@ -87,4 +91,6 @@ void TextLabel::translate(glm::vec2 translate) {
     float height = box.y1 - box.y0;
 
     setBox(glm::vec2(box.x0 + translate.x, box.y0 + translate.y), glm::vec2(box.x0 + translate.x + width, box.y0 + translate.y + height));
+
+    update = true;
 }

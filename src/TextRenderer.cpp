@@ -121,14 +121,22 @@ void TextRenderer::init() {
         bbVertices.push_back(glm::vec4(0.0f));
 }
 
-TextLabel* TextRenderer::addText(const std::string& text, float fontSize, glm::vec2 pos, Pivot pivot, float zDepth) {
+TextLabel* TextRenderer::addText(const std::string& text, float fontSize, glm::vec2 pos, Pivot pivot, float zDepth, TextLabel* _label) {
 
     //TODO: Text- Bounding Box Logic and Wrapping
     //TODO: Text- Left and Right Align
+    TextLabel* label;
 
-    TextLabel* label = new TextLabel(text, fontSize, pos, pivot, zDepth);
-    label->index = labels.size();
-    labels.push_back(label);
+    if (_label == NULL) {
+        label = new TextLabel(text, fontSize, pos, pivot, zDepth);
+        label->index = labels.size();
+        labels.push_back(label);
+    }
+    else {
+        label = _label;
+        label->index = labels.size();
+        labels.push_back(label);
+    }
 
     const char* txt = label->text.c_str();
 
@@ -323,57 +331,82 @@ void TextRenderer::updateLabel(TextLabel* label) {
 
     glm::vec2 pos = label->pos;
 
-    for (int i = 0; i < label->text.length(); i++) {
 
-        GlyphInfo g1 = TextRenderer::GetInstance()->getGlyphInfo(txt[i]);
+    //Create more room in buffer
 
-        if (g1.size.x != 0 && g1.size.y != 0 ((int)txt[i]) != 32) {
+    //First delete the existing space in the buffer
+    if (label->updatedText.size() > label->text.size()) {
+        int extra = label->updatedText.size() - label->text.size();
+        glyphVertices.erase(glyphVertices.begin() + bufferOffset, glyphVertices.begin() + bufferOffset + label->text.size() * 30);
 
-            glyphVertices.at(i*30 + 0 + bufferOffset) = ((g1.pos.x + offsetX) * atlasInfo.fontSize * label->fontSize + posOffsetX + pos.x); //x
-            glyphVertices.at(i*30 + 1+ bufferOffset) = (-g1.pos.y * atlasInfo.fontSize * label->fontSize + posOffsetY + pos.y); //y
-            glyphVertices.at(i*30 + 2+ bufferOffset) = (label->zDepth); //z
-            glyphVertices.at(i*30 + 3+ bufferOffset) = (g1.uv.x / atlasInfo.size.x); // UVx
-            glyphVertices.at(i*30 + 4+ bufferOffset) = (g1.uv.y / atlasInfo.size.y); //UVy
-                                      
-            glyphVertices.at(i*30 + 5+ bufferOffset) = ((g1.pos.x + g1.size.x + offsetX) * atlasInfo.fontSize * label->fontSize + posOffsetX + pos.x);//X
-            glyphVertices.at(i*30 + 6+ bufferOffset) = (-(g1.pos.y + g1.size.y) * atlasInfo.fontSize * label->fontSize + posOffsetY + pos.y); //Y
-            glyphVertices.at(i*30 + 7+ bufferOffset) = (label->zDepth);//z
-            glyphVertices.at(i*30 + 8+ bufferOffset) = (g1.uv.z / atlasInfo.size.x); //UVx
-            glyphVertices.at(i*30 + 9+ bufferOffset) = (g1.uv.w / atlasInfo.size.y); //UVy
-                                       
-            glyphVertices.at(i*30 + 10+ bufferOffset) = ((g1.pos.x + offsetX) * atlasInfo.fontSize * label->fontSize + posOffsetX + pos.x); //x
-            glyphVertices.at(i*30 + 11+ bufferOffset) = (-(g1.pos.y + g1.size.y) * atlasInfo.fontSize * label->fontSize + posOffsetY + pos.y); //y
-            glyphVertices.at(i*30 + 12+ bufferOffset) = (label->zDepth);//z
-            glyphVertices.at(i*30 + 13+ bufferOffset) = (g1.uv.x / atlasInfo.size.x); //UVx
-            glyphVertices.at(i*30 + 14+ bufferOffset) = (g1.uv.w / atlasInfo.size.y); //UVy
-                                      
-            glyphVertices.at(i*30 + 15+ bufferOffset) = ((g1.pos.x + g1.size.x + offsetX) * atlasInfo.fontSize * label->fontSize + posOffsetX + pos.x);//X
-            glyphVertices.at(i*30 + 16+ bufferOffset) = (-(g1.pos.y + g1.size.y) * atlasInfo.fontSize * label->fontSize + posOffsetY + pos.y); //Y
-            glyphVertices.at(i*30 + 17+ bufferOffset) = (label->zDepth);//z
-            glyphVertices.at(i*30 + 18+ bufferOffset) = (g1.uv.z / atlasInfo.size.x); //UVx
-            glyphVertices.at(i*30 + 19+ bufferOffset) = (g1.uv.w / atlasInfo.size.y); //UVy
-                                      
-            glyphVertices.at(i*30 + 20+ bufferOffset) = ((g1.pos.x + offsetX) * atlasInfo.fontSize * label->fontSize + posOffsetX + pos.x); //x
-            glyphVertices.at(i*30 + 21+ bufferOffset) = (-g1.pos.y * atlasInfo.fontSize * label->fontSize + posOffsetY + pos.y); //y
-            glyphVertices.at(i*30 + 22+ bufferOffset) = (label->zDepth);//z
-            glyphVertices.at(i*30 + 23+ bufferOffset) = (g1.uv.x / atlasInfo.size.x); // UVx
-            glyphVertices.at(i*30 + 24+ bufferOffset) = (g1.uv.y / atlasInfo.size.y); //UVy
-                                      
-            glyphVertices.at(i*30 + 25+ bufferOffset) = ((g1.pos.x + g1.size.x + offsetX) * atlasInfo.fontSize * label->fontSize + posOffsetX + pos.x); //x
-            glyphVertices.at(i*30 + 26+ bufferOffset) = (-g1.pos.y * atlasInfo.fontSize * label->fontSize + posOffsetY + pos.y); //y
-            glyphVertices.at(i*30 + 27+ bufferOffset) = (label->zDepth);//z
-            glyphVertices.at(i*30 + 28+ bufferOffset) = (g1.uv.z / atlasInfo.size.x); //UVx
-            glyphVertices.at(i*30 + 29+ bufferOffset) = (g1.uv.y / atlasInfo.size.y); //UVy
+        //Remove label from labels vector
+        labels.erase(labels.begin() + index);
 
+        //Change index variable for all labels
+        for (int i = index; i < labels.size(); i++) {
+            labels.at(i)->index--;
         }
 
-        offsetX += g1.advance;
+        label->text = label->updatedText;
+        //Then add on to the end
+        addText(label->text, label->fontSize, label->pos, label->pivot, label->zDepth, label);
     }
+    else {
+    //Or else just update the values in the buffer
+        label->text = label->updatedText;
 
-    glBindVertexArray(vao);
-    glBindBuffer(GL_ARRAY_BUFFER, vbo);
-    glBufferSubData(GL_ARRAY_BUFFER, sizeof(float)*bufferOffset, sizeof(float) * 30 * label->text.size(), &glyphVertices[bufferOffset]);
-    //glBufferData(GL_ARRAY_BUFFER, sizeof(float) * glyphVertices.size(), glyphVertices.data(), GL_DYNAMIC_DRAW);
+        for (int i = 0; i < label->text.length(); i++) {
+
+            GlyphInfo g1 = TextRenderer::GetInstance()->getGlyphInfo(txt[i]);
+
+            if (g1.size.x != 0 && g1.size.y != 0 ((int)txt[i]) != 32) {
+
+                glyphVertices.at(i * 30 + 0 + bufferOffset) = ((g1.pos.x + offsetX) * atlasInfo.fontSize * label->fontSize + posOffsetX + pos.x); //x
+                glyphVertices.at(i * 30 + 1 + bufferOffset) = (-g1.pos.y * atlasInfo.fontSize * label->fontSize + posOffsetY + pos.y); //y
+                glyphVertices.at(i * 30 + 2 + bufferOffset) = (label->zDepth); //z
+                glyphVertices.at(i * 30 + 3 + bufferOffset) = (g1.uv.x / atlasInfo.size.x); // UVx
+                glyphVertices.at(i * 30 + 4 + bufferOffset) = (g1.uv.y / atlasInfo.size.y); //UVy
+
+                glyphVertices.at(i * 30 + 5 + bufferOffset) = ((g1.pos.x + g1.size.x + offsetX) * atlasInfo.fontSize * label->fontSize + posOffsetX + pos.x);//X
+                glyphVertices.at(i * 30 + 6 + bufferOffset) = (-(g1.pos.y + g1.size.y) * atlasInfo.fontSize * label->fontSize + posOffsetY + pos.y); //Y
+                glyphVertices.at(i * 30 + 7 + bufferOffset) = (label->zDepth);//z
+                glyphVertices.at(i * 30 + 8 + bufferOffset) = (g1.uv.z / atlasInfo.size.x); //UVx
+                glyphVertices.at(i * 30 + 9 + bufferOffset) = (g1.uv.w / atlasInfo.size.y); //UVy
+
+                glyphVertices.at(i * 30 + 10 + bufferOffset) = ((g1.pos.x + offsetX) * atlasInfo.fontSize * label->fontSize + posOffsetX + pos.x); //x
+                glyphVertices.at(i * 30 + 11 + bufferOffset) = (-(g1.pos.y + g1.size.y) * atlasInfo.fontSize * label->fontSize + posOffsetY + pos.y); //y
+                glyphVertices.at(i * 30 + 12 + bufferOffset) = (label->zDepth);//z
+                glyphVertices.at(i * 30 + 13 + bufferOffset) = (g1.uv.x / atlasInfo.size.x); //UVx
+                glyphVertices.at(i * 30 + 14 + bufferOffset) = (g1.uv.w / atlasInfo.size.y); //UVy
+
+                glyphVertices.at(i * 30 + 15 + bufferOffset) = ((g1.pos.x + g1.size.x + offsetX) * atlasInfo.fontSize * label->fontSize + posOffsetX + pos.x);//X
+                glyphVertices.at(i * 30 + 16 + bufferOffset) = (-(g1.pos.y + g1.size.y) * atlasInfo.fontSize * label->fontSize + posOffsetY + pos.y); //Y
+                glyphVertices.at(i * 30 + 17 + bufferOffset) = (label->zDepth);//z
+                glyphVertices.at(i * 30 + 18 + bufferOffset) = (g1.uv.z / atlasInfo.size.x); //UVx
+                glyphVertices.at(i * 30 + 19 + bufferOffset) = (g1.uv.w / atlasInfo.size.y); //UVy
+
+                glyphVertices.at(i * 30 + 20 + bufferOffset) = ((g1.pos.x + offsetX) * atlasInfo.fontSize * label->fontSize + posOffsetX + pos.x); //x
+                glyphVertices.at(i * 30 + 21 + bufferOffset) = (-g1.pos.y * atlasInfo.fontSize * label->fontSize + posOffsetY + pos.y); //y
+                glyphVertices.at(i * 30 + 22 + bufferOffset) = (label->zDepth);//z
+                glyphVertices.at(i * 30 + 23 + bufferOffset) = (g1.uv.x / atlasInfo.size.x); // UVx
+                glyphVertices.at(i * 30 + 24 + bufferOffset) = (g1.uv.y / atlasInfo.size.y); //UVy
+
+                glyphVertices.at(i * 30 + 25 + bufferOffset) = ((g1.pos.x + g1.size.x + offsetX) * atlasInfo.fontSize * label->fontSize + posOffsetX + pos.x); //x
+                glyphVertices.at(i * 30 + 26 + bufferOffset) = (-g1.pos.y * atlasInfo.fontSize * label->fontSize + posOffsetY + pos.y); //y
+                glyphVertices.at(i * 30 + 27 + bufferOffset) = (label->zDepth);//z
+                glyphVertices.at(i * 30 + 28 + bufferOffset) = (g1.uv.z / atlasInfo.size.x); //UVx
+                glyphVertices.at(i * 30 + 29 + bufferOffset) = (g1.uv.y / atlasInfo.size.y); //UVy
+
+            }
+
+            offsetX += g1.advance;
+        }
+
+        glBindVertexArray(vao);
+        glBindBuffer(GL_ARRAY_BUFFER, vbo);
+        glBufferSubData(GL_ARRAY_BUFFER, sizeof(float) * bufferOffset, sizeof(float) * 30 * label->text.size(), &glyphVertices[bufferOffset]);
+        //glBufferData(GL_ARRAY_BUFFER, sizeof(float) * glyphVertices.size(), glyphVertices.data(), GL_DYNAMIC_DRAW);
+    }
 
     label->update = false;
 }

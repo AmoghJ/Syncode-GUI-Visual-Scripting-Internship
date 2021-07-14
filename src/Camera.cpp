@@ -40,7 +40,6 @@ void Camera::init() {
 	zoom = glm::vec3(1.0f);
 
 	//Setup projection matrix with 16:9 aspect ratio
-	//TODO: Make dynamic screen size
 	proj = glm::ortho(0.0f, windowSize.x, windowSize.y, 0.0f, -1.0f, 1.0f);
 
 	center = glm::vec3(windowSize.x / 2.0f, windowSize.y / 2.0f, 0.0f);
