@@ -21,9 +21,11 @@ private:
 
 	float currentHeight;
 
+	float layer;
+
 public:
 
-	BaseWindow(const std::string& _title, const std::string& icon, glm::vec2 _size = glm::vec2(120.0f,70.0f), glm::vec2 _pos = glm::vec2(0.0f), glm::vec3 color = glm::vec3(1.0f));
+	BaseWindow(const std::string& _title, const std::string& icon, glm::vec2 _size = glm::vec2(120.0f,70.0f), glm::vec2 _pos = glm::vec2(0.0f), glm::vec3 color = glm::vec3(1.0f), float layer = 0.0f);
 	~BaseWindow();
 
 	std::string title;
@@ -31,5 +33,5 @@ public:
 
 	void setPosition(glm::vec2 _pos);
 
-	void addSlider(const std::string& title);
+	Slider* addSlider(const std::string& title);
 };

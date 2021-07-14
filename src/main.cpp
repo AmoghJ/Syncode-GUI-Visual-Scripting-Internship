@@ -27,6 +27,7 @@
 #include "IconRenderer.h"
 #include "GUIRenderer.h"
 #include "Icon.h"
+#include "Slider.h"
 
 #include "BaseWindow.h"
 
@@ -34,6 +35,11 @@
 
 
 //TODO: create shader class to efficiently handle uniforms
+int maxWindow = 1000;
+
+static void key_callback(GLFWwindow* window, int key, int scancode, int action, int mods) {
+
+}
 
 int main(int, char**)
 {
@@ -81,13 +87,22 @@ int main(int, char**)
 	glfwSetWindowSizeCallback(window, GUIRenderer::GetInstance()->setScreenSize);
 	glfwSetKeyCallback(window, Camera::GetInstance()->key_callback);
 
-	BaseWindow testWindow = BaseWindow("Test", "Perlin-01.png");
-	testWindow.addSlider("Test");
-	testWindow.addSlider("Test 1");
+	std::vector<BaseWindow*> windows;
 
-	BaseWindow testWindow1 = BaseWindow("Test1", "add-01.png",glm::vec2(120.0f,70.0f),glm::vec2(200.0f,0.0f));
-	testWindow1.addSlider("Test 3");
+	for (int i = 0; i < maxWindow; i++) {
+		BaseWindow* window = new BaseWindow("Window " + std::to_string(i), "add-01.png", glm::vec2(120.0f, 70.0f), glm::vec2(glm::linearRand(-640.0f, 640.0f), glm::linearRand(-320.0f,320.0f)), glm::vec3(glm::linearRand(0.0f, 1.0f), glm::linearRand(0.0f, 1.0f), glm::linearRand(0.0f, 1.0f)), 0.001f * (float)i);
+		windows.push_back(window);
 
+		int numSlider = glm::linearRand(1, 7);
+
+		for (int j = 0; j < numSlider; j++) {
+			Slider* slider = window->addSlider("Slider " + std::to_string(j));
+			slider->setValue(glm::linearRand(0.0f, 115.0f));
+		}
+	}
+
+
+	int numWindow = glm::linearRand(0, (int)windows.size() - 1);
 	//TextRenderer::GetInstance()->enableBoundingBox();
 	// 
 	// Main loop
@@ -105,17 +120,37 @@ int main(int, char**)
 		//Convert screen space to world space coordinates
 		glm::vec4 mousePos = glm::inverse(Camera::GetInstance()->getViewMatrix()) * glm::vec4(xpos * 2.0f, ypos * 2.0f, 0.0f, 1.0f);
 
-		testWindow.setPosition(glm::vec2(mousePos.x, mousePos.y));
+		int state = glfwGetKey(window, GLFW_KEY_Z);
+		if (state == GLFW_PRESS) {
+			numWindow--;
+
+			if (numWindow == -1)
+				numWindow = maxWindow - 1;
+		}
+
+		state = glfwGetKey(window, GLFW_KEY_X);
+		if (state == GLFW_PRESS) {
+			numWindow++;
+
+			if (numWindow == maxWindow)
+				numWindow = 0;
+		}
+
+		windows.at(numWindow)->setPosition(glm::vec2(mousePos.x, mousePos.y));
 
 		GUIRenderer::GetInstance()->update();
 		GUIRenderer::GetInstance()->render();
 
 		std::chrono::high_resolution_clock::time_point t2 = std::chrono::high_resolution_clock::now();
 		std::chrono::duration<double, std::milli> time_span = t2 - t1;
-		//std::cout << time_span.count() << " ms " << 1000.0f/time_span.count() << " fps " << std::endl;
+		std::cout << time_span.count() << " ms " << 1000.0f/time_span.count() << " fps " << std::endl;
 
 		//Swap forward and backward buffer
 		glfwSwapBuffers(window);
+	}
+
+	for (int i = 0; i < windows.size(); i++) {
+		delete windows.at(i);
 	}
 
 	GUIRenderer::GetInstance()->deinit();
@@ -124,7 +159,7 @@ int main(int, char**)
 	glfwDestroyWindow(window);
 	glfwTerminate();
 
-	_CrtDumpMemoryLeaks();
+	//_CrtDumpMemoryLeaks();
 
 	return 0;
 }

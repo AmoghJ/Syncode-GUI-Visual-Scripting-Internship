@@ -107,4 +107,5 @@ void Camera::key_callback(GLFWwindow* window, int key, int scancode, int action,
 	if (key == GLFW_KEY_E) {
 		GetInstance()->zoom -= glm::vec3(0.1f) * GetInstance()->zoom.x;
 	}
+
 }

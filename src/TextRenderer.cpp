@@ -279,6 +279,7 @@ void TextRenderer::render() {
 }
 
 //TODO: need to combine into one function call (addText)
+//TODO: need to think about what happens when update has text which is longer
 void TextRenderer::updateLabel(TextLabel* label) {
     int index = label->index;
 
@@ -372,6 +373,7 @@ void TextRenderer::updateLabel(TextLabel* label) {
     glBindVertexArray(vao);
     glBindBuffer(GL_ARRAY_BUFFER, vbo);
     glBufferSubData(GL_ARRAY_BUFFER, sizeof(float)*bufferOffset, sizeof(float) * 30 * label->text.size(), &glyphVertices[bufferOffset]);
+    //glBufferData(GL_ARRAY_BUFFER, sizeof(float) * glyphVertices.size(), glyphVertices.data(), GL_DYNAMIC_DRAW);
 
     label->update = false;
 }

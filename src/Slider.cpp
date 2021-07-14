@@ -2,7 +2,7 @@
 
 #include "Slider.h"
 
-Slider::Slider(const std::string& _label, glm::vec2 _pos, glm::vec2 _size, float startValue) {
+Slider::Slider(const std::string& _label, glm::vec2 _pos, glm::vec2 _size, float startValue, float layer) {
 
 	label = _label;
 	pos = _pos;
@@ -10,18 +10,18 @@ Slider::Slider(const std::string& _label, glm::vec2 _pos, glm::vec2 _size, float
 
 	value = 50.0f;
 
-	baseRectangle = RectangleRenderer::GetInstance()->addRectangle(pos, size, 0.0f, 2.0f, 0.0f, 0.0f, glm::vec3(51.0f / 255.0f), 0.0001f);
-	inputNode = RectangleRenderer::GetInstance()->addRectangle(glm::vec2(pos.x-6.0f, pos.y), glm::vec2(6.0f, size.y), 6.0f, 0.0f, 0.0f, 6.0f, glm::vec3(65.0f / 255.0f, 169.0f / 255.0f, 213.0f / 255.0f), 0.0001f);
-	slideRectangle = RectangleRenderer::GetInstance()->addRectangle(pos, glm::vec2(value, size.y), 0.0f, 0.0f, 0.0f, 0.0f, glm::vec3(65.0f / 255.0f, 169.0f / 255.0f, 213.0f / 255.0f), 0.0002f);
+	baseRectangle = RectangleRenderer::GetInstance()->addRectangle(pos, size, 0.0f, 2.0f, 0.0f, 0.0f, glm::vec3(51.0f / 255.0f), layer + 0.0001f);
+	inputNode = RectangleRenderer::GetInstance()->addRectangle(glm::vec2(pos.x-6.0f, pos.y), glm::vec2(6.0f, size.y), 6.0f, 0.0f, 0.0f, 6.0f, glm::vec3(65.0f / 255.0f, 169.0f / 255.0f, 213.0f / 255.0f), layer + 0.0001f);
+	slideRectangle = RectangleRenderer::GetInstance()->addRectangle(pos, glm::vec2(value, size.y), 0.0f, 0.0f, 0.0f, 0.0f, glm::vec3(65.0f / 255.0f, 169.0f / 255.0f, 213.0f / 255.0f), layer + 0.0002f);
 
 	titleLabel = TextRenderer::GetInstance()->addText(label, 0.11f, glm::vec2(0.0f, 0.0f));
 	titleLabel->setBox(glm::vec2(pos.x + 3.0f, pos.y + 3.0f), glm::vec2(pos.x + 50.0f, pos.y + 9.0f));
-	titleLabel->setZDepth(0.0003f);
+	titleLabel->setZDepth(layer + 0.0003f);
 
 	valueLabel = TextRenderer::GetInstance()->addText("0.00f", 0.11f, glm::vec2(0.0f, 0.0f), Pivot::BOTTOM_RIGHT);
 	glm::vec2 p1 = pos + size;
 	valueLabel->setBox(glm::vec2(p1.x - 63.0f, pos.y+3.0f), glm::vec2(p1.x - 7.0f, pos.y+9.0f));
-	valueLabel->setZDepth(0.0003f);
+	valueLabel->setZDepth(layer + 0.0003f);
 }
 
 void Slider::setPosition(glm::vec2 _pos) {
@@ -42,4 +42,8 @@ void Slider::translate(glm::vec2 translate) {
 
 	titleLabel->translate(translate);
 	valueLabel->translate(translate);
+}
+
+void Slider::setValue(float value) {
+	slideRectangle->setSize(glm::vec2(value, size.y));
 }
