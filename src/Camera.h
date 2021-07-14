@@ -39,6 +39,8 @@ public:
 	static Camera* GetInstance();
 
 	void update();
+	void init();
+	void deinit();
 
 	glm::mat4 getProjectionMatrix();
 	glm::mat4 getMVP();

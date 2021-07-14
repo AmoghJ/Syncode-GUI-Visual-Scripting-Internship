@@ -1,0 +1,165 @@
+#pragma once
+
+#include "GUIRenderer.h"
+
+GUIRenderer* GUIRenderer::guiRenderer_ = nullptr;
+
+GUIRenderer* GUIRenderer::GetInstance()
+{
+	/**
+	 * This is a safer way to create an instance. instance = new Singleton is
+	 * dangeruous in case two instance threads wants to access at the same time
+	 */
+	if (guiRenderer_ == nullptr) {
+		guiRenderer_ = new GUIRenderer();
+	}
+	return guiRenderer_;
+}
+
+GUIRenderer::GUIRenderer() {
+
+}
+
+void GUIRenderer::init(int width, int height) {
+
+	glGenFramebuffers(1, &frameBufferObject);
+
+	frameWidth = width;
+	frameHeight = height;
+
+	Camera::GetInstance()->setWindowSize(glm::vec2(width * 2, height * 2));
+
+	GLCall(glGenTextures(1, &GUIRenderer::GetInstance()->screenTexture));
+	GLCall(glBindTexture(GL_TEXTURE_2D, GUIRenderer::GetInstance()->screenTexture));
+	GLCall(glTexImage2D(GL_TEXTURE_2D, 0, GL_RGB, width * 2, height * 2, 0, GL_RGB, GL_UNSIGNED_BYTE, NULL));
+	GLCall(glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR));
+	GLCall(glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR));
+
+	GLCall(glGenRenderbuffers(1, &renderBufferObject));
+	GLCall(glBindRenderbuffer(GL_RENDERBUFFER, GUIRenderer::GetInstance()->renderBufferObject));
+	GLCall(glRenderbufferStorage(GL_RENDERBUFFER, GL_DEPTH24_STENCIL8, width * 2, height * 2));
+
+	GLCall(glBindFramebuffer(GL_FRAMEBUFFER, GUIRenderer::GetInstance()->frameBufferObject));
+	GLCall(glFramebufferTexture2D(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_TEXTURE_2D, GUIRenderer::GetInstance()->screenTexture, 0));
+	GLCall(glFramebufferRenderbuffer(GL_FRAMEBUFFER, GL_DEPTH_STENCIL_ATTACHMENT, GL_RENDERBUFFER, GUIRenderer::GetInstance()->renderBufferObject));
+	
+
+	GLCall(glGenVertexArrays(1, &screenVAO));
+	GLCall(glBindVertexArray(screenVAO));
+
+	signed char screenVertices[] = {
+		-1,-1,0,0,
+		1,1,1,1,
+		-1,1,0,1,
+		1,1,1,1,
+		-1,-1,0,0,
+		1,-1,1,0
+	};
+
+	GLCall(glGenBuffers(1, &screenVBO));
+	GLCall(glBindBuffer(GL_ARRAY_BUFFER, screenVBO));
+	GLCall(glBufferData(GL_ARRAY_BUFFER, sizeof(signed char) * 4 * 6, screenVertices, GL_STATIC_DRAW));
+	GLCall(glEnableVertexAttribArray(0));
+	GLCall(glVertexAttribPointer(0, 2, GL_BYTE, GL_FALSE, sizeof(signed char) * 4, 0));
+	GLCall(glEnableVertexAttribArray(1));
+	GLCall(glVertexAttribPointer(1, 2, GL_BYTE, GL_FALSE, sizeof(signed char) * 4, (GLvoid*)(sizeof(signed char) * 2)));
+
+
+	if (glCheckFramebufferStatus(GL_FRAMEBUFFER) != GL_FRAMEBUFFER_COMPLETE) {
+		ASSERT(0);
+	}
+
+	GLCall(glBindFramebuffer(GL_FRAMEBUFFER, 0));
+
+	ShaderProgramSource screenSource = ParseShader("res/shaders/Screen.shader");
+	screenShader = CreateShader(screenSource.VertexSource, screenSource.FragmentSource);
+
+	Camera::GetInstance()->init();
+	TextRenderer::GetInstance()->init();
+	BezierRenderer::GetInstance()->init();
+	RectangleRenderer::GetInstance()->init();
+	IconRenderer::GetInstance()->init();
+}
+
+void GUIRenderer::render() {
+
+	GLCall(glBindFramebuffer(GL_DRAW_FRAMEBUFFER, frameBufferObject));
+	GLCall(glEnable(GL_DEPTH_TEST));
+	GLCall(glDepthFunc(GL_LESS));
+	GLCall(glViewport(0, 0, frameWidth * 2, frameHeight * 2));
+	GLCall(glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT));
+
+
+	RectangleRenderer::GetInstance()->render();
+	TextRenderer::GetInstance()->render();
+	BezierRenderer::GetInstance()->render();
+	IconRenderer::GetInstance()->render();
+	
+
+	GLCall(glBindFramebuffer(GL_DRAW_FRAMEBUFFER, 0));
+	GLCall(glDisable(GL_DEPTH_TEST));
+	GLCall(glViewport(0, 0, frameWidth, frameHeight));
+	GLCall(glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT));
+	GLCall(glUseProgram(screenShader));
+	GLCall(glBindVertexArray(screenVAO));
+	GLCall(int tex = glGetUniformLocation(screenShader, "uSampler"));
+	ASSERT(tex != -1);
+	GLCall(glUniform1i(tex, 0));
+	GLCall(glActiveTexture(GL_TEXTURE0));
+	GLCall(glBindTexture(GL_TEXTURE_2D, screenTexture));
+	GLCall(glDrawArrays(GL_TRIANGLES, 0, 6));
+}
+
+void GUIRenderer::update() {
+	Camera::GetInstance()->update();
+}
+
+void GUIRenderer::setScreenSize(GLFWwindow* window, int width, int height) {
+
+	Camera::GetInstance()->setWindowSize(glm::vec2(width * 2, height * 2));
+
+	GUIRenderer::GetInstance()->frameWidth = width;
+	GUIRenderer::GetInstance()->frameHeight = height;
+
+	//Could cause problem on first call?
+	//glDeleteTextures(1, &GUIRenderer::GetInstance()->screenTexture);
+	//glDeleteRenderbuffers(1, &GUIRenderer::GetInstance()->renderBufferObject);
+
+	//GLCall(glGenTextures(1, &GUIRenderer::GetInstance()->screenTexture));
+	GLCall(glBindTexture(GL_TEXTURE_2D, GUIRenderer::GetInstance()->screenTexture));
+	GLCall(glTexImage2D(GL_TEXTURE_2D, 0, GL_RGB, width * 2, height * 2, 0, GL_RGB, GL_UNSIGNED_BYTE, NULL));
+	GLCall(glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR));
+	GLCall(glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR));
+
+	//GLCall(glGenRenderbuffers(1, &GUIRenderer::GetInstance()->renderBufferObject));
+	GLCall(glBindRenderbuffer(GL_RENDERBUFFER, GUIRenderer::GetInstance()->renderBufferObject));
+	GLCall(glRenderbufferStorage(GL_RENDERBUFFER, GL_DEPTH24_STENCIL8, width * 2, height * 2));
+
+	GLCall(glBindFramebuffer(GL_FRAMEBUFFER, GUIRenderer::GetInstance()->frameBufferObject));
+	GLCall(glFramebufferTexture2D(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_TEXTURE_2D, GUIRenderer::GetInstance()->screenTexture, 0));
+	GLCall(glFramebufferRenderbuffer(GL_FRAMEBUFFER, GL_DEPTH_STENCIL_ATTACHMENT, GL_RENDERBUFFER, GUIRenderer::GetInstance()->renderBufferObject));
+	GLCall(glBindFramebuffer(GL_FRAMEBUFFER, 0));
+}
+
+void GUIRenderer::deinit() {
+
+	RectangleRenderer::GetInstance()->deinit();
+	BezierRenderer::GetInstance()->deinit();
+	TextRenderer::GetInstance()->deinit();
+	Camera::GetInstance()->deinit();
+	IconRenderer::GetInstance()->deinit();
+
+	glDeleteTextures(1, &screenTexture);
+	glDeleteBuffers(1, &screenVBO);
+	glDeleteVertexArrays(1, &screenVAO);
+	glDeleteRenderbuffers(1, &renderBufferObject);
+	glDeleteProgram(screenShader);
+	glDeleteFramebuffers(1, &frameBufferObject);
+
+	delete RectangleRenderer::GetInstance();
+	delete Camera::GetInstance();
+	delete TextRenderer::GetInstance();
+	delete BezierRenderer::GetInstance();
+	delete IconRenderer::GetInstance();
+}
+

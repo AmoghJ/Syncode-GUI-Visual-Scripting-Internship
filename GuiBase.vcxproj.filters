@@ -933,6 +933,24 @@
     <ClInclude Include="src\BezierRenderer.h">
       <Filter>src</Filter>
     </ClInclude>
+    <ClInclude Include="src\GUIRenderer.h">
+      <Filter>src</Filter>
+    </ClInclude>
+    <ClInclude Include="src\Component.h">
+      <Filter>src</Filter>
+    </ClInclude>
+    <ClInclude Include="src\BaseWindow.h">
+      <Filter>src</Filter>
+    </ClInclude>
+    <ClInclude Include="src\Slider.h">
+      <Filter>src</Filter>
+    </ClInclude>
+    <ClInclude Include="src\IconRenderer.h">
+      <Filter>src</Filter>
+    </ClInclude>
+    <ClInclude Include="src\Icon.h">
+      <Filter>src</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="libs\gl3w\GL\gl3w.c">
@@ -969,6 +987,24 @@
       <Filter>src</Filter>
     </ClCompile>
     <ClCompile Include="src\Bezier.cpp">
+      <Filter>src</Filter>
+    </ClCompile>
+    <ClCompile Include="src\GUIRenderer.cpp">
+      <Filter>src</Filter>
+    </ClCompile>
+    <ClCompile Include="src\Component.cpp">
+      <Filter>src</Filter>
+    </ClCompile>
+    <ClCompile Include="src\BaseWindow.cpp">
+      <Filter>src</Filter>
+    </ClCompile>
+    <ClCompile Include="src\Slider.cpp">
+      <Filter>src</Filter>
+    </ClCompile>
+    <ClCompile Include="src\IconRenderer.cpp">
+      <Filter>src</Filter>
+    </ClCompile>
+    <ClCompile Include="src\Icon.cpp">
       <Filter>src</Filter>
     </ClCompile>
   </ItemGroup>
@@ -1394,6 +1430,12 @@
       <Filter>res\shaders</Filter>
     </None>
     <None Include="res\shaders\Bezier.shader">
+      <Filter>res\shaders</Filter>
+    </None>
+    <None Include="res\shaders\Bezier-Exp.shader">
+      <Filter>res\shaders</Filter>
+    </None>
+    <None Include="res\shaders\Icon.shader">
       <Filter>res\shaders</Filter>
     </None>
   </ItemGroup>

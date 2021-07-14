@@ -5,7 +5,7 @@
 
 class BezierRenderer;
 
-class Bezier : RenderElement {
+class Bezier : public RenderElement {
 
 friend class BezierRenderer;
 

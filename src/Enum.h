@@ -27,3 +27,8 @@ struct AtlasInfo {
 	glm::vec2 size;
 	float fontSize;
 };
+
+struct IconInfo {
+	glm::vec2 pos;
+	glm::vec2 size;
+};

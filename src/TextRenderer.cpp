@@ -23,7 +23,7 @@ TextRenderer* TextRenderer::GetInstance()
     return textRenderer_;
 }
 
-void TextRenderer::initializeFont() {
+void TextRenderer::init() {
 
     //TODO: Add functionality to load fonts dynamically
 
@@ -99,9 +99,9 @@ void TextRenderer::initializeFont() {
     glBindTexture(GL_TEXTURE_2D, atlasTextureBuffer);
     glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR);
     glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
-    //glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_CLAMP_TO_EDGE);
-    //glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_CLAMP_TO_EDGE);
-    //glTexParameterf(GL_TEXTURE_2D, GL_TEXTURE_MAX_ANISOTROPY_EXT, 8);
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_CLAMP_TO_EDGE);
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_CLAMP_TO_EDGE);
+    glTexParameterf(GL_TEXTURE_2D, GL_TEXTURE_MAX_ANISOTROPY_EXT, 8);
     glActiveTexture(GL_TEXTURE0);
 
 
@@ -219,16 +219,16 @@ void TextRenderer::render() {
 
     glUseProgram(textShader);
 
-    glActiveTexture(GL_TEXTURE0);
-    glBindTexture(GL_TEXTURE_2D, atlasTextureBuffer);
-
     GLCall(int mvp = glGetUniformLocation(textShader, "u_MVP"));
     ASSERT(mvp != -1);
     GLCall(glUniformMatrix4fv(mvp, 1, GL_FALSE, &Camera::GetInstance()->getMVP()[0][0]));
 
     GLCall(int tex = glGetUniformLocation(textShader, "mainTex"));
     ASSERT(tex != -1);
-    GLCall(glUniform1f(tex, 0));
+    GLCall(glUniform1i(tex, 0));
+
+    glActiveTexture(GL_TEXTURE0);
+    glBindTexture(GL_TEXTURE_2D, atlasTextureBuffer);
 
     //TODO: need to figure out right number of vertices to render
     glDrawArrays(GL_TRIANGLES, 0, glyphVertices.size());
@@ -252,7 +252,7 @@ void TextRenderer::render() {
         glBindBuffer(GL_ARRAY_BUFFER, bbVBO);
         glUseProgram(debugShader);
 
-        GLCall(int mvp1 = glGetUniformLocation(textShader, "u_MVP"));
+        GLCall(int mvp1 = glGetUniformLocation(debugShader, "u_MVP"));
         ASSERT(mvp1 != -1);
         GLCall(glUniformMatrix4fv(mvp1, 1, GL_FALSE, &Camera::GetInstance()->getMVP()[0][0]));
 
@@ -386,6 +386,8 @@ void TextRenderer::deinit() {
     glDeleteBuffers(1, &bbVBO);
     glDeleteProgram(textShader);
     glDeleteProgram(debugShader);
+
+    glDeleteTextures(1, &atlasTextureBuffer);
     
     for (int i = 0; i < labels.size(); i++) {
         delete labels.at(i);

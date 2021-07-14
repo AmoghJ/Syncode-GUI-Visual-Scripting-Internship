@@ -5,7 +5,7 @@
 
 class RectangleRenderer;
 
-class Rectangle : RenderElement {
+class Rectangle : public RenderElement {
 
 	friend class RectangleRenderer;
 
