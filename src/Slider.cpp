@@ -18,7 +18,7 @@ Slider::Slider(const std::string& _label, glm::vec2 _pos, glm::vec2 _size, float
 	titleLabel->setBox(glm::vec2(pos.x + 3.0f, pos.y + 3.0f), glm::vec2(pos.x + 50.0f, pos.y + 9.0f));
 	titleLabel->setZDepth(layer + 0.0003f);
 
-	valueLabel = TextRenderer::GetInstance()->addText("0.00f", 0.11f, glm::vec2(0.0f, 0.0f), Pivot::BOTTOM_RIGHT);
+	valueLabel = TextRenderer::GetInstance()->addText("0", 0.11f, glm::vec2(0.0f, 0.0f), Pivot::BOTTOM_RIGHT);
 	glm::vec2 p1 = pos + size;
 	valueLabel->setBox(glm::vec2(p1.x - 63.0f, pos.y+3.0f), glm::vec2(p1.x - 7.0f, pos.y+9.0f));
 	valueLabel->setZDepth(layer + 0.0003f);
@@ -46,4 +46,5 @@ void Slider::translate(glm::vec2 translate) {
 
 void Slider::setValue(float value) {
 	slideRectangle->setSize(glm::vec2(value, size.y));
+	valueLabel->updateText(std::to_string(value));
 }

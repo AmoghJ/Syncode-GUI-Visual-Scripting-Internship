@@ -91,7 +91,7 @@ int main(int, char**)
 	//Create random number of windows with random parameters and store them in a vector
 	std::vector<BaseWindow*> windows;
 
-	/*for (int i = 0; i < maxWindow; i++) {
+	for (int i = 0; i < maxWindow; i++) {
 		BaseWindow* window = new BaseWindow("Window " + std::to_string(i), "add-01.png", glm::vec2(120.0f, 70.0f), glm::vec2(glm::linearRand(-640.0f, 640.0f), glm::linearRand(-320.0f,320.0f)), glm::vec3(glm::linearRand(0.0f, 1.0f), glm::linearRand(0.0f, 1.0f), glm::linearRand(0.0f, 1.0f)), 0.001f * (float)i);
 		windows.push_back(window);
 
@@ -101,12 +101,18 @@ int main(int, char**)
 			Slider* slider = window->addSlider("Slider " + std::to_string(j));
 			slider->setValue(glm::linearRand(0.0f, 115.0f));
 		}
-	}*/
+	}
 
-	//int numWindow = glm::linearRand(0, (int)windows.size() - 1);
+	int numWindow = glm::linearRand(0, (int)windows.size() - 1);
 	//TextRenderer::GetInstance()->enableBoundingBox();
 	// 
 	// Main loop
+
+	TextLabel* label1 = TextRenderer::GetInstance()->addText("Text 1");
+	label1->setPosition(glm::vec2(-50.0f));
+	label1->updateText("Hello World");
+
+	TextLabel* label2 = TextRenderer::GetInstance()->addText("amogh");
 
 	int frame = 0;
 
@@ -126,7 +132,7 @@ int main(int, char**)
 
 
 		//Switch between active window by Z and X keys
-		/*int state = glfwGetKey(window, GLFW_KEY_Z);
+		int state = glfwGetKey(window, GLFW_KEY_Z);
 		if (state == GLFW_PRESS) {
 			numWindow--;
 
@@ -140,10 +146,10 @@ int main(int, char**)
 
 			if (numWindow == maxWindow)
 				numWindow = 0;
-		}*/
+		}
 		
 		//Update position of selected window
-		//windows.at(numWindow)->setPosition(glm::vec2(mousePos.x, mousePos.y));
+		windows.at(numWindow)->setPosition(glm::vec2(mousePos.x, mousePos.y));
 
 		GUIRenderer::GetInstance()->update();
 		GUIRenderer::GetInstance()->render();
@@ -151,7 +157,7 @@ int main(int, char**)
 		//For profiling
 		std::chrono::high_resolution_clock::time_point t2 = std::chrono::high_resolution_clock::now();
 		std::chrono::duration<double, std::milli> time_span = t2 - t1;
-		std::cout << time_span.count() << " ms " << 1000.0f/time_span.count() << " fps " << std::endl;
+		//std::cout << time_span.count() << " ms " << 1000.0f/time_span.count() << " fps " << std::endl;
 
 		//Swap forward and backward buffer
 		glfwSwapBuffers(window);

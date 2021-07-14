@@ -137,7 +137,7 @@ TextLabel* TextRenderer::addText(const std::string& text, float fontSize, glm::v
         label->index = labels.size();
         labels.push_back(label);
     }
-
+    
     const char* txt = label->text.c_str();
 
     float totalWidth = label->getTotalWidth();
@@ -147,17 +147,25 @@ TextLabel* TextRenderer::addText(const std::string& text, float fontSize, glm::v
     float posOffsetX = 0.0f;
     float posOffsetY = 0.0f;
 
-    if (pivot == Pivot::BOTTOM_LEFT) {
+    if (label->pivot == Pivot::BOTTOM_LEFT) {
         posOffsetX = label->box.x0;
         posOffsetY = label->box.y1;
     }
-    else if (pivot == Pivot::CENTER) {
-        posOffsetX = -totalWidth / 2.0f;
-        posOffsetY = -(label->box.y1 - label->box.y0) / 2.0f;
+    else if (label->pivot == Pivot::CENTER) {
+        posOffsetX = label->box.x0 + (label->box.x1 - label->box.x0) / 2.0f - totalWidth / 2.0f;
+        posOffsetY = label->box.y0 + (label->box.y1 - label->box.y0) / 2.0f + atlasInfo.fontSize * label->fontSize / 2.0f;
     }
-    else if (pivot == Pivot::TOP_LEFT) {
-        posOffsetX = 0.0f;
-        posOffsetY = atlasInfo.fontSize * fontSize;
+    else if (label->pivot == Pivot::TOP_LEFT) {
+        posOffsetX = label->box.x0;
+        posOffsetY = label->box.y0 + atlasInfo.fontSize * label->fontSize;
+    }
+    else if (label->pivot == Pivot::TOP_RIGHT) {
+        posOffsetX = label->box.x1 - totalWidth;
+        posOffsetY = label->box.y0 + atlasInfo.fontSize * label->fontSize;
+    }
+    else if (label->pivot == Pivot::BOTTOM_RIGHT) {
+        posOffsetX = label->box.x1 - totalWidth;
+        posOffsetY = label->box.y1;
     }
 
     for (int i = 0; i < label->text.length(); i++) {
@@ -165,7 +173,7 @@ TextLabel* TextRenderer::addText(const std::string& text, float fontSize, glm::v
         GlyphInfo g1 = TextRenderer::GetInstance()->getGlyphInfo(txt[i]);
 
         if (g1.size.x != 0 && g1.size.y != 0 ((int)txt[i]) != 32) {
-
+          
             glyphVertices.push_back((g1.pos.x + offsetX) * atlasInfo.fontSize * fontSize + posOffsetX + pos.x); //x
             glyphVertices.push_back(-g1.pos.y * atlasInfo.fontSize * fontSize + posOffsetY + pos.y); //y
             glyphVertices.push_back(zDepth); //z
@@ -239,7 +247,7 @@ void TextRenderer::render() {
     glBindTexture(GL_TEXTURE_2D, atlasTextureBuffer);
 
     //TODO: need to figure out right number of vertices to render
-    glDrawArrays(GL_TRIANGLES, 0, glyphVertices.size());
+    glDrawArrays(GL_TRIANGLES, 0, glyphVertices.size()/5);
 
 
     //Draw Glyph Rects
@@ -291,49 +299,13 @@ void TextRenderer::render() {
 void TextRenderer::updateLabel(TextLabel* label) {
     int index = label->index;
 
-    //TODO: Text- Bounding Box Logic and Wrapping
-   //TODO: Text- Left and Right Align
-    const char* txt = label->text.c_str();
-
-    float totalWidth = label->getTotalWidth();
-
-    float offsetX = 0;
-
-    float posOffsetX = 0.0f;
-    float posOffsetY = 0.0f;
-
-    if (label->pivot == Pivot::BOTTOM_LEFT) {
-        posOffsetX = label->box.x0;
-        posOffsetY = label->box.y1;
-    }
-    else if (label->pivot == Pivot::CENTER) {
-        posOffsetX = label->box.x0 + (label->box.x1 - label->box.x0)/2.0f - totalWidth / 2.0f;
-        posOffsetY = label->box.y0 + (label->box.y1 - label->box.y0) / 2.0f + atlasInfo.fontSize * label->fontSize/2.0f;
-    }
-    else if (label->pivot == Pivot::TOP_LEFT) {
-        posOffsetX = label->box.x0;
-        posOffsetY = label->box.y0 + atlasInfo.fontSize * label->fontSize;
-    }
-    else if (label->pivot == Pivot::TOP_RIGHT) {
-        posOffsetX = label->box.x1 - totalWidth;
-        posOffsetY = label->box.y0 + atlasInfo.fontSize * label->fontSize;
-    }
-    else if (label->pivot == Pivot::BOTTOM_RIGHT) {
-        posOffsetX = label->box.x1 - totalWidth;
-        posOffsetY = label->box.y1;
-    }
-
     //Calculate how far off in the buffer we are, to accomodate for label's text size
     int bufferOffset = 0;
     for (int i = 0; i < index; i++) {
         bufferOffset += labels.at(i)->text.size()*30;
     }
 
-    glm::vec2 pos = label->pos;
-
-
     //Create more room in buffer
-
     //First delete the existing space in the buffer
     if (label->updatedText.size() > label->text.size()) {
         int extra = label->updatedText.size() - label->text.size();
@@ -353,6 +325,41 @@ void TextRenderer::updateLabel(TextLabel* label) {
     }
     else {
     //Or else just update the values in the buffer
+
+    //TODO: Text- Bounding Box Logic and Wrapping
+   //TODO: Text- Left and Right Align
+        const char* txt = label->text.c_str();
+
+        float totalWidth = label->getTotalWidth();
+
+        float offsetX = 0;
+
+        float posOffsetX = 0.0f;
+        float posOffsetY = 0.0f;
+
+        if (label->pivot == Pivot::BOTTOM_LEFT) {
+            posOffsetX = label->box.x0;
+            posOffsetY = label->box.y1;
+        }
+        else if (label->pivot == Pivot::CENTER) {
+            posOffsetX = label->box.x0 + (label->box.x1 - label->box.x0) / 2.0f - totalWidth / 2.0f;
+            posOffsetY = label->box.y0 + (label->box.y1 - label->box.y0) / 2.0f + atlasInfo.fontSize * label->fontSize / 2.0f;
+        }
+        else if (label->pivot == Pivot::TOP_LEFT) {
+            posOffsetX = label->box.x0;
+            posOffsetY = label->box.y0 + atlasInfo.fontSize * label->fontSize;
+        }
+        else if (label->pivot == Pivot::TOP_RIGHT) {
+            posOffsetX = label->box.x1 - totalWidth;
+            posOffsetY = label->box.y0 + atlasInfo.fontSize * label->fontSize;
+        }
+        else if (label->pivot == Pivot::BOTTOM_RIGHT) {
+            posOffsetX = label->box.x1 - totalWidth;
+            posOffsetY = label->box.y1;
+        }
+
+        glm::vec2 pos = label->pos;
+
         label->text = label->updatedText;
 
         for (int i = 0; i < label->text.length(); i++) {
