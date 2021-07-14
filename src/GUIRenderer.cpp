@@ -160,5 +160,6 @@ void GUIRenderer::deinit() {
 	delete Camera::GetInstance();
 	delete TextRenderer::GetInstance();
 	delete BezierRenderer::GetInstance();
+	delete IconRenderer::GetInstance();
 }
 

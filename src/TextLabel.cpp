@@ -17,7 +17,7 @@ TextLabel::TextLabel(const std::string& _text, float _fontSize, glm::vec2 _pos, 
     float totalWidth = getTotalWidth();
 
     box.x1 = box.x0 + totalWidth;
-    box.y1 = box.y0 -TextRenderer::GetInstance()->atlasInfo.fontSize * fontSize;
+    box.y1 = box.y0 + TextRenderer::GetInstance()->atlasInfo.fontSize * fontSize;
 }
 
 void TextLabel::wrapHorizontalInBoundingBox() {
@@ -72,8 +72,19 @@ void TextLabel::setFontSize(float _fontSize) {
 }
 
 void TextLabel::setPosition(glm::vec2 _pos) {
+    //pos = _pos;
+
     float width = box.x1 - box.x0;
     float height = box.y1 - box.y0;
 
     setBox(glm::vec2(_pos.x,  _pos.y), glm::vec2(_pos.x+width, _pos.y + height));
+}
+
+void TextLabel::translate(glm::vec2 translate) {
+    //pos += translate;
+
+    float width = box.x1 - box.x0;
+    float height = box.y1 - box.y0;
+
+    setBox(glm::vec2(box.x0 + translate.x, box.y0 + translate.y), glm::vec2(box.x0 + translate.x + width, box.y0 + translate.y + height));
 }

@@ -26,11 +26,20 @@ Slider::Slider(const std::string& _label, glm::vec2 _pos, glm::vec2 _size, float
 
 void Slider::setPosition(glm::vec2 _pos) {
 
-	baseRectangle->setPosition(pos + _pos);
-	inputNode->setPosition(glm::vec2(pos.x - 6.0f + _pos.x, pos.y + _pos.y));
-	slideRectangle->setPosition(pos + _pos);
+	baseRectangle->setPosition(_pos);
+	inputNode->setPosition(glm::vec2(_pos.x - 6.0f, _pos.y));
+	slideRectangle->setPosition(_pos);
 
-	titleLabel->setBox(glm::vec2(pos.x + 3.0f + _pos.x, pos.y + 3.0f + _pos.y), glm::vec2(pos.x + 50.0f + _pos.x, pos.y + 9.0f + _pos.y));
-	glm::vec2 p1 = pos + size;
-	valueLabel->setBox(glm::vec2(p1.x - 63.0f + _pos.x, pos.y + 3.0f + _pos.y), glm::vec2(p1.x - 7.0f + _pos.x, pos.y + 9.0f + _pos.y));
-} 
+	titleLabel->setBox(glm::vec2(3.0f + _pos.x, 3.0f + _pos.y), glm::vec2(50.0f + _pos.x,9.0f + _pos.y));
+	glm::vec2 p1 = _pos + size;
+	valueLabel->setBox(glm::vec2(p1.x - 63.0f, 3.0f + _pos.y), glm::vec2(p1.x - 7.0f, 9.0f + _pos.y));
+}
+
+void Slider::translate(glm::vec2 translate) {
+	baseRectangle->translate(translate);
+	inputNode->translate(translate);
+	slideRectangle->translate(translate);
+
+	titleLabel->translate(translate);
+	valueLabel->translate(translate);
+}

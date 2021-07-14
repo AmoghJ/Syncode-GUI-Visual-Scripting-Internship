@@ -252,7 +252,7 @@ void TextRenderer::render() {
         glBindBuffer(GL_ARRAY_BUFFER, bbVBO);
         glUseProgram(debugShader);
 
-        GLCall(int mvp1 = glGetUniformLocation(textShader, "u_MVP"));
+        GLCall(int mvp1 = glGetUniformLocation(debugShader, "u_MVP"));
         ASSERT(mvp1 != -1);
         GLCall(glUniformMatrix4fv(mvp1, 1, GL_FALSE, &Camera::GetInstance()->getMVP()[0][0]));
 

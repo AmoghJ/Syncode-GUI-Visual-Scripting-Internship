@@ -24,6 +24,7 @@ private:
 public:
 
 	BaseWindow(const std::string& _title, const std::string& icon, glm::vec2 _size = glm::vec2(120.0f,70.0f), glm::vec2 _pos = glm::vec2(0.0f), glm::vec3 color = glm::vec3(1.0f));
+	~BaseWindow();
 
 	std::string title;
 	glm::vec3 color;

@@ -22,6 +22,20 @@ void RenderElement::setPosition(glm::vec2 _pos) {
 	update = true;
 }
 
+void RenderElement::translate(glm::vec2 translate) {
+	pos += translate;
+
+	float width = box.x1 - box.x0;
+	float height = box.y1 - box.y0;
+
+	box.x0 = pos.x;
+	box.y0 = pos.y;
+	box.x1 = pos.x + width;
+	box.y1 = pos.y + height;
+
+	update = true;
+}
+
 void RenderElement::setZDepth(float _depth) {
 	zDepth = _depth;
 

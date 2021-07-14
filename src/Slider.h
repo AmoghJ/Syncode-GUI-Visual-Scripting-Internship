@@ -23,6 +23,7 @@ public:
 	Slider(const std::string& label, glm::vec2 _pos, glm::vec2 size, float startValue = 0.0f);
 
 	void setPosition(glm::vec2 _pos);
+	void translate(glm::vec2 translate);
 
 	std::string label;
 

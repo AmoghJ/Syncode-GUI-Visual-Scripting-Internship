@@ -83,7 +83,13 @@ int main(int, char**)
 
 	BaseWindow testWindow = BaseWindow("Test", "Perlin-01.png");
 	testWindow.addSlider("Test");
+	testWindow.addSlider("Test 1");
 
+	BaseWindow testWindow1 = BaseWindow("Test1", "add-01.png",glm::vec2(120.0f,70.0f),glm::vec2(200.0f,0.0f));
+	testWindow1.addSlider("Test 3");
+
+	//TextRenderer::GetInstance()->enableBoundingBox();
+	// 
 	// Main loop
 	while (!glfwWindowShouldClose(window))
 	{
@@ -99,7 +105,7 @@ int main(int, char**)
 		//Convert screen space to world space coordinates
 		glm::vec4 mousePos = glm::inverse(Camera::GetInstance()->getViewMatrix()) * glm::vec4(xpos * 2.0f, ypos * 2.0f, 0.0f, 1.0f);
 
-		//testWindow.setPosition(glm::vec2(mousePos.x, mousePos.y));
+		testWindow.setPosition(glm::vec2(mousePos.x, mousePos.y));
 
 		GUIRenderer::GetInstance()->update();
 		GUIRenderer::GetInstance()->render();
