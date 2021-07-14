@@ -437,6 +437,7 @@
     <ClInclude Include="src\Enum.h" />
     <ClInclude Include="src\Error.h" />
     <ClInclude Include="src\GUIRenderer.h" />
+    <ClInclude Include="src\Helper.h" />
     <ClInclude Include="src\Icon.h" />
     <ClInclude Include="src\IconRenderer.h" />
     <ClInclude Include="src\JsonParserAtlas.h" />
@@ -458,6 +459,7 @@
     <ClCompile Include="src\Camera.cpp" />
     <ClCompile Include="src\Component.cpp" />
     <ClCompile Include="src\GUIRenderer.cpp" />
+    <ClCompile Include="src\Helper.cpp" />
     <ClCompile Include="src\Icon.cpp" />
     <ClCompile Include="src\IconRenderer.cpp" />
     <ClCompile Include="src\main.cpp" />

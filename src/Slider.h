@@ -9,6 +9,8 @@
 #include "RenderElement.h"
 #include "glm.hpp"
 
+#include "Helper.h"
+
 class Slider : public Component {
 
 	Rectangle* baseRectangle;
