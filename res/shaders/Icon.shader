@@ -22,12 +22,25 @@ uniform sampler2D mainTex;
 in vec2 uv0;
 out vec4 fragColor;
 
+float median(float r, float g, float b) {
+    return max(min(r, g), min(max(r, g), b));
+}
+
+float screenPxRange() {
+    vec2 unitRange = vec2(4.0f) / vec2(textureSize(mainTex, 0));
+    vec2 screenTexSize = vec2(1.0) / fwidth(0.1f);
+    return max(0.5 * dot(unitRange, screenTexSize), 1.0);
+}
+
 void main()
 {
-    vec4 col = texture(mainTex, uv0);
-    
-    if (col.w <= 0.1f)
+    vec3 msd = texture(mainTex, uv0).rgb;
+    float sd = median(msd.r, msd.g, msd.b);
+    float screenPxDistance = 1.0f * (sd - 0.5);
+    float opacity = clamp(screenPxDistance + 0.5, 0.0, 1.0);
+
+    if (opacity < 0.5f)
         discard;
 
-    fragColor = col;
+    fragColor = vec4(1.0f, 1.0f, 1.0f, opacity);
 };
