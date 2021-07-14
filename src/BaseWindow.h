@@ -33,5 +33,5 @@ public:
 
 	void setPosition(glm::vec2 _pos);
 
-	Slider* addSlider(const std::string& title);
+	Slider* addSlider(const std::string& title, float currentValue = 0.0f, float startValue = 0.0f, float endValue = 1.0f);
 };

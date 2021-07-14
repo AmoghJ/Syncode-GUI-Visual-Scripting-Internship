@@ -35,8 +35,8 @@ void BaseWindow::setPosition(glm::vec2 _pos) {
 	icon->translate(translate);
 }
 
-Slider* BaseWindow::addSlider(const std::string& title) {
-	Slider* slider = new Slider(title, pos + glm::vec2(0.0f, currentHeight), glm::vec2(size.x - 5.0f, 12.0f), 0.0f, layer);
+Slider* BaseWindow::addSlider(const std::string& title, float currentValue, float startValue, float endValue) {
+	Slider* slider = new Slider(title, pos + glm::vec2(0.0f, currentHeight), glm::vec2(size.x - 5.0f, 12.0f), currentValue, startValue, endValue, layer);
 	addChildComponent(slider);
 
 	currentHeight += 14.0f;

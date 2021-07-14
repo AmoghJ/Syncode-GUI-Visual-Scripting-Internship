@@ -98,8 +98,7 @@ int main(int, char**)
 		int numSlider = glm::linearRand(1, 7);
 
 		for (int j = 0; j < numSlider; j++) {
-			Slider* slider = window->addSlider("Slider " + std::to_string(j));
-			slider->setValue(glm::linearRand(0.0f, 115.0f));
+			Slider* slider = window->addSlider("Slider " + std::to_string(j), glm::linearRand(0.0f, 115.0f), 0.0f, 115.0f);
 		}
 	}
 

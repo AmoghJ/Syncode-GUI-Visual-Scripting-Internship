@@ -20,15 +20,17 @@ class Slider : public Component {
 	TextLabel* valueLabel;
 	TextLabel* titleLabel;
 
+	float startValue;
+	float endValue;
+	float currentValue;
+
 public:
 
-	Slider(const std::string& label, glm::vec2 _pos, glm::vec2 size, float startValue = 0.0f, float layer = 0.0f);
+	Slider(const std::string& label, glm::vec2 _pos, glm::vec2 size, float _currentValue = 0.0f, float _startValue = 0.0f, float _endValue = 1.0f, float layer = 0.0f);
 
 	void setPosition(glm::vec2 _pos);
 	void translate(glm::vec2 translate);
 	void setValue(float value);
 
 	std::string label;
-
-	float value;
 };
