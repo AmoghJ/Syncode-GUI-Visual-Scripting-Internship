@@ -2,7 +2,7 @@
 
 #include "BaseWindow.h"
 
-BaseWindow::BaseWindow(const std::string& _title, glm::vec2 _size, glm::vec2 _pos, glm::vec3 _color) {
+BaseWindow::BaseWindow(const std::string& _title, const std::string& _icon, glm::vec2 _size, glm::vec2 _pos, glm::vec3 _color) {
 	pos = _pos;
 	size = _size;
 	color = _color;
@@ -12,8 +12,10 @@ BaseWindow::BaseWindow(const std::string& _title, glm::vec2 _size, glm::vec2 _po
 	topRect = RectangleRenderer::GetInstance()->addRectangle(pos, glm::vec2(size.x, 4.0f), 3.0f, 3.0f, 0.0f, 0.0f, color, 0.0001f);
 
 	titleLabel = TextRenderer::GetInstance()->addText(title, 0.15f, pos, Pivot::CENTER);
-	((RenderElement*)titleLabel)->setBox(glm::vec2(pos.x, 5.0f), glm::vec2(size.x, 14.0f));
-	((RenderElement*)titleLabel)->setZDepth(0.0001f);
+	titleLabel->setBox(glm::vec2(pos.x, 5.0f), glm::vec2(size.x, 14.0f));
+	titleLabel->setZDepth(0.0001f);
+
+	icon = IconRenderer::GetInstance()->addIcon(_icon, glm::vec2(pos.x + 3.0f, pos.y + 3.0f), glm::vec2(5.0f), Pivot::TOP_LEFT, 0.0002f);
 
 
 	currentHeight = 13.0f;

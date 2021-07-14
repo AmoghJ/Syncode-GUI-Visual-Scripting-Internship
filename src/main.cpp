@@ -26,6 +26,7 @@
 #include "BezierRenderer.h"
 #include "IconRenderer.h"
 #include "GUIRenderer.h"
+#include "Icon.h"
 
 #include "BaseWindow.h"
 
@@ -80,9 +81,8 @@ int main(int, char**)
 	glfwSetWindowSizeCallback(window, GUIRenderer::GetInstance()->setScreenSize);
 	glfwSetKeyCallback(window, Camera::GetInstance()->key_callback);
 
-	//BaseWindow testWindow = BaseWindow("Test");
-	//testWindow.addSlider("Test");
-	IconRenderer::GetInstance()->addIcon("Text-01.png",glm::vec2(0.0f),glm::vec2(100.0f));
+	BaseWindow testWindow = BaseWindow("Test", "Perlin-01.png");
+	testWindow.addSlider("Test");
 
 	// Main loop
 	while (!glfwWindowShouldClose(window))
@@ -95,6 +95,9 @@ int main(int, char**)
 
 		double xpos, ypos;
 		glfwGetCursorPos(window, &xpos, &ypos);
+
+		//Convert screen space to world space coordinates
+		glm::vec4 mousePos = glm::inverse(Camera::GetInstance()->getViewMatrix()) * glm::vec4(xpos * 2.0f, ypos * 2.0f, 0.0f, 1.0f);
 
 		//testWindow.setPosition(glm::vec2(mousePos.x, mousePos.y));
 

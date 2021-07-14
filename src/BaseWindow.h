@@ -9,18 +9,21 @@
 #include <string>
 #include "glm.hpp"
 #include "Slider.h"
+#include "Icon.h"
+#include "IconRenderer.h"
 
 class BaseWindow : Component {
 private:
 	Rectangle* backgroundRect;
 	Rectangle* topRect;
 	TextLabel* titleLabel;
+	Icon* icon;
 
 	float currentHeight;
 
 public:
 
-	BaseWindow(const std::string& _title, glm::vec2 _size = glm::vec2(120.0f,70.0f), glm::vec2 _pos = glm::vec2(0.0f), glm::vec3 color = glm::vec3(1.0f));
+	BaseWindow(const std::string& _title, const std::string& icon, glm::vec2 _size = glm::vec2(120.0f,70.0f), glm::vec2 _pos = glm::vec2(0.0f), glm::vec3 color = glm::vec3(1.0f));
 
 	std::string title;
 	glm::vec3 color;

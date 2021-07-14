@@ -79,6 +79,12 @@ void IconRenderer::init() {
 
 void IconRenderer::render() {
 
+    for (int i = 0; i < icons.size(); i++) {
+
+        if(icons.at(i)->update)
+            updateIcon(icons.at(i));
+    }
+
     glUseProgram(iconShader);
     glBindVertexArray(vao);
 
@@ -102,10 +108,10 @@ Icon* IconRenderer::addIcon(const std::string& iconName, glm::vec2 pos, glm::vec
     icon->index = icons.size();
     icons.push_back(icon);
 
-    glm::vec2 p1 = glm::vec2(pos.x, pos.y);
-    glm::vec2 p2 = glm::vec2(pos.x, pos.y + size.y);
-    glm::vec2 p3 = glm::vec2(pos.x + size.x, pos.y + size.y);
-    glm::vec2 p4 = glm::vec2(pos.x + size.x, pos.y);
+    glm::vec2 p1 = glm::vec2(icon->box.x0, icon->box.y0);
+    glm::vec2 p2 = glm::vec2(icon->box.x0, icon->box.y1);
+    glm::vec2 p3 = glm::vec2(icon->box.x1, icon->box.y1);
+    glm::vec2 p4 = glm::vec2(icon->box.x1, icon->box.y0);
 
     IconInfo iconInfo = getIconInfo(iconName);
 
@@ -157,6 +163,65 @@ Icon* IconRenderer::addIcon(const std::string& iconName, glm::vec2 pos, glm::vec
     glBufferData(GL_ARRAY_BUFFER, sizeof(float) * iconVertices.size(), iconVertices.data(), GL_DYNAMIC_DRAW);
 
     return icon;
+}
+
+void IconRenderer::updateIcon(Icon* icon) {
+
+    int offset = icon->index * 30;
+
+    glm::vec2 p1 = glm::vec2(icon->box.x0, icon->box.y0);
+    glm::vec2 p2 = glm::vec2(icon->box.x0, icon->box.y1);
+    glm::vec2 p3 = glm::vec2(icon->box.x1, icon->box.y1);
+    glm::vec2 p4 = glm::vec2(icon->box.x1, icon->box.y0);
+
+    IconInfo iconInfo = getIconInfo(icon->iconName);
+
+    glm::vec2 t1 = glm::vec2(iconInfo.pos.x / atlasSize.x, -iconInfo.pos.y / atlasSize.y);
+    glm::vec2 t2 = glm::vec2(iconInfo.pos.x / atlasSize.x, -(iconInfo.pos.y + iconInfo.size.y) / atlasSize.y);
+    glm::vec2 t3 = glm::vec2((iconInfo.pos.x + iconInfo.size.x) / atlasSize.x, -(iconInfo.pos.y + iconInfo.size.y) / atlasSize.y);
+    glm::vec2 t4 = glm::vec2((iconInfo.pos.x + iconInfo.size.x) / atlasSize.x, -iconInfo.pos.y / atlasSize.y);
+
+    iconVertices[offset + 0] = p1.x;
+    iconVertices[offset + 1] = p1.y;
+    iconVertices[offset + 2] = icon->zDepth;
+    iconVertices[offset + 3] = t1.x;
+    iconVertices[offset + 4] = t1.y;
+
+    iconVertices[offset + 5] = p2.x;
+    iconVertices[offset + 6] = p2.y;
+    iconVertices[offset + 7] = icon->zDepth;
+    iconVertices[offset + 8] = t2.x;
+    iconVertices[offset + 9] = t2.y;
+
+    iconVertices[offset + 10] = p3.x;
+    iconVertices[offset + 11] = p3.y;
+    iconVertices[offset + 12] = icon->zDepth;
+    iconVertices[offset + 13] = t3.x;
+    iconVertices[offset + 14] = t3.y;
+
+    iconVertices[offset + 15] = p1.x;
+    iconVertices[offset + 16] = p1.y;
+    iconVertices[offset + 17] = icon->zDepth;
+    iconVertices[offset + 18] = t1.x;
+    iconVertices[offset + 19] = t1.y;
+
+    iconVertices[offset + 20] = p3.x;
+    iconVertices[offset + 21] = p3.y;
+    iconVertices[offset + 22] = icon->zDepth;
+    iconVertices[offset + 23] = t3.x;
+    iconVertices[offset + 24] = t3.y;
+
+    iconVertices[offset + 25] = p4.x;
+    iconVertices[offset + 26] = p4.y;
+    iconVertices[offset + 27] = icon->zDepth;
+    iconVertices[offset + 28] = t4.x;
+    iconVertices[offset + 29] = t4.y;
+
+    glBindVertexArray(vao);
+    glBindBuffer(GL_ARRAY_BUFFER, vbo);
+    glBufferSubData(GL_ARRAY_BUFFER, sizeof(float) * offset, sizeof(float) * 30, &iconVertices[offset]);
+
+    icon->update = false;
 }
 
 void IconRenderer::deinit() {

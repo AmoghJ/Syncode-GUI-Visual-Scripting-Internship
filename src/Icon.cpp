@@ -13,5 +13,5 @@ Icon::Icon(const std::string& name, glm::vec2 _pos, glm::vec2 _size, Pivot _pivo
 	box.y0 = pos.y;
 
 	box.x1 = box.x0 + _size.x;
-	box.y1 = box.y0 - _size.y;
+	box.y1 = box.y0 + _size.y;
 }

@@ -19,4 +19,6 @@ public:
 	void setZDepth(float depth);
 
 	void setBox(glm::vec2 c1, glm::vec2 c2);
+
+	//TODO: Add set Size
 };
