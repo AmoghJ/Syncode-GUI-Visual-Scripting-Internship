@@ -9,7 +9,10 @@
 
 #include "Error.h"
 
-//Functions to handle and compile OpenGL shaders
+/* This file contains some helper functions to parse and compile shaders.
+* This needs to be converted to a class so that uniform calls can be tracked
+* and only issued if state changes are trully required.
+*/
 
 struct ShaderProgramSource {
 	std::string VertexSource;

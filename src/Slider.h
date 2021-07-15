@@ -11,6 +11,11 @@
 
 #include "Helper.h"
 
+/* The Slider class is a component which hold the data and logic
+* to render sliders. Updating the position and value will automatically
+* update the rendering.
+*/
+
 class Slider : public Component {
 
 	Rectangle* baseRectangle;

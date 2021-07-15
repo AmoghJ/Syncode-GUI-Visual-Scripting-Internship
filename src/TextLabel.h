@@ -4,6 +4,19 @@
 #include <string>
 #include "RenderElement.h"
 
+
+/* The text label class contains all the necessary members to 
+* describe a piece of text.
+* 
+* The textlabel works a different from other renderElements. The position
+* of the text is relative to the bounding box. The coordinates of the boundingbox
+* are used for global positioninig of the text. In most cases, leaving the textLabel position
+* to (0,0) is ideal and just updating the bounding box positions.
+* 
+* Helper functions are present to help wrapping the text inside a
+* bounding box
+*/
+
 class TextRenderer;
 
 class TextLabel : public RenderElement {

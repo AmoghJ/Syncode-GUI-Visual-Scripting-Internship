@@ -5,12 +5,19 @@
 #include <stdlib.h>
 #include <iostream>
 
+/* Error handling functionality for OpenGL.
+* ONLY TO BE USED WHILE DEVELOPMENT
+*/
+
 //Assert function to stop execution and highlight error during debugging
 #define ASSERT(x) if (!(x)) __debugbreak();
 
 
 //Error handling macros and functions
-
+/*Decomment DEBUG to gather log calls on OpenGL functions
+* The OpenGL functions need to be wrapped in
+* GLCall();
+*/ 
 #define DEBUG
 
 #ifdef DEBUG

@@ -4,6 +4,7 @@
 
 Camera* Camera::camera_ = nullptr;
 
+//Called when window is resized to recalculate the matrices
 void Camera::setWindowSize(glm::vec2 size) {
 
 	//TODO: Need to fix camera position when window is resized
@@ -35,6 +36,7 @@ void Camera::deinit() {
 
 }
 
+//Called automatically by GUIRenderer
 void Camera::init() {
 	position = glm::vec3(0.0f);
 	zoom = glm::vec3(1.0f);
@@ -48,6 +50,7 @@ void Camera::init() {
 	mvp = proj * view;
 }
 
+//Called automatically by GUIRenderer
 void Camera::update() {
 
 	center = glm::vec3(windowSize.x/2.0f, windowSize.y/2.0f, 0.0f) + position;
@@ -81,6 +84,7 @@ glm::vec3 Camera::getPosition() {
 	return position;
 }
 
+//Key callback is used for now to gather key events and move the camera accordingly
 void Camera::key_callback(GLFWwindow* window, int key, int scancode, int action, int mods) {
 
 	if (key == GLFW_KEY_W) {

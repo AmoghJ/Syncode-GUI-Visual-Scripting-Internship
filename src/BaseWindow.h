@@ -12,6 +12,13 @@
 #include "Icon.h"
 #include "IconRenderer.h"
 
+/*The base window class is used to create a base for rendering a component
+* It automatically calculates the correct dimensions and layering for the sub graphic
+* elements. You can add sliders, change the label and set the position
+* and updating the children elements is handled by the class
+* 
+*/
+
 class BaseWindow : Component {
 private:
 	Rectangle* backgroundRect;

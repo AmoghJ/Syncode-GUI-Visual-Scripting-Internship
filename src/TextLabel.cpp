@@ -21,6 +21,7 @@ TextLabel::TextLabel(const std::string& _text, float _fontSize, glm::vec2 _pos, 
     box.y1 = box.y0 + TextRenderer::GetInstance()->atlasInfo.fontSize * fontSize;
 }
 
+//Adjusts the total width to fit inside bounding box
 void TextLabel::wrapHorizontalInBoundingBox() {
 
     float totalWidth = getTotalWidth();
@@ -32,6 +33,7 @@ void TextLabel::wrapHorizontalInBoundingBox() {
     update = true;
 }
 
+//Use this to set the width and thus the size of the text
 void TextLabel::setHorizontalWidth(float width) {
 
     box.x1 = box.x0 + width;
@@ -42,6 +44,7 @@ void TextLabel::setHorizontalWidth(float width) {
 
 }
 
+//Calculates the totalWidth taken by the text in the current fontSize
 float TextLabel::getTotalWidth() {
     const char* txt = text.c_str();
 

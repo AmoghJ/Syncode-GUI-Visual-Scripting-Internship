@@ -1,5 +1,8 @@
 #pragma once
 
+/* Contains useful data structures used throughout the application
+*/
+
 enum class Pivot {
 	CENTER,
 	TOP_LEFT,

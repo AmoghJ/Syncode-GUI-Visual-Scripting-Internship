@@ -8,6 +8,16 @@
 #include "glm.hpp"
 #include <vector>
 
+/*The bezier renderer class is a singleton class. So only one instance
+* of the class should be present at all times. To get the instance, simply
+* include this header and call BezierRenderer::GetInstance() to get the
+* pointer to the instance.
+* 
+* The BezierRenderer stores all the bezier curves and has the relevant
+* information in one contingous buffer. With the compiled shaders, a single
+* draw call is issued to draw all the bezier curves
+*/
+
 class Bezier;
 
 class BezierRenderer {
@@ -15,7 +25,7 @@ protected:
 
 	static BezierRenderer* bezierRenderer_;
 
-	void bezierCoefficients(int n, int* c);
+	void updateBezierCurve(Bezier* bezier);
 
 	BezierRenderer();
 
@@ -33,10 +43,6 @@ public:
 	 * object stored in the static field.
 	 */
 
-	//unsigned int vao;
-	//unsigned int vbo;
-	//unsigned int bezierShader;
-
 	unsigned int BezierShader;
 	unsigned int SSBO;
 	unsigned int VAO;
@@ -48,9 +54,10 @@ public:
 	std::vector<Bezier*> bezierCurves;
 	std::vector<glm::vec4> bezierVertices;
 
+	//Create new bezier curve
 	Bezier* addBezierCurve(glm::vec2 v1, glm::vec2 v2, glm::vec2 v3, glm::vec2 v4, glm::vec3 col = glm::vec3(1.0f), int res = 4);
-	void updateBezierCurve(Bezier* bezier);
 
+	//Change line width of bezier curve
 	void setLineWidth(float width);
 
 	void init();

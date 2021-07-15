@@ -9,19 +9,24 @@ BaseWindow::BaseWindow(const std::string& _title, const std::string& _icon, glm:
 	title = _title;
 	layer = _layer;
 
+	//Some offsets for rendering the background rectangle and accent rectangle
 	backgroundRect = RectangleRenderer::GetInstance()->addRectangle(pos, size, 3.0f, 3.0f, 3.0f, 3.0f, glm::vec3(115.0f / 255.0f), layer + 0.0f);
 	topRect = RectangleRenderer::GetInstance()->addRectangle(pos, glm::vec2(size.x, 4.0f), 3.0f, 3.0f, 0.0f, 0.0f, color, layer + 0.0001f);
 
+	//The title of the component
 	titleLabel = TextRenderer::GetInstance()->addText(title, 0.15f, glm::vec2(0.0f), Pivot::CENTER);
 	titleLabel->setBox(glm::vec2(pos.x, pos.y + 5.0f), glm::vec2(pos.x + size.x, pos.y + 5.0f + 14.0f));
 	titleLabel->setZDepth(layer + 0.0001f);
 
+	//Setting up the icon
 	icon = IconRenderer::GetInstance()->addIcon(_icon, glm::vec2(pos.x + 3.0f, pos.y + 7.0f), glm::vec2(10.0f), Pivot::TOP_LEFT, layer + 0.0001f);
 
-
+	//Tracker to keep the current height of the component, so more elements can be added dynamically
 	currentHeight = 24.0f;
 
 }
+
+//Sets the positions of the component and children components
 void BaseWindow::setPosition(glm::vec2 _pos) {
 
 	glm::vec2 translate = _pos - pos;
@@ -35,6 +40,7 @@ void BaseWindow::setPosition(glm::vec2 _pos) {
 	icon->translate(translate);
 }
 
+//Adds a slider to the component
 Slider* BaseWindow::addSlider(const std::string& title, float currentValue, float startValue, float endValue) {
 	Slider* slider = new Slider(title, pos + glm::vec2(0.0f, currentHeight), glm::vec2(size.x - 5.0f, 12.0f), currentValue, startValue, endValue, layer);
 	addChildComponent(slider);

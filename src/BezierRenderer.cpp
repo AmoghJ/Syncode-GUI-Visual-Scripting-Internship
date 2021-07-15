@@ -17,6 +17,7 @@ BezierRenderer* BezierRenderer::GetInstance()
 	return bezierRenderer_;
 }
 
+//Initialize shaders and buffers
 void BezierRenderer::init() {
 
 	ShaderProgramSource expSource = ParseShader("res/shaders/Bezier-Exp.shader");
@@ -31,8 +32,12 @@ BezierRenderer::BezierRenderer() {
 	
 }
 
+/*Set the neccessary OpenGL statesand issue the draw call - called automatically by GUIRenderer
+* 
+*/
 void BezierRenderer::render() {
 
+	//Check for update tag and update the bezier curves
 	for (int i = 0; i < bezierCurves.size(); i++) {
 		if (bezierCurves.at(i)->update)
 			updateBezierCurve(bezierCurves.at(i));
@@ -45,13 +50,14 @@ void BezierRenderer::render() {
 	ASSERT(mvp != -1);
 	GLCall(glUniformMatrix4fv(mvp, 1, GL_FALSE, &Camera::GetInstance()->getMVP()[0][0]));
 
+	//TODO: set resolution automatically
 	GLCall(int res = glGetUniformLocation(BezierShader, "u_resolution"));
 	ASSERT(res != -1);
 	GLCall(glUniform2f(res, 1280.0f * 2.0f, 720.0f * 2.0f));
 
 	GLCall(int thick = glGetUniformLocation(BezierShader, "u_thickness"));
 	ASSERT(thick != -1);
-	GLCall(glUniform1f(thick, 8.0f));
+	GLCall(glUniform1f(thick, lineWidth));
 
 	glBindBufferBase(GL_SHADER_STORAGE_BUFFER, 0, SSBO);
 
@@ -73,6 +79,7 @@ void BezierRenderer::render() {
 
 }
 
+//Internal function required to calculate bezier points
 float getPt(float n1, float n2, float perc)
 {
 	float diff = n2 - n1;
@@ -80,6 +87,16 @@ float getPt(float n1, float n2, float perc)
 	return n1 + (diff * perc);
 }
 
+/*Adds bezier points to the existing buffer.Calculations for the 
+*intermediate points are done by using the 4 control points.
+* 
+* The buffer is an array of vec4 which has the x,y,z coordinates of
+* all the points of the bezier curve. The res parameter defines how many
+* points to have in one bezier curve.
+* 
+* The first point is pushed in once and the last point is pushed in twice.
+* This is required for correct calculations in the shader
+*/
 Bezier* BezierRenderer::addBezierCurve(glm::vec2 v1, glm::vec2 v2, glm::vec2 v3, glm::vec2 v4, glm::vec3 col, int res) {
 
 	Bezier* bezier = new Bezier(v1, v2, v3, v4, col, res);
@@ -123,6 +140,14 @@ Bezier* BezierRenderer::addBezierCurve(glm::vec2 v1, glm::vec2 v2, glm::vec2 v3,
 	return bezier;
 }
 
+/*Update BezierCurve is similar to adding a new bezier curve
+* All the poins are recalculated.
+* The only difference is instead of pushing the new points
+* at the end of the buffer, they are changed in the existing buffer
+* 
+* This is called each time any Bezier curve has the update tag
+* set to true
+*/
 void BezierRenderer::updateBezierCurve(Bezier* bezier) {
 
 	int index = bezier->index;
@@ -143,7 +168,6 @@ void BezierRenderer::updateBezierCurve(Bezier* bezier) {
 
 	for (float i = 0; i < 1; i += 1.0f/((float)bezier->resolution))
 	{
-		// The Green Lines
 		float xa = getPt(p1.x, p2.x, i);
 		float ya = getPt(p1.y, p2.y, i);
 		float xb = getPt(p2.x, p3.x, i);
@@ -151,13 +175,11 @@ void BezierRenderer::updateBezierCurve(Bezier* bezier) {
 		float xc = getPt(p3.x, p4.x, i);
 		float yc = getPt(p3.y, p4.y, i);
 
-		// The Blue Line
 		float xm = getPt(xa, xb, i);
 		float ym = getPt(ya, yb, i);
 		float xn = getPt(xb, xc, i);
 		float yn = getPt(yb, yc, i);
 
-		// The Black Dot
 		float x = getPt(xm, xn, i);
 		float y = getPt(ym, yn, i);
 
@@ -166,7 +188,7 @@ void BezierRenderer::updateBezierCurve(Bezier* bezier) {
 		counter++;
 	}
 
-	//Algorithm causes a problem with point V0 being at (0,0) or multiple of 30
+	//TODO: Algorithm causes a problem with point V0 being at (0,0) or multiple of 30
 
 	//Push last point in twice
 	//So that GL_LINES_STRIP doesnt extend to next line
@@ -180,6 +202,7 @@ void BezierRenderer::updateBezierCurve(Bezier* bezier) {
 	bezier->update = false;
 }
 
+//Cleanup - this is called automatically by GUIRenderer
 void BezierRenderer::deinit() {
 
 	for (int i = 0; i < bezierCurves.size(); i++) {
@@ -189,18 +212,6 @@ void BezierRenderer::deinit() {
 	glDeleteProgram(BezierShader);
 	glDeleteVertexArrays(1, &VAO);
 	glDeleteBuffers(1, &SSBO);
-}
-
-void BezierRenderer::bezierCoefficients(int n, int* c) {
-	int k, i;
-	for (k = 0;k <= n;k++)
-	{
-		c[k] = 1;
-		for (i = n;i >= k + 1;i--)
-			c[k] *= i;
-		for (i = n - k;i >= 2;i--)
-			c[k] /= i;
-	}
 }
 
 void BezierRenderer::setLineWidth(float width) {

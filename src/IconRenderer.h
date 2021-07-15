@@ -13,6 +13,23 @@
 
 #include "JsonParserAtlas.h"
 
+/* The IconRenderer class is a singleton class. So only one instance
+* of the class should be present at all times. To get the instance, simply
+* include this header and call IconRenderer::GetInstance() to get the
+* pointer to the instance.
+* 
+* The IconRenderer handles all icon and texture related rendering. It requires
+* to have one big Atlas texture with all textures combined into it for efficiency.
+* The metadata to read into the atlas is also required in a specific .json format.
+* This is to be placed in the icons/ folder of the application with the names
+* iconAtlas.png and iconAtlas.json.
+* 
+* Currently the atlas has to be manually made outside the program. I have used open source
+* software - AtlasBuilder by peteward44 : https://github.com/peteward44/atlasbuilder
+* 
+* I used it in standalone mode, but it is possible to integrate it within one program.
+*/
+
 class Icon;
 
 class IconRenderer {

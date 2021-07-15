@@ -7,6 +7,7 @@ Component::Component(){
 
 }
 
+//Set position of the current component and update children components accordingly ---- WARNING ---- Do not use this for now, use translate instead
 void Component::setPosition(glm::vec2 _pos) {
 	pos = _pos;
 
@@ -15,6 +16,7 @@ void Component::setPosition(glm::vec2 _pos) {
 	}
 }
 
+//Translate he current component and update children components accordingly
 void Component::translate(glm::vec2 _translate) {
 	pos += _translate;
 

@@ -33,6 +33,38 @@
 
 #include "gtc/random.hpp"
 
+/*The current example demonstrates how various functions can be used to create a gui interface.
+* 
+* The setup code for this application is using GLFW, for windows form setup and OpenGL context
+* management.
+* 
+* To get the rendering engine running, setup the OpenGL contex and then call:
+* GUIRenderer::GetInstance()->init(frameWidth, frameHeight);
+* 
+* **Note that the main rendering engine is a singleton, and you have to call the GetInstance()
+* function to get a pointer to the current rendering instance.
+* 
+* The camera is also a singleton. To setup the camera position call
+* Camera::GetInstance()->setPosition(glm::vec3(x,y,z));
+* 
+* **Note that this engine uses the glm math library
+* 
+* In the main application loop, call the update and render function on the GUIRenderer
+* GUIRenderer::GetInstance()->update();
+* GUIRenderer::GetInstance()->render();
+* 
+* Upon closing the application, make sure to deinit the renderer:
+* GUIRenderer::GetInstance()->deinit();
+* 
+* 
+* To make a new window for example, simply reference the BaseWindow class:
+* BaseWindow* window = new BaseWindow("Title");
+* The pointer to the window allows for modifiying and adding more components to the window:
+* Slider* slider = window->addSlider("Slider 1");
+* 
+* There function return a pointer to the created component. They can then be used to modify the component as required.
+* All the rendering and updating happens automatically by the GUIRenderer
+*/
 
 //TODO: create shader class to efficiently handle uniforms
 int maxWindow = 10;
@@ -91,7 +123,8 @@ int main(int, char**)
 	//Create random number of windows with random parameters and store them in a vector
 	std::vector<BaseWindow*> windows;
 
-	/*for (int i = 0; i < maxWindow; i++) {
+	for (int i = 0; i < maxWindow; i++) {
+		//TODO: Fix Memory leaks for BaseWindow
 		BaseWindow* window = new BaseWindow("Window " + std::to_string(i), "add.png", glm::vec2(120.0f, 70.0f), glm::vec2(glm::linearRand(-640.0f, 640.0f), glm::linearRand(-320.0f,320.0f)), glm::vec3(glm::linearRand(0.0f, 1.0f), glm::linearRand(0.0f, 1.0f), glm::linearRand(0.0f, 1.0f)), 0.001f * (float)i);
 		windows.push_back(window);
 
@@ -100,9 +133,9 @@ int main(int, char**)
 		for (int j = 0; j < numSlider; j++) {
 			Slider* slider = window->addSlider("Slider " + std::to_string(j), glm::linearRand(0.0f, 115.0f), 0.0f, 115.0f);
 		}
-	}*/
+	}
 
-	//int numWindow = glm::linearRand(0, (int)windows.size() - 1);
+	int numWindow = glm::linearRand(0, (int)windows.size() - 1);
 	//TextRenderer::GetInstance()->enableBoundingBox();
 	// 
 	// Main loop
@@ -130,7 +163,7 @@ int main(int, char**)
 
 
 		//Switch between active window by Z and X keys
-		/*int state = glfwGetKey(window, GLFW_KEY_Z);
+		int state = glfwGetKey(window, GLFW_KEY_Z);
 		if (state == GLFW_PRESS) {
 			numWindow--;
 
@@ -144,10 +177,10 @@ int main(int, char**)
 
 			if (numWindow == maxWindow)
 				numWindow = 0;
-		}*/
+		}
 		
 		//Update position of selected window
-		//windows.at(numWindow)->setPosition(glm::vec2(mousePos.x, mousePos.y));
+		windows.at(numWindow)->setPosition(glm::vec2(mousePos.x, mousePos.y));
 
 		GUIRenderer::GetInstance()->update();
 		GUIRenderer::GetInstance()->render();
@@ -155,7 +188,7 @@ int main(int, char**)
 		//For profiling
 		std::chrono::high_resolution_clock::time_point t2 = std::chrono::high_resolution_clock::now();
 		std::chrono::duration<double, std::milli> time_span = t2 - t1;
-		//std::cout << time_span.count() << " ms " << 1000.0f/time_span.count() << " fps " << std::endl;
+		std::cout << time_span.count() << " ms " << 1000.0f/time_span.count() << " fps " << std::endl;
 
 		//Swap forward and backward buffer
 		glfwSwapBuffers(window);

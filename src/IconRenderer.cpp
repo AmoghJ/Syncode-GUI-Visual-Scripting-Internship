@@ -24,6 +24,12 @@ IconRenderer* IconRenderer::GetInstance()
 }
 
 
+/* Read the atlas metadata and store it in the appropriate structure.
+* Also load the atlas Image using stbi and upload it to the gpu. The memory on the cpu
+* can then be freed up after this point.
+* 
+* The appropriate VAO, VBO's and shaders are also intialized
+*/
 void IconRenderer::init() {
 
     std::ifstream i("icons/iconAtlas.json");
@@ -49,6 +55,9 @@ void IconRenderer::init() {
     glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA, atlasWidth, atlasHeight, 0, GL_RGBA, GL_UNSIGNED_BYTE, atlasBuffer);
     //glHint(GL_GENERATE_MIPMAP_HINT, GL_NICEST);
     //glGenerateMipmap(GL_TEXTURE_2D);
+
+    //Free texture atlas memoryfrom the cpu
+    free(atlasBuffer);
 
     glGenVertexArrays(1, &vao);
     glBindVertexArray(vao);
@@ -77,6 +86,16 @@ void IconRenderer::init() {
     glActiveTexture(GL_TEXTURE0);
 }
 
+
+/* Rendering is simply setting the appropriate OpenGL states
+*  Passing on data to the shader and issuing the draw call.
+* 
+*  Note that to minimize draw calls, the uniforms are set once
+*  and rendered with a single draw call. The vertex data contains everything
+*  needed to render the icon.
+* 
+*  This is a tradeoff between performance and GPU memory
+*/
 void IconRenderer::render() {
 
     for (int i = 0; i < icons.size(); i++) {
@@ -103,6 +122,8 @@ void IconRenderer::render() {
     glDrawArrays(GL_TRIANGLES, 0, iconVertices.size()/5);
 }
 
+/* Add a new icon/texture and update the iconVertices buffer
+*/
 Icon* IconRenderer::addIcon(const std::string& iconName, glm::vec2 pos, glm::vec2 size, Pivot pivot, float zDepth) {
     Icon* icon = new Icon(iconName, pos, size, pivot, zDepth);
     icon->index = icons.size();
@@ -165,6 +186,10 @@ Icon* IconRenderer::addIcon(const std::string& iconName, glm::vec2 pos, glm::vec
     return icon;
 }
 
+/* If the icon is updated by the application, this needs to be reflected in the buffer 
+* and eventually in the gpu. This function takes care of updating all the neccessary vertices
+* if the update tag on the icon is set to true.
+*/
 void IconRenderer::updateIcon(Icon* icon) {
 
     int offset = icon->index * 30;
@@ -224,9 +249,8 @@ void IconRenderer::updateIcon(Icon* icon) {
     icon->update = false;
 }
 
+//Cleanup
 void IconRenderer::deinit() {
-
-    free(atlasBuffer);
 
     glDeleteVertexArrays(1, &vao);
     glDeleteBuffers(1, &vbo);
@@ -238,11 +262,16 @@ void IconRenderer::deinit() {
     }
 }
 
+
+/* This function is used to get the icon metadata from its string name.
+*  The data is stored in a hashmap with the name as the key.
+*/
 IconInfo IconRenderer::getIconInfo(const std::string& iconName) {
     IconInfo info;
 
     quicktype::FrameValue frameValue = iconMetadata.at(iconName);
 
+    //TODO: When an iconName is supplied which doesn't exist, it is not throwing an error as expected
     try
     {
         frameValue = iconMetadata.at(iconName);

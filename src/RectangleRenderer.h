@@ -9,6 +9,22 @@
 #include "Error.h"
 #include "Camera.h"
 
+
+/* The RectangleRenderer class is a singleton class. So only one instance
+* of the class should be present at all times. To get the instance, simply
+* include this header and call RectangleRenderer::GetInstance() to get the
+* pointer to the instance.
+* 
+* To efficiently draw rounded rectangles without much tessellation, the approach from
+* this blog post was used: https://mortoray.com/2015/06/05/quickly-drawing-a-rounded-rectangle-with-a-gl-shader/
+* 
+* All the neccessary data is packed into the vertex buffer and the rectangle is rendered using
+* linear parametrization.
+* 
+* The RectangleRenderer class takes care of the rectangle vertice buffer, intialization,
+* rendering and deinitialization.
+*/
+
 class Rectangle;
 
 class RectangleRenderer {
@@ -49,14 +65,6 @@ public:
 	void deinit();
 
 	Rectangle* addRectangle(glm::vec2 pos, glm::vec2 size, float r1, float r2, float r3, float r4, glm::vec3 color, float zDepth);
-
-	unsigned int getRectangleShader();
-
-	//Call once in setup
-	void createRectangleShader();
-
-	//Call at end for cleanup
-	void deleteRectangleShader();
 
 	void updateRectangle(Rectangle* rect);
 };

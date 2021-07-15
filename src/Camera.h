@@ -5,6 +5,18 @@
 #include <GLFW/glfw3.h>
 #include <iostream>
 
+/* The Camera class is a singleton class. So only one instance
+* of the class should be present at all times. To get the instance, simply
+* include this header and call Camera::GetInstance() to get the
+* pointer to the instance.
+* 
+* The Camera class defines the view of the current canvas and calculates
+* the transformation matrices for OpenGL accordingly.
+* 
+* You can set the current position of the camera, and zoom the camera.
+* 
+*/
+
 class Camera {
 protected:
 

@@ -10,6 +10,20 @@
 #include "RectangleRenderer.h"
 #include "IconRenderer.h"
 
+/* TThe GUIRenderer class is a singleton class. So only one instance
+* of the class should be present at all times. To get the instance, simply
+* include this header and call GUIRenderer::GetInstance() to get the
+* pointer to the instance.
+*
+* The GUIRenderer class handles all the OpenGL states, initialization and
+* deinitialization of the other rendering classes. It calls the init, render
+* and deinit functions of the other classes.
+* 
+* In the main program loop, just make sure that the init, update, render
+* and deinit are called in the appropriate places.
+*
+*/
+
 class GUIRenderer {
 protected:
 

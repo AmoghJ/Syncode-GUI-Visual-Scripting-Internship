@@ -20,8 +20,13 @@ GUIRenderer::GUIRenderer() {
 
 }
 
+//Initialization of OpenGL states
 void GUIRenderer::init(int width, int height) {
 
+	/*We first render to an offscreen buffer which is twice the size of our screen resolution
+	* and linearly scale it down to effectively get Super Sampling Anti Aliasing. The setup
+	* for creating the framebuffer, attaching the color texture and Depth+Stencil texture. This 
+	* allows for possibility of post-processing effects as well.*/
 	glGenFramebuffers(1, &frameBufferObject);
 
 	frameWidth = width;
@@ -43,7 +48,7 @@ void GUIRenderer::init(int width, int height) {
 	GLCall(glFramebufferTexture2D(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_TEXTURE_2D, GUIRenderer::GetInstance()->screenTexture, 0));
 	GLCall(glFramebufferRenderbuffer(GL_FRAMEBUFFER, GL_DEPTH_STENCIL_ATTACHMENT, GL_RENDERBUFFER, GUIRenderer::GetInstance()->renderBufferObject));
 	
-
+	//Creating the vertex array, we basically render onto a quad which is the dimension of the screen
 	GLCall(glGenVertexArrays(1, &screenVAO));
 	GLCall(glBindVertexArray(screenVAO));
 
@@ -71,9 +76,11 @@ void GUIRenderer::init(int width, int height) {
 
 	GLCall(glBindFramebuffer(GL_FRAMEBUFFER, 0));
 
+	//Compile the screenshader, it is a basic shader which renders onto a quad
 	ShaderProgramSource screenSource = ParseShader("res/shaders/Screen.shader");
 	screenShader = CreateShader(screenSource.VertexSource, screenSource.FragmentSource);
 
+	//Call initialization on other renderer classes.
 	Camera::GetInstance()->init();
 	TextRenderer::GetInstance()->init();
 	BezierRenderer::GetInstance()->init();
@@ -81,6 +88,10 @@ void GUIRenderer::init(int width, int height) {
 	IconRenderer::GetInstance()->init();
 }
 
+/* The render function basically lets the other renderers render onto
+* an offscreen buffer. The screenshader is then used to take this offscreen buffer
+* as a texture and render it onto a quad on the screen
+*/
 void GUIRenderer::render() {
 
 	GLCall(glBindFramebuffer(GL_DRAW_FRAMEBUFFER, frameBufferObject));
@@ -110,10 +121,18 @@ void GUIRenderer::render() {
 	GLCall(glDrawArrays(GL_TRIANGLES, 0, 6));
 }
 
+//Update function, called each frame
 void GUIRenderer::update() {
 	Camera::GetInstance()->update();
 }
 
+/* When the screen size is changed, we have to reallocate the buffers with 
+* the new screen resolution. This process is also memory intensive. GLFW
+* screen resize callbacks issues too many calls to this function which causes
+* a lot of unused memory allocations. 
+* 
+* It would be ideal to have just one call to this function
+*/
 void GUIRenderer::setScreenSize(GLFWwindow* window, int width, int height) {
 
 	Camera::GetInstance()->setWindowSize(glm::vec2(width * 2, height * 2));
@@ -125,13 +144,11 @@ void GUIRenderer::setScreenSize(GLFWwindow* window, int width, int height) {
 	//glDeleteTextures(1, &GUIRenderer::GetInstance()->screenTexture);
 	//glDeleteRenderbuffers(1, &GUIRenderer::GetInstance()->renderBufferObject);
 
-	//GLCall(glGenTextures(1, &GUIRenderer::GetInstance()->screenTexture));
 	GLCall(glBindTexture(GL_TEXTURE_2D, GUIRenderer::GetInstance()->screenTexture));
 	GLCall(glTexImage2D(GL_TEXTURE_2D, 0, GL_RGB, width * 2, height * 2, 0, GL_RGB, GL_UNSIGNED_BYTE, NULL));
 	GLCall(glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR));
 	GLCall(glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR));
 
-	//GLCall(glGenRenderbuffers(1, &GUIRenderer::GetInstance()->renderBufferObject));
 	GLCall(glBindRenderbuffer(GL_RENDERBUFFER, GUIRenderer::GetInstance()->renderBufferObject));
 	GLCall(glRenderbufferStorage(GL_RENDERBUFFER, GL_DEPTH24_STENCIL8, width * 2, height * 2));
 
@@ -141,6 +158,7 @@ void GUIRenderer::setScreenSize(GLFWwindow* window, int width, int height) {
 	GLCall(glBindFramebuffer(GL_FRAMEBUFFER, 0));
 }
 
+//Deinitialization and cleanup
 void GUIRenderer::deinit() {
 
 	RectangleRenderer::GetInstance()->deinit();

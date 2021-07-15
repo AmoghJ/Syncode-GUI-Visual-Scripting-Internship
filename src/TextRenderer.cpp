@@ -23,6 +23,10 @@ TextRenderer* TextRenderer::GetInstance()
     return textRenderer_;
 }
 
+
+/* Initializes the required buffers and atlas textures.
+* Also parses the .json metadata into the appropriate structs
+*/
 void TextRenderer::init() {
 
     //TODO: Add functionality to load fonts dynamically
@@ -121,6 +125,9 @@ void TextRenderer::init() {
         bbVertices.push_back(glm::vec4(0.0f));
 }
 
+/* Used for adding new text to the buffer. Each glyph has its own width, height and spacing.
+* Those are appropriately calculated as per the metadata
+*/
 TextLabel* TextRenderer::addText(const std::string& text, float fontSize, glm::vec2 pos, Pivot pivot, float zDepth, TextLabel* _label) {
 
     //TODO: Text- Bounding Box Logic and Wrapping
@@ -224,6 +231,10 @@ TextLabel* TextRenderer::addText(const std::string& text, float fontSize, glm::v
     return label;
 }
 
+/* The render function sets up the appropriate render states
+* and issues the draw call.
+*/
+
 void TextRenderer::render() {
 
     for (int i = 0; i < labels.size(); i++) {
@@ -295,7 +306,7 @@ void TextRenderer::render() {
 }
 
 //TODO: need to combine into one function call (addText)
-//TODO: need to think about what happens when update has text which is longer
+//TODO: need to think about what happens when update has text which is shorter
 void TextRenderer::updateLabel(TextLabel* label) {
     int index = label->index;
 
@@ -444,6 +455,8 @@ void TextRenderer::enableBoundingBox() {
     bbDebug = true;
 }
 
+
+//Helper functions to extract glyph info
 GlyphInfo TextRenderer::getGlyphInfo(char c) {
     return glyphs.at((int)c);
 }

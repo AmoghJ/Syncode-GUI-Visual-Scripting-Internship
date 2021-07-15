@@ -3,6 +3,14 @@
 #include "glm.hpp"
 #include "RenderElement.h"
 
+/*The Rectangle class hold all the neccessary data required for a rendering a
+* rounded rectangle. Some of the bounding box functionality for the graphic element is
+* also handled by this class as it is specific to rectangles.
+* 
+* For now, the position refers to the top left corner of the rectangle. The size refers to the width
+* and height of the rectangle.
+*/
+
 class RectangleRenderer;
 
 class Rectangle : public RenderElement {

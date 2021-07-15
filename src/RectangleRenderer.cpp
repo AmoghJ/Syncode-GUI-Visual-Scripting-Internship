@@ -18,12 +18,15 @@ RectangleRenderer* RectangleRenderer::GetInstance()
 	return rectangleRenderer_;
 }
 
-//Setting up data format based on this approach: https://mortoray.com/2015/06/05/quickly-drawing-a-rounded-rectangle-with-a-gl-shader/
+
 
 //Mapping - { r0, r1, r2, r3, X, Y, mn, 0, corner0, corner1, corner2, corner3, edge0, edge1, edge2, edge3}
-
-
 //Defines all vertices needed to render rounded rectangle with linearized parameters
+
+/* Essentially two buffers exist and are sent to the gpu.
+* One contains static data (rectVerts) which is used for linear parameterization
+* on the gpu. The rectBuffer contains rectangle specific data and is sent once every instance.
+*/
 
 static signed char rectVerts[24 * (6 * 8 + 3 * 8)] = {
 	//Corner 0
@@ -224,8 +227,13 @@ RectangleRenderer::RectangleRenderer() {
 
 }
 
+/* Initialize all the required buffer and specifiy the layout used to the VAO
+*/
 void RectangleRenderer::init() {
-	createRectangleShader();
+
+	ShaderProgramSource source = ParseShader("res/shaders/Rectangle.shader");
+	unsigned int shader = CreateShader(source.VertexSource, source.FragmentSource);
+	RectangleShader = shader;
 
 	//Generate VAO and VBO and bind attrib pointers
 	GLCall(glGenVertexArrays(1, &vertexArrayObject));
@@ -241,6 +249,9 @@ void RectangleRenderer::init() {
 	GLCall(glEnableVertexAttribArray(3));
 	GLCall(glEnableVertexAttribArray(4));
 	GLCall(glEnableVertexAttribArray(5));
+
+	/* code for sending static rectangle data
+	*/
 
 	//For X
 	// 0, 0, 0, 0, - Defines r0, r1, r2,r3
@@ -264,6 +275,11 @@ void RectangleRenderer::init() {
 }
 
 
+/* The render call is simple. It sets the neccessary OpenGL states,
+* passes the variables to the shader and issues the draw call.
+* 
+* All rectangles are drawn using a single draw call.
+*/
 void RectangleRenderer::render() {
 	
 	//Checks to see if rectangle has update flag
@@ -273,24 +289,24 @@ void RectangleRenderer::render() {
 	}
 
 	GLCall(glBindVertexArray(vertexArrayObject));
-	GLCall(glUseProgram(getRectangleShader()));
+	GLCall(glUseProgram(RectangleShader));
 
-	GLCall(int mvp = glGetUniformLocation(getRectangleShader(), "u_MVP"));
+	GLCall(int mvp = glGetUniformLocation(RectangleShader, "u_MVP"));
 	ASSERT(mvp != -1);
 	GLCall(glUniformMatrix4fv(mvp, 1, GL_FALSE, &Camera::GetInstance()->getMVP()[0][0]));
 
-	GLCall(int mv = glGetUniformLocation(getRectangleShader(), "u_MV"));
+	GLCall(int mv = glGetUniformLocation(RectangleShader, "u_MV"));
 	ASSERT(mv != -1);
 	GLCall(glUniformMatrix4fv(mv, 1, GL_FALSE, &Camera::GetInstance()->getViewMatrix()[0][0]));
 
-	//GLCall(glDrawElements(GL_TRIANGLES, 8 * 3, GL_UNSIGNED_INT, nullptr));
-	//GLCall(glDrawArrays(GL_TRIANGLES, 0, 24 * (6 * 8 + 3*8)));
 	glDrawArraysInstanced(GL_TRIANGLES, 0, 72, rectangles.size());
 }
 
 //TODO: Add functionality to remove rectangle
-//TODO: Sort rectangle order
 
+/* Create a new rectangle with the specific parameters, adds it to the buffer
+* and sends it to the gpu.
+*/
 Rectangle* RectangleRenderer::addRectangle(glm::vec2 pos, glm::vec2 size, float r1, float r2, float r3, float r4, glm::vec3 color, float zDepth) {
 
 	Rectangle* rect = new Rectangle(pos, size, r1, r2, r3, r4, color, zDepth);
@@ -318,6 +334,9 @@ Rectangle* RectangleRenderer::addRectangle(glm::vec2 pos, glm::vec2 size, float 
 	glBindBuffer(GL_ARRAY_BUFFER, rectBuffer);
 	glBufferData(GL_ARRAY_BUFFER, sizeof(float) * rectData.size(), rectData.data(), GL_DYNAMIC_DRAW);
 
+	/* Code for sending rectangle specific data per instance
+	*/
+
 	glEnableVertexAttribArray(6);
 	glVertexAttribPointer(6, 4, GL_FLOAT, GL_FALSE, sizeof(float) * 12, 0);
 	glVertexAttribDivisor(6, 1);
@@ -333,9 +352,10 @@ Rectangle* RectangleRenderer::addRectangle(glm::vec2 pos, glm::vec2 size, float 
 	return rect;
 }
 
+//Cleanup
 void RectangleRenderer::deinit() {
-	deleteRectangleShader();
 
+	GLCall(glDeleteProgram(RectangleShader));
 	glDeleteVertexArrays(1, &vertexArrayObject);
 	glDeleteBuffers(1, &vertexBuffer);
 	glDeleteBuffers(1, &rectBuffer);
@@ -345,22 +365,10 @@ void RectangleRenderer::deinit() {
 	}
 }
 
-unsigned int RectangleRenderer::getRectangleShader() {
-	return RectangleShader;
-}
 
-void RectangleRenderer::createRectangleShader() {
-	ShaderProgramSource source = ParseShader("res/shaders/Rectangle.shader");
-
-	unsigned int shader = CreateShader(source.VertexSource, source.FragmentSource);
-
-	RectangleShader = shader;
-}
-
-void RectangleRenderer::deleteRectangleShader() {
-	GLCall(glDeleteProgram(getRectangleShader()));
-}
-
+/* When any rectangle is updated, its corresponding buffer is also
+* updated and then sent to the gpu.
+*/
 void RectangleRenderer::updateRectangle(Rectangle* rectangle) {
 	int index = rectangle->index;
 
