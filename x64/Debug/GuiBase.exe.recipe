@@ -2,7 +2,7 @@
 <Project>
   <ProjectOutputs>
     <ProjectOutput>
-      <FullPath>D:\Work\ARPM Internship\ImGUI\GuiBase\x64\Debug\GuiBase.exe</FullPath>
+      <FullPath>D:\Work\ARPM Internship\ImGUI\GuiBase\WinFormsApp1\bin\Debug\netcoreapp3.1\GuiBase.exe</FullPath>
     </ProjectOutput>
   </ProjectOutputs>
   <ContentFiles />

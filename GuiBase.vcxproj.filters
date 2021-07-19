@@ -954,6 +954,9 @@
     <ClInclude Include="src\Helper.h">
       <Filter>src</Filter>
     </ClInclude>
+    <ClInclude Include="src\dllExport.h">
+      <Filter>src</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="libs\gl3w\GL\gl3w.c">

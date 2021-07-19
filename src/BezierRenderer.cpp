@@ -212,6 +212,9 @@ void BezierRenderer::deinit() {
 	glDeleteProgram(BezierShader);
 	glDeleteVertexArrays(1, &VAO);
 	glDeleteBuffers(1, &SSBO);
+
+	bezierRenderer_ = nullptr;
+	delete this;
 }
 
 void BezierRenderer::setLineWidth(float width) {

@@ -271,7 +271,8 @@ void RectangleRenderer::init() {
 	// 0, 0, 0, 0, - Defines edge 0, 1, 2, 3
 	GLCall(glVertexAttribPointer(5, 4, GL_BYTE, GL_FALSE, sizeof(signed char) * 24, (GLvoid*)(sizeof(signed char) * 20)));
 
-	glGenBuffers(1, &rectBuffer);
+	GLCall(glGenBuffers(1, &rectBuffer));
+	GLCall(glBindBuffer(GL_ARRAY_BUFFER, rectBuffer));
 }
 
 
@@ -329,9 +330,9 @@ Rectangle* RectangleRenderer::addRectangle(glm::vec2 pos, glm::vec2 size, float 
 		rectData.push_back(rectangles[i]->zDepth);
 	}
 
-	glBindVertexArray(vertexArrayObject);
+	GLCall(glBindVertexArray(vertexArrayObject));
 
-	glBindBuffer(GL_ARRAY_BUFFER, rectBuffer);
+	GLCall(glBindBuffer(GL_ARRAY_BUFFER, rectBuffer));
 	glBufferData(GL_ARRAY_BUFFER, sizeof(float) * rectData.size(), rectData.data(), GL_DYNAMIC_DRAW);
 
 	/* Code for sending rectangle specific data per instance
@@ -363,6 +364,12 @@ void RectangleRenderer::deinit() {
 	for (int i = 0; i < rectangles.size(); i++) {
 		delete rectangles.at(i);
 	}
+
+	rectangles.clear();
+	rectData.clear();
+
+	rectangleRenderer_ = nullptr;
+	delete this;
 }
 
 

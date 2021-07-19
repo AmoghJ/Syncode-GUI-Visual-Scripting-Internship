@@ -34,6 +34,8 @@ Camera::Camera() {
 
 void Camera::deinit() {
 
+	camera_ = nullptr;
+	delete this;
 }
 
 //Called automatically by GUIRenderer

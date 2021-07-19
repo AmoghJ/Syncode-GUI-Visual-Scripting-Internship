@@ -174,10 +174,13 @@ void GUIRenderer::deinit() {
 	glDeleteProgram(screenShader);
 	glDeleteFramebuffers(1, &frameBufferObject);
 
-	delete RectangleRenderer::GetInstance();
-	delete Camera::GetInstance();
-	delete TextRenderer::GetInstance();
-	delete BezierRenderer::GetInstance();
-	delete IconRenderer::GetInstance();
+	//delete RectangleRenderer::GetInstance();
+	//delete Camera::GetInstance();
+	//delete TextRenderer::GetInstance();
+	//delete BezierRenderer::GetInstance();
+	//delete IconRenderer::GetInstance();
+
+	guiRenderer_ = nullptr;
+	delete this;
 }
 

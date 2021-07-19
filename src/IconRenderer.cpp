@@ -260,6 +260,9 @@ void IconRenderer::deinit() {
     for (int i = 0; i < icons.size(); i++) {
         delete icons.at(i);
     }
+
+    iconRenderer_ = nullptr;
+    delete this;
 }
 
 

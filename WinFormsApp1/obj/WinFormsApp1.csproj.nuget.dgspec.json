@@ -1,0 +1,79 @@
+{
+  "format": 1,
+  "restore": {
+    "D:\\Work\\ARPM Internship\\ImGUI\\GuiBase\\WinFormsApp1\\WinFormsApp1.csproj": {}
+  },
+  "projects": {
+    "D:\\Work\\ARPM Internship\\ImGUI\\GuiBase\\GuiBase.vcxproj": {
+      "restore": {
+        "projectUniqueName": "D:\\Work\\ARPM Internship\\ImGUI\\GuiBase\\GuiBase.vcxproj",
+        "projectName": "GuiBase",
+        "projectPath": "D:\\Work\\ARPM Internship\\ImGUI\\GuiBase\\GuiBase.vcxproj"
+      },
+      "frameworks": {
+        "native": {}
+      }
+    },
+    "D:\\Work\\ARPM Internship\\ImGUI\\GuiBase\\WinFormsApp1\\WinFormsApp1.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "D:\\Work\\ARPM Internship\\ImGUI\\GuiBase\\WinFormsApp1\\WinFormsApp1.csproj",
+        "projectName": "WinFormsApp1",
+        "projectPath": "D:\\Work\\ARPM Internship\\ImGUI\\GuiBase\\WinFormsApp1\\WinFormsApp1.csproj",
+        "packagesPath": "C:\\Users\\Amogh\\.nuget\\packages\\",
+        "outputPath": "D:\\Work\\ARPM Internship\\ImGUI\\GuiBase\\WinFormsApp1\\obj\\",
+        "projectStyle": "PackageReference",
+        "configFilePaths": [
+          "C:\\Users\\Amogh\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
+        ],
+        "originalTargetFrameworks": [
+          "netcoreapp3.1"
+        ],
+        "sources": {
+          "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
+          "https://api.nuget.org/v3/index.json": {}
+        },
+        "frameworks": {
+          "netcoreapp3.1": {
+            "targetAlias": "netcoreapp3.1",
+            "projectReferences": {
+              "D:\\Work\\ARPM Internship\\ImGUI\\GuiBase\\GuiBase.vcxproj": {
+                "projectPath": "D:\\Work\\ARPM Internship\\ImGUI\\GuiBase\\GuiBase.vcxproj"
+              }
+            }
+          }
+        },
+        "warningProperties": {
+          "warnAsError": [
+            "NU1605"
+          ]
+        }
+      },
+      "frameworks": {
+        "netcoreapp3.1": {
+          "targetAlias": "netcoreapp3.1",
+          "imports": [
+            "net461",
+            "net462",
+            "net47",
+            "net471",
+            "net472",
+            "net48"
+          ],
+          "assetTargetFallback": true,
+          "warn": true,
+          "frameworkReferences": {
+            "Microsoft.NETCore.App": {
+              "privateAssets": "all"
+            },
+            "Microsoft.WindowsDesktop.App.WindowsForms": {
+              "privateAssets": "none"
+            }
+          },
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\5.0.300\\RuntimeIdentifierGraph.json"
+        }
+      }
+    }
+  }
+}

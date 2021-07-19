@@ -33,6 +33,9 @@
 
 #include "gtc/random.hpp"
 
+#define SAMPLELIBRARY_DLL_EXPORTS
+#include "dllExport.h"
+
 /*The current example demonstrates how various functions can be used to create a gui interface.
 * 
 * The setup code for this application is using GLFW, for windows form setup and OpenGL context
@@ -67,13 +70,52 @@
 */
 
 //TODO: create shader class to efficiently handle uniforms
-int maxWindow = 10;
+
 
 static void key_callback(GLFWwindow* window, int key, int scancode, int action, int mods) {
 
 }
 
-int main(int, char**)
+class GuiBase {
+public:
+	GuiBase();
+
+	int maxWindow = 0;
+	GLFWwindow* window;
+	std::vector<BaseWindow*> windows;
+
+	int startGui();
+
+	void stopGui();
+
+	void addWindow();
+};
+
+GuiBase::GuiBase() {
+
+}
+
+void GuiBase::addWindow() {
+
+	glfwMakeContextCurrent(window);
+
+	maxWindow++;
+	BaseWindow* windowComp = new BaseWindow("Window " + std::to_string(maxWindow+1), "add.png", glm::vec2(120.0f, 70.0f), glm::vec2(glm::linearRand(-640.0f, 640.0f), glm::linearRand(-320.0f, 320.0f)), glm::vec3(glm::linearRand(0.0f, 1.0f), glm::linearRand(0.0f, 1.0f), glm::linearRand(0.0f, 1.0f)), 0.001f * (float)(maxWindow+1));
+	windows.push_back(windowComp);
+
+	int numSlider = glm::linearRand(1, 7);
+
+	for (int j = 0; j < numSlider; j++) {
+		Slider* slider = windowComp->addSlider("Slider " + std::to_string(j), glm::linearRand(0.0f, 115.0f), 0.0f, 115.0f);
+	}
+}
+
+void GuiBase::stopGui() {
+
+	glfwSetWindowShouldClose(window, 1);
+}
+
+int GuiBase::startGui()
 {
 
 	// Setup window
@@ -93,7 +135,7 @@ int main(int, char**)
 	int frameHeight = 720;
 
 	// Create window with graphics context
-	GLFWwindow* window = glfwCreateWindow(frameWidth, frameHeight, "Syncode GUI", NULL, NULL);
+	window = glfwCreateWindow(frameWidth, frameHeight, "Syncode GUI", NULL, NULL);
 	if (window == NULL)
 		return 1;
 	glfwMakeContextCurrent(window);
@@ -121,9 +163,9 @@ int main(int, char**)
 
 
 	//Create random number of windows with random parameters and store them in a vector
-	std::vector<BaseWindow*> windows;
 
-	for (int i = 0; i < maxWindow; i++) {
+
+	/*for (int i = 0; i < maxWindow; i++) {
 		//TODO: Fix Memory leaks for BaseWindow
 		BaseWindow* window = new BaseWindow("Window " + std::to_string(i), "add.png", glm::vec2(120.0f, 70.0f), glm::vec2(glm::linearRand(-640.0f, 640.0f), glm::linearRand(-320.0f,320.0f)), glm::vec3(glm::linearRand(0.0f, 1.0f), glm::linearRand(0.0f, 1.0f), glm::linearRand(0.0f, 1.0f)), 0.001f * (float)i);
 		windows.push_back(window);
@@ -133,9 +175,9 @@ int main(int, char**)
 		for (int j = 0; j < numSlider; j++) {
 			Slider* slider = window->addSlider("Slider " + std::to_string(j), glm::linearRand(0.0f, 115.0f), 0.0f, 115.0f);
 		}
-	}
+	}*/
 
-	int numWindow = glm::linearRand(0, (int)windows.size() - 1);
+	int numWindow = 0;
 	//TextRenderer::GetInstance()->enableBoundingBox();
 	// 
 	// Main loop
@@ -146,6 +188,8 @@ int main(int, char**)
 	IconRenderer::GetInstance()->addIcon("text.png", glm::vec2(45.0f,0.0f));
 
 	int frame = 0;
+
+	addWindow();
 
 	while (!glfwWindowShouldClose(window))
 	{
@@ -162,33 +206,40 @@ int main(int, char**)
 		glm::vec4 mousePos = glm::inverse(Camera::GetInstance()->getViewMatrix()) * glm::vec4(xpos * 2.0f, ypos * 2.0f, 0.0f, 1.0f);
 
 
-		//Switch between active window by Z and X keys
-		int state = glfwGetKey(window, GLFW_KEY_Z);
-		if (state == GLFW_PRESS) {
-			numWindow--;
+		if (windows.size() > 0) {
+			//Switch between active window by Z and X keys
+			int state = glfwGetKey(window, GLFW_KEY_Z);
+			if (state == GLFW_PRESS) {
+				numWindow--;
 
-			if (numWindow == -1)
-				numWindow = maxWindow - 1;
+				if (numWindow == -1)
+					numWindow = maxWindow - 1;
+			}
+
+			state = glfwGetKey(window, GLFW_KEY_X);
+			if (state == GLFW_PRESS) {
+				numWindow++;
+
+				if (numWindow == maxWindow)
+					numWindow = 0;
+			}
+
+			state = glfwGetKey(window, GLFW_KEY_C);
+			if (state == GLFW_PRESS) {
+				addWindow();
+			}
+
+			//Update position of selected window
+			windows.at(numWindow)->setPosition(glm::vec2(mousePos.x, mousePos.y));
 		}
-
-		state = glfwGetKey(window, GLFW_KEY_X);
-		if (state == GLFW_PRESS) {
-			numWindow++;
-
-			if (numWindow == maxWindow)
-				numWindow = 0;
-		}
-		
-		//Update position of selected window
-		windows.at(numWindow)->setPosition(glm::vec2(mousePos.x, mousePos.y));
 
 		GUIRenderer::GetInstance()->update();
 		GUIRenderer::GetInstance()->render();
 
 		//For profiling
-		std::chrono::high_resolution_clock::time_point t2 = std::chrono::high_resolution_clock::now();
+		/*std::chrono::high_resolution_clock::time_point t2 = std::chrono::high_resolution_clock::now();
 		std::chrono::duration<double, std::milli> time_span = t2 - t1;
-		std::cout << time_span.count() << " ms " << 1000.0f/time_span.count() << " fps " << std::endl;
+		std::cout << time_span.count() << " ms " << 1000.0f/time_span.count() << " fps " << std::endl;*/
 
 		//Swap forward and backward buffer
 		glfwSwapBuffers(window);
@@ -196,15 +247,16 @@ int main(int, char**)
 		frame++;
 	}
 
-
-
-	//Cleanup
 	for (int i = 0; i < windows.size(); i++) {
 		delete windows.at(i);
 	}
+	
+	windows.clear();
+	maxWindow = 0;
+
+	//Cleanup
 
 	GUIRenderer::GetInstance()->deinit();
-	delete GUIRenderer::GetInstance();
 	//Cleanup
 	glfwDestroyWindow(window);
 	glfwTerminate();
@@ -212,4 +264,28 @@ int main(int, char**)
 	_CrtDumpMemoryLeaks();
 
 	return 0;
+}
+
+
+
+GuiBase* guiBase;
+
+void initGui() {
+	guiBase = new GuiBase();
+	guiBase->startGui();
+
+	delete guiBase;
+	guiBase = nullptr;
+}
+
+void addExternalWindow() {
+
+	if (guiBase != nullptr)
+		guiBase->addWindow();
+}
+
+void deinitGui() {
+
+	if (guiBase != nullptr)
+		guiBase->stopGui();
 }

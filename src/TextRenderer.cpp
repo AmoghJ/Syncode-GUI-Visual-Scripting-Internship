@@ -445,6 +445,9 @@ void TextRenderer::deinit() {
     for (int i = 0; i < labels.size(); i++) {
         delete labels.at(i);
     }
+
+    textRenderer_ = nullptr;
+    delete this;
 }
 
 void TextRenderer::enableGlyphBox() {
