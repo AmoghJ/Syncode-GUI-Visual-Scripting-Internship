@@ -91,14 +91,52 @@ public class GuiBase : UnmanagedClass
     }
 }
 
+public struct vec2
+{
+    float x;
+    float y;
+
+    public vec2(float _x, float _y)
+    {
+        x = _x;
+        y = _y;
+    }
+
+    public vec2(float a)
+    {
+        x = a;
+        y = a;
+    }
+}
+
+public struct vec3
+{
+    float x;
+    float y;
+    float z;
+
+    public vec3(float _x, float _y, float _z)
+    {
+        x = _x;
+        y = _y;
+        z = _z;
+    }
+
+    public vec3(float a)
+    {
+        x = a;
+        y = a;
+        z = a;
+    }
+}
 
 public class BaseWindow : UnmanagedClass
 {
-    [DllImport(Import.lib, CallingConvention = CallingConvention.Cdecl)]
-    internal static extern IntPtr createWindow(string title);
-    public BaseWindow(string title, string icon)
+    [DllImport(Import.lib, CharSet = CharSet.Ansi,CallingConvention = CallingConvention.StdCall)]
+    internal static extern IntPtr createWindow([MarshalAs(UnmanagedType.LPStr)] string title, [MarshalAs(UnmanagedType.LPStr)] string icon, vec2 size, vec2 pos, vec3 color, float layer);
+    public BaseWindow(string title, string icon, vec2 size, vec2 pos, vec3 color, float layer)
     {
-        this.m_nativeObject = createWindow(title);
+        this.m_nativeObject = createWindow(title,icon, size, pos, color, layer);
     }
 
 
@@ -110,9 +148,9 @@ public class BaseWindow : UnmanagedClass
     }
 
     [DllImport(Import.lib, CallingConvention = CallingConvention.Cdecl)]
-    internal static extern void addSlider(IntPtr ptr);
-    public void AddSlider()
+    internal static extern void addSlider(IntPtr ptr, [MarshalAs(UnmanagedType.LPStr)] string title, float currentValue, float startValue, float endValue);
+    public void AddSlider(string title, float currentValue, float startValue, float endValue)
     {
-        addSlider(this.m_nativeObject);
+        addSlider(this.m_nativeObject, title, currentValue, startValue, endValue);
     }
 }

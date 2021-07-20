@@ -46,5 +46,12 @@ public:
 	Slider* addSlider(const std::string& title, float currentValue = 0.0f, float startValue = 0.0f, float endValue = 1.0f);
 };
 
+DLL_C_FUNCTION
+BaseWindow* createWindow(char* title, char* icon, glm::vec2 size, glm::vec2 pos, glm::vec3 color, float layer);
 
+DLL_C_FUNCTION
+void destroyWindow(BaseWindow* ptr);
+
+DLL_C_FUNCTION
+void addSlider(BaseWindow* ptr, char* title, float currentValue, float startValue, float endValue);
 

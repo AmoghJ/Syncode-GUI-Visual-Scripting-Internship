@@ -56,13 +56,13 @@ BaseWindow::~BaseWindow() {
 	
 }
 
-DLL_C_FUNCTION
-BaseWindow* createWindow(std::string title) {
-	//System::String^ result;
-	return new BaseWindow("Hello", "add.png");
+
+BaseWindow* createWindow(char* title, char* icon, glm::vec2 size, glm::vec2 pos, glm::vec3 color, float layer) {
+
+	return new BaseWindow(std::string(title), std::string(icon), size, pos, color, layer);
 }
 
-DLL_C_FUNCTION
+
 void destroyWindow(BaseWindow* ptr) {
 
 	if (ptr != nullptr) {
@@ -70,7 +70,7 @@ void destroyWindow(BaseWindow* ptr) {
 	}
 }
 
-DLL_C_FUNCTION
-void addSlider(BaseWindow* ptr) {
 
+void addSlider(BaseWindow* ptr, char* title, float currentValue, float startValue, float endValue) {
+	ptr->addSlider(std::string(title), currentValue, startValue, endValue);
 }
