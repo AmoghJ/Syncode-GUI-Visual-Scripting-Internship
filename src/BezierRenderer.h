@@ -57,6 +57,8 @@ public:
 	//Create new bezier curve
 	Bezier* addBezierCurve(glm::vec2 v1, glm::vec2 v2, glm::vec2 v3, glm::vec2 v4, glm::vec3 col = glm::vec3(1.0f), int res = 4);
 
+	void addBezierToBuffer(Bezier* bezier);
+
 	//Change line width of bezier curve
 	void setLineWidth(float width);
 

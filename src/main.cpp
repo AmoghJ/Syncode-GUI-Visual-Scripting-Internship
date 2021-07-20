@@ -95,14 +95,15 @@ GuiBase::GuiBase() {
 
 }
 
+
 void GuiBase::addWindow() {
 
 	glfwMakeContextCurrent(window);
-
+	RectangleRenderer* rectRenderer = RectangleRenderer::GetInstance();
 	maxWindow++;
 	BaseWindow* windowComp = new BaseWindow("Window " + std::to_string(maxWindow+1), "add.png", glm::vec2(120.0f, 70.0f), glm::vec2(glm::linearRand(-640.0f, 640.0f), glm::linearRand(-320.0f, 320.0f)), glm::vec3(glm::linearRand(0.0f, 1.0f), glm::linearRand(0.0f, 1.0f), glm::linearRand(0.0f, 1.0f)), 0.001f * (float)(maxWindow+1));
 	windows.push_back(windowComp);
-
+	
 	int numSlider = glm::linearRand(1, 7);
 
 	for (int j = 0; j < numSlider; j++) {
@@ -161,7 +162,7 @@ int GuiBase::startGui()
 	glfwSetWindowSizeCallback(window, GUIRenderer::GetInstance()->setScreenSize);
 	glfwSetKeyCallback(window, Camera::GetInstance()->key_callback);
 
-
+	RectangleRenderer* rectRenderer = RectangleRenderer::GetInstance();
 	//Create random number of windows with random parameters and store them in a vector
 
 

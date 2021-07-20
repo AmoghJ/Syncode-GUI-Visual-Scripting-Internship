@@ -54,6 +54,8 @@ protected:
 
 	unsigned int iconShader;
 
+	void addIconToBuffer(Icon* icon);
+
 public:
 
 	IconRenderer(IconRenderer& other) = delete;
@@ -75,6 +77,7 @@ public:
 	void render();
 
 	Icon* addIcon(const std::string& iconName, glm::vec2 pos = glm::vec2(0.0f), glm::vec2 size = glm::vec2(10.0f), Pivot pivot = Pivot::TOP_LEFT, float zDepth = 0.0f);
+	
 	void updateIcon(Icon* icon);
 
 	glm::vec2 atlasSize;

@@ -39,6 +39,9 @@ void BezierRenderer::render() {
 
 	//Check for update tag and update the bezier curves
 	for (int i = 0; i < bezierCurves.size(); i++) {
+		if (bezierCurves.at(i)->added == false)
+			addBezierToBuffer(bezierCurves.at(i));
+
 		if (bezierCurves.at(i)->update)
 			updateBezierCurve(bezierCurves.at(i));
 	}
@@ -97,13 +100,14 @@ float getPt(float n1, float n2, float perc)
 * The first point is pushed in once and the last point is pushed in twice.
 * This is required for correct calculations in the shader
 */
-Bezier* BezierRenderer::addBezierCurve(glm::vec2 v1, glm::vec2 v2, glm::vec2 v3, glm::vec2 v4, glm::vec3 col, int res) {
+void BezierRenderer::addBezierToBuffer(Bezier* _bezier) {
 
-	Bezier* bezier = new Bezier(v1, v2, v3, v4, col, res);
-	bezier->index = bezierCurves.size();
-	bezierCurves.push_back(bezier);
+	Bezier* bezier = _bezier;
 
-	bezier->zDepth = 0.005f;
+	glm::vec2 v1 = bezier->controlPoints[0];
+	glm::vec2 v2 = bezier->controlPoints[1];
+	glm::vec2 v3 = bezier->controlPoints[2];
+	glm::vec2 v4 = bezier->controlPoints[3];
 
 	bezierVertices.push_back(glm::vec4(v1.x, v1.y, bezier->zDepth, 1.0f));
 
@@ -137,7 +141,7 @@ Bezier* BezierRenderer::addBezierCurve(glm::vec2 v1, glm::vec2 v2, glm::vec2 v3,
 	glBindBuffer(GL_SHADER_STORAGE_BUFFER, SSBO);
 	glBufferData(GL_SHADER_STORAGE_BUFFER, bezierVertices.size() * sizeof(glm::vec4), bezierVertices.data(), GL_DYNAMIC_DRAW);
 
-	return bezier;
+	bezier->added = true;
 }
 
 /*Update BezierCurve is similar to adding a new bezier curve
@@ -200,6 +204,19 @@ void BezierRenderer::updateBezierCurve(Bezier* bezier) {
 	glBufferSubData(GL_SHADER_STORAGE_BUFFER, sizeof(glm::vec4) * offset, sizeof(glm::vec4) * (bezier->resolution+3), &bezierVertices[offset]);
 
 	bezier->update = false;
+}
+
+Bezier* BezierRenderer::addBezierCurve(glm::vec2 v1, glm::vec2 v2, glm::vec2 v3, glm::vec2 v4, glm::vec3 col, int res) {
+	Bezier* bezier = new Bezier(v1, v2, v3, v4, col, res);
+	bezier->index = bezierCurves.size();
+	bezierCurves.push_back(bezier);
+
+	//TODO: Remove this after solving zDepth
+	bezier->zDepth = 0.005f;
+
+	bezier->added = false;
+
+	return bezier;
 }
 
 //Cleanup - this is called automatically by GUIRenderer

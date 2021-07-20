@@ -44,6 +44,8 @@ private:
 	//TODO: figure out how to sequentially put vertices
 	std::vector<float> glyphVertices;
 
+	void addTextToBuffer(TextLabel* label);
+
 protected:
 
 	static TextRenderer* textRenderer_;

@@ -285,6 +285,10 @@ void RectangleRenderer::render() {
 	
 	//Checks to see if rectangle has update flag
 	for (int i = 0; i < rectangles.size(); i++) {
+
+		if (rectangles.at(i)->added == false)
+			addRectangleToBuffer(rectangles.at(i));
+
 		if (rectangles.at(i)->update)
 			updateRectangle(rectangles.at(i));
 	}
@@ -308,27 +312,24 @@ void RectangleRenderer::render() {
 /* Create a new rectangle with the specific parameters, adds it to the buffer
 * and sends it to the gpu.
 */
-Rectangle* RectangleRenderer::addRectangle(glm::vec2 pos, glm::vec2 size, float r1, float r2, float r3, float r4, glm::vec3 color, float zDepth) {
+void RectangleRenderer::addRectangleToBuffer(Rectangle* rectangle) {
 
-	Rectangle* rect = new Rectangle(pos, size, r1, r2, r3, r4, color, zDepth);
-	rect->index = rectangles.size();
+	Rectangle* rect = rectangle;
 
-	rectangles.push_back(rect);
-
-	for (int i = rect->index; i < rectangles.size(); i++) {
-		rectData.push_back(rectangles[i]->pos.x);
-		rectData.push_back(rectangles[i]->pos.y);
-		rectData.push_back(rectangles[i]->size.x);
-		rectData.push_back(rectangles[i]->size.y);
-		rectData.push_back(rectangles[i]->r0);
-		rectData.push_back(rectangles[i]->r1);
-		rectData.push_back(rectangles[i]->r2);
-		rectData.push_back(rectangles[i]->r3);
-		rectData.push_back(rectangles[i]->color.r);
-		rectData.push_back(rectangles[i]->color.g);
-		rectData.push_back(rectangles[i]->color.b);
-		rectData.push_back(rectangles[i]->zDepth);
-	}
+	//for (int i = rect->index; i < rectangles.size(); i++) {
+		rectData.push_back(rect->pos.x);
+		rectData.push_back(rect->pos.y);
+		rectData.push_back(rect->size.x);
+		rectData.push_back(rect->size.y);
+		rectData.push_back(rect->r0);
+		rectData.push_back(rect->r1);
+		rectData.push_back(rect->r2);
+		rectData.push_back(rect->r3);
+		rectData.push_back(rect->color.r);
+		rectData.push_back(rect->color.g);
+		rectData.push_back(rect->color.b);
+		rectData.push_back(rect->zDepth);
+	//}
 
 	GLCall(glBindVertexArray(vertexArrayObject));
 
@@ -350,7 +351,7 @@ Rectangle* RectangleRenderer::addRectangle(glm::vec2 pos, glm::vec2 size, float 
 	glVertexAttribPointer(8, 4, GL_FLOAT, GL_FALSE, sizeof(float) * 12, (GLvoid*)(sizeof(float) * 8));
 	glVertexAttribDivisor(8, 1);
 
-	return rect;
+	rect->added = true;
 }
 
 //Cleanup
@@ -407,4 +408,14 @@ void RectangleRenderer::updateRectangle(Rectangle* rectangle) {
 	glBufferSubData(GL_ARRAY_BUFFER, index * sizeof(float) * 12, sizeof(float) * 12, &rectData[index*12]);
 
 	rectangle->update = false;
+}
+
+Rectangle* RectangleRenderer::addRectangle(glm::vec2 pos, glm::vec2 size, float r1, float r2, float r3, float r4, glm::vec3 color, float zDepth) {
+	Rectangle* rect = new Rectangle(pos, size, r1, r2, r3, r4, color, zDepth);
+	rect->index = rectangles.size();
+	rect->added = false;
+
+	rectangles.push_back(rect);
+
+	return rect;
 }

@@ -32,7 +32,7 @@ protected:
 	static RectangleRenderer* rectangleRenderer_;
 
 	RectangleRenderer();
-	
+	void addRectangleToBuffer(Rectangle* rectangle);
 
 public:
 	unsigned int vertexArrayObject;

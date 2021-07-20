@@ -100,6 +100,9 @@ void IconRenderer::render() {
 
     for (int i = 0; i < icons.size(); i++) {
 
+        if (icons.at(i)->added == false)
+            addIconToBuffer(icons.at(i));
+
         if(icons.at(i)->update)
             updateIcon(icons.at(i));
     }
@@ -124,17 +127,15 @@ void IconRenderer::render() {
 
 /* Add a new icon/texture and update the iconVertices buffer
 */
-Icon* IconRenderer::addIcon(const std::string& iconName, glm::vec2 pos, glm::vec2 size, Pivot pivot, float zDepth) {
-    Icon* icon = new Icon(iconName, pos, size, pivot, zDepth);
-    icon->index = icons.size();
-    icons.push_back(icon);
+void IconRenderer::addIconToBuffer(Icon* _icon) {
+    Icon* icon = _icon;
 
     glm::vec2 p1 = glm::vec2(icon->box.x0, icon->box.y0);
     glm::vec2 p2 = glm::vec2(icon->box.x0, icon->box.y1);
     glm::vec2 p3 = glm::vec2(icon->box.x1, icon->box.y1);
     glm::vec2 p4 = glm::vec2(icon->box.x1, icon->box.y0);
 
-    IconInfo iconInfo = getIconInfo(iconName);
+    IconInfo iconInfo = getIconInfo(_icon->iconName);
 
     glm::vec2 t1 = glm::vec2(iconInfo.pos.x / atlasSize.x, -iconInfo.pos.y / atlasSize.y);
     glm::vec2 t2 = glm::vec2(iconInfo.pos.x / atlasSize.x, -(iconInfo.pos.y + iconInfo.size.y) / atlasSize.y);
@@ -145,37 +146,37 @@ Icon* IconRenderer::addIcon(const std::string& iconName, glm::vec2 pos, glm::vec
     //TODO: Add Pivot Functionality
     iconVertices.push_back(p1.x);
     iconVertices.push_back(p1.y);
-    iconVertices.push_back(zDepth);
+    iconVertices.push_back(_icon->zDepth);
     iconVertices.push_back(t1.x);
     iconVertices.push_back(t1.y);
 
     iconVertices.push_back(p2.x);
     iconVertices.push_back(p2.y);
-    iconVertices.push_back(zDepth);
+    iconVertices.push_back(_icon->zDepth);
     iconVertices.push_back(t2.x);
     iconVertices.push_back(t2.y);
 
     iconVertices.push_back(p3.x);
     iconVertices.push_back(p3.y);
-    iconVertices.push_back(zDepth);
+    iconVertices.push_back(_icon->zDepth);
     iconVertices.push_back(t3.x);
     iconVertices.push_back(t3.y);
 
     iconVertices.push_back(p1.x);
     iconVertices.push_back(p1.y);
-    iconVertices.push_back(zDepth);
+    iconVertices.push_back(_icon->zDepth);
     iconVertices.push_back(t1.x);
     iconVertices.push_back(t1.y);
 
     iconVertices.push_back(p3.x);
     iconVertices.push_back(p3.y);
-    iconVertices.push_back(zDepth);
+    iconVertices.push_back(_icon->zDepth);
     iconVertices.push_back(t3.x);
     iconVertices.push_back(t3.y);
 
     iconVertices.push_back(p4.x);
     iconVertices.push_back(p4.y);
-    iconVertices.push_back(zDepth);
+    iconVertices.push_back(_icon->zDepth);
     iconVertices.push_back(t4.x);
     iconVertices.push_back(t4.y);
 
@@ -183,7 +184,7 @@ Icon* IconRenderer::addIcon(const std::string& iconName, glm::vec2 pos, glm::vec
     glBindBuffer(GL_ARRAY_BUFFER, vbo);
     glBufferData(GL_ARRAY_BUFFER, sizeof(float) * iconVertices.size(), iconVertices.data(), GL_DYNAMIC_DRAW);
 
-    return icon;
+    icon->added = true;
 }
 
 /* If the icon is updated by the application, this needs to be reflected in the buffer 
@@ -290,4 +291,14 @@ IconInfo IconRenderer::getIconInfo(const std::string& iconName) {
     info.size.y = frameValue.get_frame().get_h();
 
     return info;
+}
+
+Icon* IconRenderer::addIcon(const std::string& iconName, glm::vec2 pos, glm::vec2 size, Pivot pivot, float zDepth) {
+    Icon* icon = new Icon(iconName, pos, size, pivot, zDepth);
+    icon->index = icons.size();
+    icons.push_back(icon);
+
+    icon->added = false;
+
+    return icon;
 }

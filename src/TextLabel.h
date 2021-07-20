@@ -30,6 +30,8 @@ private:
 	std::string updatedText;
 	float fontSize;
 
+	bool added = false;
+
 public:
 
 	TextLabel(const std::string& _text, float fontSize, glm::vec2 pos = glm::vec2(0.0f,0.0f), Pivot pivot = Pivot::BOTTOM_LEFT, float zDepth = 0.0f);

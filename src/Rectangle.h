@@ -25,6 +25,8 @@ private:
 	float r0, r1, r2, r3;
 	glm::vec3 color;
 
+	bool added = false;
+
 public:
 	void setColor(glm::vec3 color_);
 	void setSize(glm::vec2 size_);

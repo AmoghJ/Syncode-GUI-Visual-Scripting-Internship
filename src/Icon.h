@@ -15,7 +15,7 @@ class Icon : public RenderElement {
 
 private:
 	int index;
-
+	bool added = false;
 	std::string iconName;
 
 	Icon(const std::string& iconName, glm::vec2 pos, glm::vec2 size, Pivot pivot, float zDepth);

@@ -128,23 +128,12 @@ void TextRenderer::init() {
 /* Used for adding new text to the buffer. Each glyph has its own width, height and spacing.
 * Those are appropriately calculated as per the metadata
 */
-TextLabel* TextRenderer::addText(const std::string& text, float fontSize, glm::vec2 pos, Pivot pivot, float zDepth, TextLabel* _label) {
+void TextRenderer::addTextToBuffer(TextLabel* _label) {
 
     //TODO: Text- Bounding Box Logic and Wrapping
     //TODO: Text- Left and Right Align
-    TextLabel* label;
+    TextLabel* label = _label;
 
-    if (_label == NULL) {
-        label = new TextLabel(text, fontSize, pos, pivot, zDepth);
-        label->index = labels.size();
-        labels.push_back(label);
-    }
-    else {
-        label = _label;
-        label->index = labels.size();
-        labels.push_back(label);
-    }
-    
     const char* txt = label->text.c_str();
 
     float totalWidth = label->getTotalWidth();
@@ -181,41 +170,41 @@ TextLabel* TextRenderer::addText(const std::string& text, float fontSize, glm::v
 
         if (g1.size.x != 0 && g1.size.y != 0 ((int)txt[i]) != 32) {
           
-            glyphVertices.push_back((g1.pos.x + offsetX) * atlasInfo.fontSize * fontSize + posOffsetX + pos.x); //x
-            glyphVertices.push_back(-g1.pos.y * atlasInfo.fontSize * fontSize + posOffsetY + pos.y); //y
-            glyphVertices.push_back(zDepth); //z
+            glyphVertices.push_back((g1.pos.x + offsetX) * atlasInfo.fontSize * label->fontSize + posOffsetX + label->pos.x); //x
+            glyphVertices.push_back(-g1.pos.y * atlasInfo.fontSize * label->fontSize + posOffsetY + label->pos.y); //y
+            glyphVertices.push_back(label->zDepth); //z
             glyphVertices.push_back(g1.uv.x / atlasInfo.size.x); // UVx
             glyphVertices.push_back(g1.uv.y / atlasInfo.size.y); //UVy
 
-            glyphVertices.push_back((g1.pos.x + g1.size.x + offsetX) * atlasInfo.fontSize * fontSize + posOffsetX + pos.x);//X
-            glyphVertices.push_back(-(g1.pos.y + g1.size.y) * atlasInfo.fontSize * fontSize + posOffsetY + pos.y); //Y
-            glyphVertices.push_back(zDepth);//z
+            glyphVertices.push_back((g1.pos.x + g1.size.x + offsetX) * atlasInfo.fontSize * label->fontSize + posOffsetX + label->pos.x);//X
+            glyphVertices.push_back(-(g1.pos.y + g1.size.y) * atlasInfo.fontSize * label->fontSize + posOffsetY + label->pos.y); //Y
+            glyphVertices.push_back(label->zDepth);//z
             glyphVertices.push_back(g1.uv.z / atlasInfo.size.x); //UVx
             glyphVertices.push_back(g1.uv.w / atlasInfo.size.y); //UVy
 
-            glyphVertices.push_back((g1.pos.x + offsetX) * atlasInfo.fontSize * fontSize + posOffsetX + pos.x); //x
-            glyphVertices.push_back(-(g1.pos.y + g1.size.y) * atlasInfo.fontSize * fontSize + posOffsetY + pos.y); //y
-            glyphVertices.push_back(zDepth);//z
+            glyphVertices.push_back((g1.pos.x + offsetX) * atlasInfo.fontSize * label->fontSize + posOffsetX + label->pos.x); //x
+            glyphVertices.push_back(-(g1.pos.y + g1.size.y) * atlasInfo.fontSize * label->fontSize + posOffsetY + label->pos.y); //y
+            glyphVertices.push_back(label->zDepth);//z
             glyphVertices.push_back(g1.uv.x / atlasInfo.size.x); //UVx
             glyphVertices.push_back(g1.uv.w / atlasInfo.size.y); //UVy
     
 
 
-            glyphVertices.push_back((g1.pos.x + g1.size.x + offsetX) * atlasInfo.fontSize * fontSize + posOffsetX + pos.x);//X
-            glyphVertices.push_back(-(g1.pos.y + g1.size.y) * atlasInfo.fontSize * fontSize + posOffsetY + pos.y); //Y
-            glyphVertices.push_back(zDepth);//z
+            glyphVertices.push_back((g1.pos.x + g1.size.x + offsetX) * atlasInfo.fontSize * label->fontSize + posOffsetX + label->pos.x);//X
+            glyphVertices.push_back(-(g1.pos.y + g1.size.y) * atlasInfo.fontSize * label->fontSize + posOffsetY + label->pos.y); //Y
+            glyphVertices.push_back(label->zDepth);//z
             glyphVertices.push_back(g1.uv.z / atlasInfo.size.x); //UVx
             glyphVertices.push_back(g1.uv.w / atlasInfo.size.y); //UVy
 
-            glyphVertices.push_back((g1.pos.x + offsetX) * atlasInfo.fontSize * fontSize + posOffsetX + pos.x); //x
-            glyphVertices.push_back(-g1.pos.y * atlasInfo.fontSize * fontSize + posOffsetY + pos.y); //y
-            glyphVertices.push_back(zDepth);//z
+            glyphVertices.push_back((g1.pos.x + offsetX) * atlasInfo.fontSize * label->fontSize + posOffsetX + label->pos.x); //x
+            glyphVertices.push_back(-g1.pos.y * atlasInfo.fontSize * label->fontSize + posOffsetY + label->pos.y); //y
+            glyphVertices.push_back(label->zDepth);//z
             glyphVertices.push_back(g1.uv.x / atlasInfo.size.x); // UVx
             glyphVertices.push_back(g1.uv.y / atlasInfo.size.y); //UVy
 
-            glyphVertices.push_back((g1.pos.x + g1.size.x + offsetX)* atlasInfo.fontSize* fontSize + posOffsetX + pos.x); //x
-            glyphVertices.push_back(-g1.pos.y * atlasInfo.fontSize * fontSize + posOffsetY + pos.y); //y
-            glyphVertices.push_back(zDepth);//z
+            glyphVertices.push_back((g1.pos.x + g1.size.x + offsetX)* atlasInfo.fontSize* label->fontSize + posOffsetX + label->pos.x); //x
+            glyphVertices.push_back(-g1.pos.y * atlasInfo.fontSize * label->fontSize + posOffsetY + label->pos.y); //y
+            glyphVertices.push_back(label->zDepth);//z
             glyphVertices.push_back(g1.uv.z / atlasInfo.size.x); //UVx
             glyphVertices.push_back(g1.uv.y / atlasInfo.size.y); //UVy
 
@@ -228,7 +217,7 @@ TextLabel* TextRenderer::addText(const std::string& text, float fontSize, glm::v
     glBindBuffer(GL_ARRAY_BUFFER, vbo);
     glBufferData(GL_ARRAY_BUFFER, sizeof(float)* glyphVertices.size(), glyphVertices.data(), GL_DYNAMIC_DRAW);
 
-    return label;
+    label->added = true;
 }
 
 /* The render function sets up the appropriate render states
@@ -238,6 +227,10 @@ TextLabel* TextRenderer::addText(const std::string& text, float fontSize, glm::v
 void TextRenderer::render() {
 
     for (int i = 0; i < labels.size(); i++) {
+
+        if (labels.at(i)->added == false)
+            addTextToBuffer(labels.at(i));
+
         if (labels.at(i)->update)
             updateLabel(labels.at(i));
     }
@@ -427,6 +420,26 @@ void TextRenderer::updateLabel(TextLabel* label) {
     }
 
     label->update = false;
+}
+
+TextLabel* TextRenderer::addText(const std::string& text, float fontSize, glm::vec2 pos, Pivot pivot, float zDepth, TextLabel* _label) {
+
+    TextLabel* label;
+
+    if (_label == NULL) {
+        label = new TextLabel(text, fontSize, pos, pivot, zDepth);
+        label->index = labels.size();
+        labels.push_back(label);
+    }
+    else {
+        label = _label;
+        label->index = labels.size();
+        labels.push_back(label);
+    }
+
+    label->added = false;
+
+    return label;
 }
 
 void TextRenderer::deinit() {
