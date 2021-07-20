@@ -15,15 +15,16 @@ namespace WinFormsApp1
     {
         ThreadStart guiThreadRef;
         Thread guiThread;
-        public static void initializeGUI()
+        GuiBase guiBase;
+        public void initializeGUI()
         {
-            UnsafeNativeMethods.initGui();
+            guiBase.StartGui();
             return;
         }
         public Form1()
         {
             InitializeComponent();
-
+            guiBase = new GuiBase();
             guiThreadRef = new ThreadStart(initializeGUI);
         }
 
@@ -35,13 +36,16 @@ namespace WinFormsApp1
 
         private void button2_Click(object sender, EventArgs e)
         {
-            UnsafeNativeMethods.deinitGui();
-
+            guiBase.StopGui();
         }
 
         private void button3_Click(object sender, EventArgs e)
         {
-            UnsafeNativeMethods.addExternalWindow();
+            guiBase.AddWindow();
+
+            //Call imported function like any other function
+            AddClass.add(2, 3);
+            //new BaseWindow("Hello", "add.png");
         }
     }
 }

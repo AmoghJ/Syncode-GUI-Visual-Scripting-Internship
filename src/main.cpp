@@ -33,7 +33,6 @@
 
 #include "gtc/random.hpp"
 
-#define SAMPLELIBRARY_DLL_EXPORTS
 #include "dllExport.h"
 
 /*The current example demonstrates how various functions can be used to create a gui interface.
@@ -71,25 +70,61 @@
 
 //TODO: create shader class to efficiently handle uniforms
 
-
-static void key_callback(GLFWwindow* window, int key, int scancode, int action, int mods) {
-
+//Export add function from dll
+DLL_C_FUNCTION
+int add(int a, int b) {
+	return a + b;
 }
 
 class GuiBase {
 public:
 	GuiBase();
 
+	bool stopped = true;
+
 	int maxWindow = 0;
 	GLFWwindow* window;
 	std::vector<BaseWindow*> windows;
 
 	int startGui();
-
 	void stopGui();
-
 	void addWindow();
 };
+
+DLL_C_FUNCTION
+GuiBase* createClass() {
+	return new GuiBase();
+}
+
+DLL_C_FUNCTION
+void destroyClass(GuiBase* ptr) {
+
+	if (ptr != nullptr) {
+
+		if (!ptr->stopped) {
+			ptr->stopGui();
+		}
+
+		delete ptr;
+	}
+}
+
+DLL_C_FUNCTION
+void startGui(GuiBase* ptr) {
+	ptr->startGui();
+	ptr->stopped = false;
+}
+
+DLL_C_FUNCTION
+void stopGui(GuiBase* ptr) {
+	ptr->stopGui();
+	ptr->stopped = true;
+}
+
+DLL_C_FUNCTION
+void addWindow(GuiBase* ptr) {
+	ptr->addWindow();
+}
 
 GuiBase::GuiBase() {
 
@@ -98,8 +133,6 @@ GuiBase::GuiBase() {
 
 void GuiBase::addWindow() {
 
-	glfwMakeContextCurrent(window);
-	RectangleRenderer* rectRenderer = RectangleRenderer::GetInstance();
 	maxWindow++;
 	BaseWindow* windowComp = new BaseWindow("Window " + std::to_string(maxWindow+1), "add.png", glm::vec2(120.0f, 70.0f), glm::vec2(glm::linearRand(-640.0f, 640.0f), glm::linearRand(-320.0f, 320.0f)), glm::vec3(glm::linearRand(0.0f, 1.0f), glm::linearRand(0.0f, 1.0f), glm::linearRand(0.0f, 1.0f)), 0.001f * (float)(maxWindow+1));
 	windows.push_back(windowComp);
@@ -267,26 +300,3 @@ int GuiBase::startGui()
 	return 0;
 }
 
-
-
-GuiBase* guiBase;
-
-void initGui() {
-	guiBase = new GuiBase();
-	guiBase->startGui();
-
-	delete guiBase;
-	guiBase = nullptr;
-}
-
-void addExternalWindow() {
-
-	if (guiBase != nullptr)
-		guiBase->addWindow();
-}
-
-void deinitGui() {
-
-	if (guiBase != nullptr)
-		guiBase->stopGui();
-}

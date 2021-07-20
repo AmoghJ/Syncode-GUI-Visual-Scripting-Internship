@@ -55,3 +55,22 @@ Slider* BaseWindow::addSlider(const std::string& title, float currentValue, floa
 BaseWindow::~BaseWindow() {
 	
 }
+
+DLL_C_FUNCTION
+BaseWindow* createWindow(std::string title) {
+	//System::String^ result;
+	return new BaseWindow("Hello", "add.png");
+}
+
+DLL_C_FUNCTION
+void destroyWindow(BaseWindow* ptr) {
+
+	if (ptr != nullptr) {
+		delete ptr;
+	}
+}
+
+DLL_C_FUNCTION
+void addSlider(BaseWindow* ptr) {
+
+}

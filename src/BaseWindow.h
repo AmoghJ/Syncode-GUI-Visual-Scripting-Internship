@@ -12,6 +12,9 @@
 #include "Icon.h"
 #include "IconRenderer.h"
 
+
+#include "dllExport.h"
+
 /*The base window class is used to create a base for rendering a component
 * It automatically calculates the correct dimensions and layering for the sub graphic
 * elements. You can add sliders, change the label and set the position
@@ -42,3 +45,6 @@ public:
 
 	Slider* addSlider(const std::string& title, float currentValue = 0.0f, float startValue = 0.0f, float endValue = 1.0f);
 };
+
+
+
