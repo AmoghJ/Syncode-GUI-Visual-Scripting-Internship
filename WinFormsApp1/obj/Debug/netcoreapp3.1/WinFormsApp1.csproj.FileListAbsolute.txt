@@ -1,10 +1,6 @@
-D:\Work\ARPM Internship\ImGUI\GuiBase\WinFormsApp1\bin\Debug\netcoreapp3.1\WinFormsApp1.exe
 D:\Work\ARPM Internship\ImGUI\GuiBase\WinFormsApp1\bin\Debug\netcoreapp3.1\WinFormsApp1.deps.json
-D:\Work\ARPM Internship\ImGUI\GuiBase\WinFormsApp1\bin\Debug\netcoreapp3.1\WinFormsApp1.runtimeconfig.json
-D:\Work\ARPM Internship\ImGUI\GuiBase\WinFormsApp1\bin\Debug\netcoreapp3.1\WinFormsApp1.runtimeconfig.dev.json
 D:\Work\ARPM Internship\ImGUI\GuiBase\WinFormsApp1\bin\Debug\netcoreapp3.1\WinFormsApp1.dll
 D:\Work\ARPM Internship\ImGUI\GuiBase\WinFormsApp1\bin\Debug\netcoreapp3.1\WinFormsApp1.pdb
-D:\Work\ARPM Internship\ImGUI\GuiBase\WinFormsApp1\obj\Debug\netcoreapp3.1\WinFormsApp1.csproj.AssemblyReference.cache
 D:\Work\ARPM Internship\ImGUI\GuiBase\WinFormsApp1\obj\Debug\netcoreapp3.1\WinFormsApp1.Form1.resources
 D:\Work\ARPM Internship\ImGUI\GuiBase\WinFormsApp1\obj\Debug\netcoreapp3.1\WinFormsApp1.csproj.GenerateResource.cache
 D:\Work\ARPM Internship\ImGUI\GuiBase\WinFormsApp1\obj\Debug\netcoreapp3.1\WinFormsApp1.AssemblyInfoInputs.cache
@@ -12,5 +8,5 @@ D:\Work\ARPM Internship\ImGUI\GuiBase\WinFormsApp1\obj\Debug\netcoreapp3.1\WinFo
 D:\Work\ARPM Internship\ImGUI\GuiBase\WinFormsApp1\obj\Debug\netcoreapp3.1\WinFormsApp1.csproj.CoreCompileInputs.cache
 D:\Work\ARPM Internship\ImGUI\GuiBase\WinFormsApp1\obj\Debug\netcoreapp3.1\WinFormsApp1.dll
 D:\Work\ARPM Internship\ImGUI\GuiBase\WinFormsApp1\obj\Debug\netcoreapp3.1\WinFormsApp1.pdb
-D:\Work\ARPM Internship\ImGUI\GuiBase\WinFormsApp1\obj\Debug\netcoreapp3.1\WinFormsApp1.genruntimeconfig.cache
 D:\Work\ARPM Internship\ImGUI\GuiBase\WinFormsApp1\obj\Debug\netcoreapp3.1\WinFormsApp1.Properties.Resources.resources
+D:\Work\ARPM Internship\ImGUI\GuiBase\WinFormsApp1\obj\Debug\netcoreapp3.1\WinFormsApp1.UserControl1.resources

@@ -5,13 +5,15 @@
 #include "glm.hpp"
 #include "Enum.h"
 #include <string>
+#include <map>
+#include <vector>
 #include "Error.h"
 #include "Camera.h"
 
 #include "Shaders.h"
 #include "stb_image.h"
 
-#include "JsonParserAtlas.h"
+
 
 /* The IconRenderer class is a singleton class. So only one instance
 * of the class should be present at all times. To get the instance, simply
@@ -29,6 +31,10 @@
 * 
 * I used it in standalone mode, but it is possible to integrate it within one program.
 */
+
+namespace quicktype {
+	class FrameValue;
+};
 
 class Icon;
 

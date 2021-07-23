@@ -13,8 +13,6 @@
 
 #include "stb_image.h"
 
-#include "nlohmann/json.hpp"
-#include "JsonParserAtlas.h"
 
 #include <optional>
 #include <stdexcept>

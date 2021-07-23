@@ -2,6 +2,7 @@
 
 #include "IconRenderer.h"
 #include "Icon.h"
+#include "JsonParserAtlas.h"
 
 #include <stdio.h>
 

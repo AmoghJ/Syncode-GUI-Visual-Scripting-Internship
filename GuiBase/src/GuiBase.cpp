@@ -123,6 +123,7 @@ GuiBase::GuiBase(int _frameWidth, int _frameHeight) {
 void GuiBase::addWindow() {
 
 	maxWindow++;
+	//TODO: Fix Memory leaks for BaseWindow
 	BaseWindow* windowComp = new BaseWindow("Window " + std::to_string(maxWindow + 1), "add.png", glm::vec2(120.0f, 70.0f), glm::vec2(-150.0f,0), glm::vec3(glm::linearRand(0.0f, 1.0f), glm::linearRand(0.0f, 1.0f), glm::linearRand(0.0f, 1.0f)), 0.001f * (float)(maxWindow + 1));
 	windows.push_back(windowComp);
 
@@ -143,7 +144,6 @@ void GuiBase::stopGui() {
 	maxWindow = 0;
 
 	//Cleanup
-
 	GUIRenderer::GetInstance()->deinit();
 }
 
@@ -157,70 +157,13 @@ void GuiBase::render() {
 
 int GuiBase::startGui()
 {
-
-	// Setup window
-	/*glfwSetErrorCallback(glfw_error_callback);
-	if (!glfwInit())
-		return 1;
-
-	//Setup window with OpenGL 3.3 Version using Core Profile
-
-	//const char* glsl_version = "#version 130";
-	glfwWindowHint(GLFW_CONTEXT_VERSION_MAJOR, 4);
-	glfwWindowHint(GLFW_CONTEXT_VERSION_MINOR, 3);
-	glfwWindowHint(GLFW_OPENGL_PROFILE, GLFW_OPENGL_CORE_PROFILE);
-
-	//Setup frame width + height
-	int frameWidth = 1280;
-	int frameHeight = 720;
-
-	// Create window with graphics context
-	window = glfwCreateWindow(frameWidth, frameHeight, "Syncode GUI", NULL, NULL);
-	if (window == NULL)
-		return 1;
-	glfwMakeContextCurrent(window);
-	glfwSwapInterval(1); // Enable vsync - limits to screen refresh rate
-
-	//Check for any errors so far
-	bool err = glewInit() != GLEW_OK;
-
-	if (err)
-	{
-		fprintf(stderr, "Failed to initialize OpenGL loader!\n");
-		return 1;
-	}*/
-
-
 	GUIRenderer::GetInstance()->init(frameWidth, frameHeight);
 
 	//GUIRenderer::GetInstance()->setScreenSize(frameWidth, frameHeight);
 	Camera::GetInstance()->setPosition(glm::vec3(-frameWidth, -frameHeight, 0.0f));
 	Camera::GetInstance()->setZoom(glm::vec3(3.0f));
 
-
-	//glfwSetWindowSizeCallback(window, GUIRenderer::GetInstance()->setScreenSize);
-	//glfwSetKeyCallback(window, Camera::GetInstance()->key_callback);
-
-	//RectangleRenderer* rectRenderer = RectangleRenderer::GetInstance();
-	//Create random number of windows with random parameters and store them in a vector
-
-
-	/*for (int i = 0; i < maxWindow; i++) {
-		//TODO: Fix Memory leaks for BaseWindow
-		BaseWindow* window = new BaseWindow("Window " + std::to_string(i), "add.png", glm::vec2(120.0f, 70.0f), glm::vec2(glm::linearRand(-640.0f, 640.0f), glm::linearRand(-320.0f,320.0f)), glm::vec3(glm::linearRand(0.0f, 1.0f), glm::linearRand(0.0f, 1.0f), glm::linearRand(0.0f, 1.0f)), 0.001f * (float)i);
-		windows.push_back(window);
-
-		int numSlider = glm::linearRand(1, 7);
-
-		for (int j = 0; j < numSlider; j++) {
-			Slider* slider = window->addSlider("Slider " + std::to_string(j), glm::linearRand(0.0f, 115.0f), 0.0f, 115.0f);
-		}
-	}*/
-
 	int numWindow = 0;
-	//TextRenderer::GetInstance()->enableBoundingBox();
-	// 
-	// Main loop
 
 	IconRenderer::GetInstance()->addIcon("triangle.png");
 	IconRenderer::GetInstance()->addIcon("add.png", glm::vec2(15.0f, 0.0f));

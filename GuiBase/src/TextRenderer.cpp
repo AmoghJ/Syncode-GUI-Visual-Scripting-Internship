@@ -3,6 +3,9 @@
 #include "TextRenderer.h"
 #include "TextLabel.h"
 
+#include "nlohmann/json.hpp"
+#include "JsonParserAtlas.h"
+
 #include <stdio.h>
 
 TextRenderer* TextRenderer::textRenderer_ = nullptr;
