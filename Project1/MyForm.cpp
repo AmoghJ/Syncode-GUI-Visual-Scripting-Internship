@@ -1,19 +1,12 @@
 #include "MyForm.h"
 
-#include <windows.h>
-#include <stdlib.h>
-#include <string.h>
-#include <tchar.h>
-
-#include <string>
-#include "GL/glew.h"
-#include "GL/wglew.h"
-#include "GL/wglext.h"
+#include "MyForm.h"
 
 #include "GuiBase.h"
 
 using namespace System;
 using namespace System::Windows::Forms;
+using namespace CLR;
 
 [STAThreadAttribute]
 
@@ -49,14 +42,36 @@ std::string name = "Syncode GUI";
 
 bool quit = false;
 
-int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE prev_instance_handle, PSTR cmd_line, int cmd_show) {
+ManagedContext::ManagedContext() {
+	//mc = new GuiContext();
+}
+
+ManagedContext::~ManagedContext() {
+	//delete mc;
+}
+
+/*int ManagedContext::createContext(IntPtr hInstance, IntPtr windowHandle) {
+	mc->createContext(reinterpret_cast<HINSTANCE*>(hInstance.ToPointer()), reinterpret_cast<HWND*>(windowHandle.ToPointer()));
+
+	return 0;
+}*/
+
+void ManagedContext::doSomething() {
+
+}
+
+GuiContext::GuiContext() {
+
+}
+
+int GuiContext::createContext(HINSTANCE* hInstance, HWND* windowHandle) {
 
 	WNDCLASSEX wcex;
 	ZeroMemory(&wcex, sizeof(wcex));
 	wcex.cbSize = sizeof(wcex);
 	wcex.style = CS_HREDRAW | CS_VREDRAW | CS_OWNDC;
 	wcex.lpfnWndProc = window_procedure;
-	wcex.hInstance = hInstance;
+	wcex.hInstance = *hInstance;
 	wcex.hCursor = LoadCursor(NULL, IDC_ARROW);
 	wcex.lpszClassName = L"Core";
 
@@ -75,7 +90,7 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE prev_instance_handle, PSTR cmd
 		0, 0,						// position x, y
 		1, 1,						// width, height
 		NULL, NULL,					// parent window, menu
-		hInstance, NULL);			// instance, param
+		*hInstance, NULL);			// instance, param
 
 	HDC fakeDC = GetDC(fakeWND);	// Device Context
 
@@ -131,7 +146,7 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE prev_instance_handle, PSTR cmd
 		0, 0,		// posx, posy. If x is set to CW_USEDEFAULT y is ignored
 		800, 600,	// width, height
 		NULL, NULL,						// parent window, menu
-		hInstance, NULL);				// instance, param
+		*hInstance, NULL);				// instance, param
 
 	HDC DC = GetDC(WND);
 

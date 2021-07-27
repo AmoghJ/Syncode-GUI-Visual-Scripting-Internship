@@ -6,6 +6,7 @@
       "version": "3.1.0"
     },
     "additionalProbingPaths": [
+      "C:\\Users\\Amogh\\.dotnet\\store\\|arch|\\|tfm|",
       "C:\\Users\\Amogh\\.nuget\\packages",
       "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
     ],

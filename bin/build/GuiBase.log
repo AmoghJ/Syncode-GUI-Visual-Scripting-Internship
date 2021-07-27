@@ -2,45 +2,11 @@
 C:\Program Files (x86)\Microsoft Visual Studio\2019\Community\MSBuild\Microsoft\VC\v160\Microsoft.CppBuild.targets(513,5): warning MSB8028: The intermediate directory (D:\Work\ARPM Internship\ImGUI\GuiBase\bin\build\) contains files shared from another project (DesktopApp.vcxproj).  This can lead to incorrect clean and rebuild behavior.
   BaseWindow.cpp
   The contents of <optional> are available only with C++17 or later.
-  GUIRenderer.cpp
-  The contents of <optional> are available only with C++17 or later.
-  Icon.cpp
-  IconRenderer.cpp
-  The contents of <optional> are available only with C++17 or later.
-D:\Work\ARPM Internship\ImGUI\GuiBase\GuiBase\src\IconRenderer.cpp(42,51): warning C4244: '=': conversion from 'const int64_t' to 'T', possible loss of data
-          with
-          [
-              T=float
-          ]
-D:\Work\ARPM Internship\ImGUI\GuiBase\GuiBase\src\IconRenderer.cpp(43,51): warning C4244: '=': conversion from 'const int64_t' to 'T', possible loss of data
-          with
-          [
-              T=float
-          ]
-D:\Work\ARPM Internship\ImGUI\GuiBase\GuiBase\src\IconRenderer.cpp(126,56): warning C4267: 'argument': conversion from 'size_t' to 'GLsizei', possible loss of data
-D:\Work\ARPM Internship\ImGUI\GuiBase\GuiBase\src\IconRenderer.cpp(284,38): warning C4227: anachronism used: qualifiers on reference are ignored
-D:\Work\ARPM Internship\ImGUI\GuiBase\GuiBase\src\IconRenderer.cpp(289,46): warning C4244: '=': conversion from 'const int64_t' to 'T', possible loss of data
-          with
-          [
-              T=float
-          ]
-D:\Work\ARPM Internship\ImGUI\GuiBase\GuiBase\src\IconRenderer.cpp(290,46): warning C4244: '=': conversion from 'const int64_t' to 'T', possible loss of data
-          with
-          [
-              T=float
-          ]
-D:\Work\ARPM Internship\ImGUI\GuiBase\GuiBase\src\IconRenderer.cpp(291,47): warning C4244: '=': conversion from 'const int64_t' to 'T', possible loss of data
-          with
-          [
-              T=float
-          ]
-D:\Work\ARPM Internship\ImGUI\GuiBase\GuiBase\src\IconRenderer.cpp(292,47): warning C4244: '=': conversion from 'const int64_t' to 'T', possible loss of data
-          with
-          [
-              T=float
-          ]
-D:\Work\ARPM Internship\ImGUI\GuiBase\GuiBase\src\IconRenderer.cpp(299,31): warning C4267: '=': conversion from 'size_t' to 'int', possible loss of data
   GuiBase.cpp
+  The contents of <optional> are available only with C++17 or later.
+  Slider.cpp
+  The contents of <optional> are available only with C++17 or later.
+  TextLabel.cpp
   The contents of <optional> are available only with C++17 or later.
   TextRenderer.cpp
   The contents of <optional> are available only with C++17 or later.

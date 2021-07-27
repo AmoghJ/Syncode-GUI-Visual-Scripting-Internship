@@ -1,1 +1,5 @@
 D:\Work\ARPM Internship\ImGUI\GuiBase\Project1\x64\Debug\Project1.vcxproj.AssemblyReference.cache
+D:\Work\ARPM Internship\ImGUI\GuiBase\bin\Ijwhost.dll
+D:\Work\ARPM Internship\ImGUI\GuiBase\bin\CLR.deps.json
+D:\Work\ARPM Internship\ImGUI\GuiBase\bin\CLR.runtimeconfig.json
+D:\Work\ARPM Internship\ImGUI\GuiBase\Project1\x64\Debug\Project1.genruntimeconfig.cache

@@ -17,10 +17,14 @@
 * bounding box
 */
 
-class TextRenderer;
+namespace SynGUI {
+	class TextRenderer;
+}
+
+using namespace SynGUI;
 
 class TextLabel : public RenderElement {
-	friend class TextRenderer;
+	friend class SynGUI::TextRenderer;
 
 private:
 

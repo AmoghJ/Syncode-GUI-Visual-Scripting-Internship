@@ -4,11 +4,30 @@
     "D:\\Work\\ARPM Internship\\ImGUI\\GuiBase\\WinFormsApp1\\WinFormsApp1.csproj": {}
   },
   "projects": {
-    "D:\\Work\\ARPM Internship\\ImGUI\\GuiBase\\GuiBase.vcxproj": {
+    "D:\\Work\\ARPM Internship\\ImGUI\\GuiBase\\GuiBase\\GuiBase.vcxproj": {
       "restore": {
-        "projectUniqueName": "D:\\Work\\ARPM Internship\\ImGUI\\GuiBase\\GuiBase.vcxproj",
+        "projectUniqueName": "D:\\Work\\ARPM Internship\\ImGUI\\GuiBase\\GuiBase\\GuiBase.vcxproj",
         "projectName": "GuiBase",
-        "projectPath": "D:\\Work\\ARPM Internship\\ImGUI\\GuiBase\\GuiBase.vcxproj"
+        "projectPath": "D:\\Work\\ARPM Internship\\ImGUI\\GuiBase\\GuiBase\\GuiBase.vcxproj"
+      },
+      "frameworks": {
+        "native": {}
+      }
+    },
+    "D:\\Work\\ARPM Internship\\ImGUI\\GuiBase\\GUICLR\\GUICLR.vcxproj": {
+      "restore": {
+        "projectUniqueName": "D:\\Work\\ARPM Internship\\ImGUI\\GuiBase\\GUICLR\\GUICLR.vcxproj",
+        "projectName": "GUICLR",
+        "projectPath": "D:\\Work\\ARPM Internship\\ImGUI\\GuiBase\\GUICLR\\GUICLR.vcxproj",
+        "frameworks": {
+          "native": {
+            "projectReferences": {
+              "D:\\Work\\ARPM Internship\\ImGUI\\GuiBase\\GuiBase\\GuiBase.vcxproj": {
+                "projectPath": "D:\\Work\\ARPM Internship\\ImGUI\\GuiBase\\GuiBase\\GuiBase.vcxproj"
+              }
+            }
+          }
+        }
       },
       "frameworks": {
         "native": {}
@@ -42,8 +61,8 @@
           "netcoreapp3.1": {
             "targetAlias": "netcoreapp3.1",
             "projectReferences": {
-              "D:\\Work\\ARPM Internship\\ImGUI\\GuiBase\\GuiBase.vcxproj": {
-                "projectPath": "D:\\Work\\ARPM Internship\\ImGUI\\GuiBase\\GuiBase.vcxproj"
+              "D:\\Work\\ARPM Internship\\ImGUI\\GuiBase\\GUICLR\\GUICLR.vcxproj": {
+                "projectPath": "D:\\Work\\ARPM Internship\\ImGUI\\GuiBase\\GUICLR\\GUICLR.vcxproj"
               }
             }
           }

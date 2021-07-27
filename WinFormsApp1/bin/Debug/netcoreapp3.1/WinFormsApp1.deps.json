@@ -8,16 +8,29 @@
     ".NETCoreApp,Version=v3.1": {
       "WinFormsApp1/1.0.0": {
         "dependencies": {
-          "GuiBase": "1.0.0"
+          "GUICLR": "1.0.0"
         },
         "runtime": {
           "WinFormsApp1.dll": {}
+        }
+      },
+      "GUICLR/1.0.0": {
+        "dependencies": {
+          "GuiBase": "1.0.0"
+        },
+        "runtime": {
+          "GUICLR.dll": {}
         }
       }
     }
   },
   "libraries": {
     "WinFormsApp1/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "GUICLR/1.0.0": {
       "type": "project",
       "serviceable": false,
       "sha512": ""

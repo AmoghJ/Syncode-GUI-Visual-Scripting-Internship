@@ -36,76 +36,79 @@
 
 class TextLabel;
 
-class TextRenderer {
+namespace SynGUI {
 
-private:
-	//TODO: figure out how to sequentially put vertices
-	std::vector<float> glyphVertices;
+	class TextRenderer {
 
-	void addTextToBuffer(TextLabel* label);
+	private:
+		//TODO: figure out how to sequentially put vertices
+		std::vector<float> glyphVertices;
 
-protected:
+		void addTextToBuffer(TextLabel* label);
 
-	static TextRenderer* textRenderer_;
+	protected:
 
-	TextRenderer();
+		static TextRenderer* textRenderer_;
 
-public:
+		TextRenderer();
 
-	TextRenderer(TextRenderer& other) = delete;
-	/**
-	 * Singletons should not be assignable.
-	 */
-	void operator=(const TextRenderer&) = delete;
-	/**
-	 * This is the static method that controls the access to the singleton
-	 * instance. On the first run, it creates a singleton object and places it
-	 * into the static field. On subsequent runs, it returns the client existing
-	 * object stored in the static field.
-	 */
+	public:
 
-	static TextRenderer* GetInstance();
+		TextRenderer(TextRenderer& other) = delete;
+		/**
+		 * Singletons should not be assignable.
+		 */
+		void operator=(const TextRenderer&) = delete;
+		/**
+		 * This is the static method that controls the access to the singleton
+		 * instance. On the first run, it creates a singleton object and places it
+		 * into the static field. On subsequent runs, it returns the client existing
+		 * object stored in the static field.
+		 */
 
-
-	unsigned char* atlasBuffer;
-	unsigned char* bitmap;
-
-    unsigned int textShader;
-	unsigned int debugShader;
-
-	int atlasWidth;
-	int atlasHeight;
-	int bpp;
-
-	unsigned int atlasTextureBuffer;
-	unsigned int vao;
-	unsigned int vbo;
-
-	bool glyphDebug = false;
-
-	bool bbDebug = false;
-	unsigned int bbVAO;
-	unsigned int bbVBO;
-	std::vector<glm::vec4> bbVertices;
+		static TextRenderer* GetInstance();
 
 
-	AtlasInfo atlasInfo;
+		unsigned char* atlasBuffer;
+		unsigned char* bitmap;
 
-	//std::vector<GlyphInfo> glyphs;
-	std::map<unsigned short, GlyphInfo> glyphs;
-	std::vector<TextLabel*> labels;
+		unsigned int textShader;
+		unsigned int debugShader;
 
-	void init();
-	void deinit();
-    void render();
+		int atlasWidth;
+		int atlasHeight;
+		int bpp;
 
-	TextLabel* addText(const std::string& text, float fontSize = 1.0f, glm::vec2 pos = glm::vec2(0.0f, 0.0f), Pivot _pivot = Pivot::BOTTOM_LEFT, float zDepth = 0.0f, TextLabel* label = NULL);
+		unsigned int atlasTextureBuffer;
+		unsigned int vao;
+		unsigned int vbo;
 
-	void enableGlyphBox();
-	void enableBoundingBox();
+		bool glyphDebug = false;
 
-	GlyphInfo getGlyphInfo(char c);
-	AtlasInfo getAtlasInfo();
+		bool bbDebug = false;
+		unsigned int bbVAO;
+		unsigned int bbVBO;
+		std::vector<glm::vec4> bbVertices;
 
-	void updateLabel(TextLabel* label);
-};
+
+		AtlasInfo atlasInfo;
+
+		//std::vector<GlyphInfo> glyphs;
+		std::map<unsigned short, GlyphInfo> glyphs;
+		std::vector<TextLabel*> labels;
+
+		void init();
+		void deinit();
+		void render();
+
+		TextLabel* addText(const std::string& text, float fontSize = 1.0f, glm::vec2 pos = glm::vec2(0.0f, 0.0f), Pivot _pivot = Pivot::BOTTOM_LEFT, float zDepth = 0.0f, TextLabel* label = NULL);
+
+		void enableGlyphBox();
+		void enableBoundingBox();
+
+		GlyphInfo getGlyphInfo(char c);
+		AtlasInfo getAtlasInfo();
+
+		void updateLabel(TextLabel* label);
+	};
+}
