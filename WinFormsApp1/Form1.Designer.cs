@@ -34,19 +34,21 @@ namespace WinFormsApp1
             // 
             // userControl11
             // 
-            this.userControl11.Location = new System.Drawing.Point(34, 35);
+            this.userControl11.Location = new System.Drawing.Point(70, 12);
+            this.userControl11.Margin = new System.Windows.Forms.Padding(0);
             this.userControl11.Name = "userControl11";
-            this.userControl11.Size = new System.Drawing.Size(726, 372);
+            this.userControl11.Size = new System.Drawing.Size(800, 600);
             this.userControl11.TabIndex = 0;
             // 
             // Form1
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 15F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(800, 450);
+            this.ClientSize = new System.Drawing.Size(952, 631);
             this.Controls.Add(this.userControl11);
             this.Name = "Form1";
             this.Text = "Form1";
+            this.Load += new System.EventHandler(this.Form1_Load);
             this.ResumeLayout(false);
 
         }

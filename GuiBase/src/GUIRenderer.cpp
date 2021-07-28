@@ -42,6 +42,8 @@ void GUIRenderer::init(int width, int height) {
 	GLCall(glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR));
 	GLCall(glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR));
 
+	framePixelsData = (GLubyte*)malloc(4 * width * height);
+
 	GLCall(glGenRenderbuffers(1, &renderBufferObject));
 	GLCall(glBindRenderbuffer(GL_RENDERBUFFER, GUIRenderer::GetInstance()->renderBufferObject));
 	GLCall(glRenderbufferStorage(GL_RENDERBUFFER, GL_DEPTH24_STENCIL8, width * 2, height * 2));
@@ -96,7 +98,7 @@ void GUIRenderer::init(int width, int height) {
 */
 void GUIRenderer::render() {
 
-	GLCall(glBindFramebuffer(GL_DRAW_FRAMEBUFFER, frameBufferObject));
+	GLCall(glBindFramebuffer(GL_FRAMEBUFFER, frameBufferObject));
 	GLCall(glEnable(GL_DEPTH_TEST));
 	GLCall(glDepthFunc(GL_LESS));
 	GLCall(glViewport(0, 0, frameWidth * 2, frameHeight * 2));
@@ -107,9 +109,8 @@ void GUIRenderer::render() {
 	TextRenderer::GetInstance()->render();
 	BezierRenderer::GetInstance()->render();
 	IconRenderer::GetInstance()->render();
-	
 
-	GLCall(glBindFramebuffer(GL_DRAW_FRAMEBUFFER, 0));
+	GLCall(glBindFramebuffer(GL_FRAMEBUFFER, 0));
 	GLCall(glDisable(GL_DEPTH_TEST));
 	GLCall(glViewport(0, 0, frameWidth, frameHeight));
 	GLCall(glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT));
@@ -121,6 +122,11 @@ void GUIRenderer::render() {
 	GLCall(glActiveTexture(GL_TEXTURE0));
 	GLCall(glBindTexture(GL_TEXTURE_2D, screenTexture));
 	GLCall(glDrawArrays(GL_TRIANGLES, 0, 6));
+	glReadPixels(0, 0, frameWidth, frameHeight, GL_BGRA, GL_UNSIGNED_BYTE, framePixelsData);
+}
+
+GLubyte* GUIRenderer::getPixelData() {
+	return framePixelsData;
 }
 
 //Update function, called each frame
@@ -181,6 +187,8 @@ void GUIRenderer::deinit() {
 	//delete TextRenderer::GetInstance();
 	//delete BezierRenderer::GetInstance();
 	//delete IconRenderer::GetInstance();
+
+	free(framePixelsData);
 
 	guiRenderer_ = nullptr;
 	delete this;

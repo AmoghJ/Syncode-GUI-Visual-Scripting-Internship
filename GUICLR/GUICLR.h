@@ -11,19 +11,29 @@
 #include "GL/wglew.h"
 #include "GL/wglext.h"
 
+#include "GuiBase.h"
+
 using namespace System;
 using namespace System::Windows::Forms;
+using namespace System::Runtime::InteropServices;
 
 class GuiContext {
 private:
 	std::thread glThread;
 	HDC DC;
 	HGLRC RC;
-	bool loopFlag;
+	HWND windowHandle;
+	SynGUI::GuiBase* gui;
 public:
 	GuiContext();
-	int createContext(HWND windowHandle);
-	void runThread();
+	~GuiContext();
+	void createContextThread(int windowWidth, int windowHeight);
+	int createContext();
+	unsigned char* getPixelData();
+	void resize(int newWidth, int newHeight);
+
+	int windowWidth;
+	int windowHeight;
 };
 
 
@@ -36,14 +46,12 @@ namespace GUICLR {
 		ManagedContext();
 		~ManagedContext();
 
-		void createContext(IntPtr hInstance, IntPtr hwnd);
-
+		void createContext(int windowWidth, int windowHeight);
+		void resize(int newWidth, int newHeight);
+		void getPixelData(array<unsigned char>^% pixelData);
 		// TODO: Add your methods for this class here.
 	};
 }
-
-
-#include "GuiBase.h"
 
 [STAThreadAttribute]
 
@@ -65,16 +73,64 @@ GUICLR::ManagedContext::~ManagedContext() {
 	delete mc;
 }
 
-void  GUICLR::ManagedContext::createContext(IntPtr hInstance, IntPtr windowHandle) {
-  mc->createContext(reinterpret_cast<HWND>(windowHandle.ToPointer()));
+void GUICLR::ManagedContext::getPixelData(array<unsigned char>^% pixelData) {
+	unsigned char* data = mc->getPixelData();
+	
+	if (data != NULL) {
+		Marshal::Copy(IntPtr(data), pixelData, 0, 4*mc->windowWidth*mc->windowHeight);
+	}
+}
+
+void  GUICLR::ManagedContext::createContext(int _windowWidth, int _windowHeight) {
+  mc->createContextThread(_windowWidth, _windowHeight);
+}
+
+void GUICLR::ManagedContext::resize(int newWidth, int newHeight) {
+	mc->resize(newWidth, newHeight);
 }
 
 
 GuiContext::GuiContext() {
+	
+}
+
+GuiContext::~GuiContext() {
 
 }
 
-int GuiContext::createContext(HWND windowHandle) {
+unsigned char* GuiContext::getPixelData() {
+	return gui->getPixelData();
+}
+
+void GuiContext::createContextThread(int _windowWidth, int _windowHeight) {
+	windowWidth = _windowWidth;
+	windowHeight = _windowHeight;
+
+	glThread = std::thread(&GuiContext::createContext, this);
+	glThread.detach();
+}
+
+void GuiContext::resize(int newWidth, int newHeight) {
+
+	windowWidth = newWidth;
+	windowHeight = newHeight;
+
+	DWORD style = WS_CAPTION | WS_SYSMENU | WS_CLIPSIBLINGS | WS_CLIPCHILDREN;
+
+	RECT r = RECT();
+	r.top = 0;
+	r.bottom = newWidth;
+	r.left = 0;
+	r.right = newHeight;
+
+	AdjustWindowRect(&r, style, FALSE);
+
+	SetWindowPos(windowHandle, NULL, 0, 0, r.right - r.left, r.bottom - r.top, NULL);
+
+	gui->resize(newWidth, newHeight);
+}
+
+int GuiContext::createContext() {
 
 	HINSTANCE hInstance = GetModuleHandle(NULL);
 
@@ -151,16 +207,27 @@ int GuiContext::createContext(HWND windowHandle) {
 
 
 	// create a new window and context
+	DWORD style = WS_CAPTION | WS_SYSMENU | WS_CLIPSIBLINGS | WS_CLIPCHILDREN;
+
+	RECT r = RECT();
+	r.top = 0;
+	r.bottom = windowHeight;
+	r.left = 0;
+	r.right = windowWidth;
+
+	AdjustWindowRect(&r, style, FALSE);
 
 	HWND WND = CreateWindow(
 		windowClass, std::wstring(name.begin(), name.end()).c_str(),	// class name, window name
-		WS_CAPTION | WS_SYSMENU | WS_CLIPSIBLINGS | WS_CLIPCHILDREN,							// styles
-		0, 0,		// posx, posy. If x is set to CW_USEDEFAULT y is ignored
-		800, 600,	// width, height
+		style,							// styles
+		0, 0,							// posx, posy. If x is set to CW_USEDEFAULT y is ignored
+		r.right-r.left, r.bottom-r.top,	// width, height
 		NULL, NULL,						// parent window, menu
 		hInstance, NULL);				// instance, param*/
 
 	DC = GetDC(WND);
+
+	windowHandle = WND;
 
 	const int pixelAttribs[] = {
 		WGL_DRAW_TO_WINDOW_ARB, GL_TRUE,
@@ -168,12 +235,7 @@ int GuiContext::createContext(HWND windowHandle) {
 		WGL_DOUBLE_BUFFER_ARB, GL_TRUE,
 		WGL_PIXEL_TYPE_ARB, WGL_TYPE_RGBA_ARB,
 		WGL_ACCELERATION_ARB, WGL_FULL_ACCELERATION_ARB,
-		WGL_COLOR_BITS_ARB, 32,
-		WGL_ALPHA_BITS_ARB, 8,
-		WGL_DEPTH_BITS_ARB, 24,
-		WGL_STENCIL_BITS_ARB, 8,
-		WGL_SAMPLE_BUFFERS_ARB, GL_TRUE,
-		WGL_SAMPLES_ARB, 4,
+		WGL_COLOR_BITS_ARB, 24,
 		0
 	};
 
@@ -236,48 +298,33 @@ int GuiContext::createContext(HWND windowHandle) {
 	ShowWindow(WND, SW_SHOW);
 
 
-	loopFlag = true;
-	glThread = std::thread(&GuiContext::runThread, this);
-
 	MSG msg;
+
+	gui = new SynGUI::GuiBase(windowWidth, windowHeight);
 
 	while (true) {
 		if (PeekMessage(&msg, NULL, 0, 0, PM_REMOVE)) {
 			if (msg.message == WM_QUIT) {
-				loopFlag = false;
 				break;
 			}
 
+			std::this_thread::sleep_for(std::chrono::milliseconds(1));
+
 			TranslateMessage(&msg);
 			DispatchMessage(&msg);
+
+			gui->update();
+			gui->render();
+
+			SwapBuffers(DC);
 		}
 	}
 	
+	gui->stopGui();
+	delete gui;
 	/* ********** */
 
 	return 0;
-}
-
-void GuiContext::runThread() {
-	
-	if (!wglMakeCurrent(DC, RC)) {
-		OutputDebugString(L"wglMakeCurrent() failed.");
-	}
-
-	SynGUI::GuiBase* gui = new SynGUI::GuiBase(800, 600);
-
-	while (loopFlag) {
-
-		std::this_thread::sleep_for(std::chrono::milliseconds(1));
-
-		gui->update();
-		gui->render();
-
-		SwapBuffers(DC);
-	}
-
-	gui->stopGui();
-	delete gui;
 }
 
 // Procedure that processes window events

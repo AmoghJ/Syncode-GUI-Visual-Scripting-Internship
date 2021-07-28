@@ -60,5 +60,9 @@ namespace SynGUI {
 		void addWindow();
 		void update();
 		void render();
+
+		void resize(int newWidth, int newHeight);
+
+		unsigned char* getPixelData();
 	};
 }

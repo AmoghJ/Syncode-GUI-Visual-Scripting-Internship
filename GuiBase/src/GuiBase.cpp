@@ -155,6 +155,14 @@ void GuiBase::render() {
 	GUIRenderer::GetInstance()->render();
 }
 
+unsigned char* GuiBase::getPixelData() {
+	return GUIRenderer::GetInstance()->getPixelData();
+}
+
+void GuiBase::resize(int newWidth, int newHeight) {
+	GUIRenderer::GetInstance()->setScreenSize(newWidth, newHeight);
+}
+
 int GuiBase::startGui()
 {
 	GUIRenderer::GetInstance()->init(frameWidth, frameHeight);

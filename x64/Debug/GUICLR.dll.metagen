@@ -16,5 +16,7 @@ Class GUICLR.ManagedContext: AutoLayout, AnsiClass, Class, Public, BeforeFieldIn
   Interfaces:
     System.IDisposable
   Methods:
-    createContext(IntPtr, IntPtr): PrivateScope, Public, HideBySig
+    createContext(Int32, Int32): PrivateScope, Public, HideBySig
+    resize(Int32, Int32): PrivateScope, Public, HideBySig
+    getPixelData(Byte[]&): PrivateScope, Public, HideBySig
     Dispose(): PrivateScope, Public, Final, Virtual, HideBySig

@@ -39,6 +39,8 @@ protected:
 
 	unsigned int screenShader;
 
+	GLubyte *framePixelsData;
+
 public:
 
 	GUIRenderer(GUIRenderer& other) = delete;
@@ -62,6 +64,8 @@ public:
 	void deinit();
 	void render();
 	void update();
+
+	GLubyte* getPixelData();
 
 	//static void setScreenSize(GLFWwindow* window, int width, int height);
 	static void setScreenSize(int width, int height);

@@ -1,27 +1,5 @@
 ﻿C:\Program Files (x86)\Microsoft Visual Studio\2019\Community\MSBuild\Microsoft\VC\v160\Microsoft.CppBuild.targets(498,5): warning MSB8004: Intermediate Directory does not end with a trailing slash.  This build instance will add the slash as it is required to allow proper evaluation of the Intermediate Directory.
 C:\Program Files (x86)\Microsoft Visual Studio\2019\Community\MSBuild\Microsoft\VC\v160\Microsoft.CppBuild.targets(513,5): warning MSB8028: The intermediate directory (D:\Work\ARPM Internship\ImGUI\GuiBase\bin\build\) contains files shared from another project (DesktopApp.vcxproj).  This can lead to incorrect clean and rebuild behavior.
-  BaseWindow.cpp
-  The contents of <optional> are available only with C++17 or later.
   GuiBase.cpp
   The contents of <optional> are available only with C++17 or later.
-  Slider.cpp
-  The contents of <optional> are available only with C++17 or later.
-  TextLabel.cpp
-  The contents of <optional> are available only with C++17 or later.
-  TextRenderer.cpp
-  The contents of <optional> are available only with C++17 or later.
-D:\Work\ARPM Internship\ImGUI\GuiBase\GuiBase\src\TextRenderer.cpp(46,40): warning C4244: '=': conversion from 'const int64_t' to 'float', possible loss of data
-D:\Work\ARPM Internship\ImGUI\GuiBase\GuiBase\src\TextRenderer.cpp(63,42): warning C4244: '=': conversion from 'const double' to 'float', possible loss of data
-D:\Work\ARPM Internship\ImGUI\GuiBase\GuiBase\src\TextRenderer.cpp(66,42): warning C4244: '=': conversion from 'const int64_t' to 'unsigned short', possible loss of data
-D:\Work\ARPM Internship\ImGUI\GuiBase\GuiBase\src\TextRenderer.cpp(174,44): warning C4353: nonstandard extension used: constant 0 as function expression.  Use '__noop' function intrinsic instead
-D:\Work\ARPM Internship\ImGUI\GuiBase\GuiBase\src\TextRenderer.cpp(174,63): warning C4806: '!=': unsafe operation: no value of type 'bool' promoted to type 'int' can equal the given constant
-D:\Work\ARPM Internship\ImGUI\GuiBase\GuiBase\src\TextRenderer.cpp(257,57): warning C4267: 'argument': conversion from 'size_t' to 'GLsizei', possible loss of data
-D:\Work\ARPM Internship\ImGUI\GuiBase\GuiBase\src\TextRenderer.cpp(268,55): warning C4267: 'argument': conversion from 'size_t' to 'GLsizei', possible loss of data
-D:\Work\ARPM Internship\ImGUI\GuiBase\GuiBase\src\TextRenderer.cpp(312,53): warning C4267: '+=': conversion from 'size_t' to 'int', possible loss of data
-D:\Work\ARPM Internship\ImGUI\GuiBase\GuiBase\src\TextRenderer.cpp(318,67): warning C4267: 'initializing': conversion from 'size_t' to 'int', possible loss of data
-D:\Work\ARPM Internship\ImGUI\GuiBase\GuiBase\src\TextRenderer.cpp(376,48): warning C4353: nonstandard extension used: constant 0 as function expression.  Use '__noop' function intrinsic instead
-D:\Work\ARPM Internship\ImGUI\GuiBase\GuiBase\src\TextRenderer.cpp(376,67): warning C4806: '!=': unsafe operation: no value of type 'bool' promoted to type 'int' can equal the given constant
-D:\Work\ARPM Internship\ImGUI\GuiBase\GuiBase\src\TextRenderer.cpp(434,37): warning C4267: '=': conversion from 'size_t' to 'int', possible loss of data
-D:\Work\ARPM Internship\ImGUI\GuiBase\GuiBase\src\TextRenderer.cpp(439,37): warning C4267: '=': conversion from 'size_t' to 'int', possible loss of data
-  Generating Code...
   GuiBase.vcxproj -> D:\Work\ARPM Internship\ImGUI\GuiBase\bin\GuiBase.lib
