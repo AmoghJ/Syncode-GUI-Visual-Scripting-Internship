@@ -78,6 +78,8 @@ namespace WinFormsApp1
         {
 
             base.OnPaint(e);
+            context.onPaint();
+
 
             var area = new Rectangle(new Point(0, 0), new Size(windowWidth, windowHeight));
 

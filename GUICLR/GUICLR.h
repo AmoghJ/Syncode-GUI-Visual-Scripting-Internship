@@ -26,14 +26,17 @@ private:
 	SynGUI::GuiBase* gui;
 
 	bool initialized = false;
+	bool onPaintEvent = false;
 public:
 	GuiContext();
 	~GuiContext();
 	void createContextThread(int windowWidth, int windowHeight);
 	int createContext();
+
 	unsigned char* getPixelData();
 	void resize(int newWidth, int newHeight);
 	void onMouseMove(float x, float y);
+	void onPaint();
 
 	int windowWidth;
 	int windowHeight;
@@ -54,6 +57,7 @@ namespace GUICLR {
 		void getPixelData(array<unsigned char>^% pixelData);
 
 		void onMouseMove(float x, float y);
+		void onPaint();
 		// TODO: Add your methods for this class here.
 	};
 }
@@ -98,6 +102,9 @@ void GUICLR::ManagedContext::onMouseMove(float x, float y) {
 	mc->onMouseMove(x, y);
 }
 
+void GUICLR::ManagedContext::onPaint() {
+	mc->onPaint();
+}
 
 GuiContext::GuiContext() {
 	
@@ -145,6 +152,11 @@ void GuiContext::onMouseMove(float x, float y) {
 
 	if(initialized)
 		gui->onMouseMove(x, y);
+}
+
+void GuiContext::onPaint() {
+
+	onPaintEvent = true;
 }
 
 int GuiContext::createContext() {
@@ -333,12 +345,18 @@ int GuiContext::createContext() {
 
 		std::this_thread::sleep_for(std::chrono::milliseconds(10));
 
-		gui->update();
-		gui->render();
+		if (onPaintEvent) {
+			gui->update();
+			gui->render();
 
-		SwapBuffers(DC);
+			SwapBuffers(DC);
+
+			onPaintEvent = false;
+		}
 	}
 	
+	initialized = false;
+
 	gui->stopGui();
 	delete gui;
 	/* ********** */
