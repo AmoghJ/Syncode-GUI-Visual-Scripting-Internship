@@ -39,6 +39,8 @@ namespace SynGUI {
 		void translate(glm::vec2 translate);
 		void setValue(float value);
 
+		void calculateBoundingBox();
+
 		std::string label;
 	};
 }

@@ -22,7 +22,7 @@ protected:
 	bool update = false;
 	glm::vec2 pos;
 	Pivot pivot;
-	BoundingBox box;
+	
 	float zDepth;
 
 public:
@@ -33,6 +33,6 @@ public:
 	void setZDepth(float depth);
 
 	void setBox(glm::vec2 c1, glm::vec2 c2);
-
+	BoundingBox box;
 	//TODO: Add set Size
 };

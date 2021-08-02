@@ -124,10 +124,10 @@ void GuiBase::addWindow() {
 
 	maxWindow++;
 	//TODO: Fix Memory leaks for BaseWindow
-	BaseWindow* windowComp = new BaseWindow("Window " + std::to_string(maxWindow + 1), "add.png", glm::vec2(120.0f, 70.0f), glm::vec2(-150.0f,0), glm::vec3(glm::linearRand(0.0f, 1.0f), glm::linearRand(0.0f, 1.0f), glm::linearRand(0.0f, 1.0f)), 0.001f * (float)(maxWindow + 1));
+	BaseWindow* windowComp = new BaseWindow("Window " + std::to_string(maxWindow + 1), "add.png", glm::vec2(120.0f, 70.0f), glm::vec2(glm::linearRand(-150.0f,150.0f),glm::linearRand(-150.0f,150.0f)), glm::vec3(glm::linearRand(0.0f, 1.0f), glm::linearRand(0.0f, 1.0f), glm::linearRand(0.0f, 1.0f)), 0.001f * (float)(maxWindow + 1));
 	windows.push_back(windowComp);
 
-	eventManager->addListener((EventHandler*)windowComp);
+	//eventManager->addListener((EventHandler*)windowComp);
 
 	int numSlider = glm::linearRand(1, 7);
 
@@ -152,6 +152,25 @@ void GuiBase::stopGui() {
 }
 
 void GuiBase::update() {
+
+	if (eventManager->leftMouseDown && activeWindow == nullptr) {
+		for (BaseWindow* window : windows) {
+			BoundingBox b = ((Component*)window)->componentBoundingBox;
+
+			glm::vec2 mousePos = glm::vec2(eventManager->mouseXGlobal, eventManager->mouseYGlobal);
+
+			if (mousePos.x > b.x0 && mousePos.x < b.x1 && mousePos.y > b.y0 && mousePos.y < b.y1) {
+				eventManager->addListener(window);
+				activeWindow = window;
+				break;
+			}
+		}
+	}
+	else if (!eventManager->leftMouseDown && activeWindow != nullptr) {
+		eventManager->removeListener((BaseWindow*)activeWindow);
+		activeWindow = nullptr;
+	}
+
 	eventManager->pollEvents();
 	GUIRenderer::GetInstance()->update();
 }
@@ -191,6 +210,8 @@ int GuiBase::startGui()
 
 	eventManager = new EventManager();
 
+	addWindow();
+	addWindow();
 	addWindow();
 
 	/*while (!glfwWindowShouldClose(window))

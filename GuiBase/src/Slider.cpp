@@ -42,6 +42,10 @@ void Slider::setPosition(glm::vec2 _pos) {
 	valueLabel->setBox(glm::vec2(p1.x - 63.0f, 3.0f + _pos.y), glm::vec2(p1.x - 7.0f, 9.0f + _pos.y));
 }
 
+void Slider::calculateBoundingBox() {
+	//TODO: Add boundingbox calculation
+}
+
 void Slider::translate(glm::vec2 translate) {
 	baseRectangle->translate(translate);
 	inputNode->translate(translate);

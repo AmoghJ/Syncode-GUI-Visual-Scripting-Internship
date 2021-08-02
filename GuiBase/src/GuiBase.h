@@ -58,6 +58,7 @@ namespace SynGUI {
 		std::vector<BaseWindow*> windows;
 
 		EventManager* eventManager;
+		Component* activeWindow = nullptr;
 
 		int startGui();
 		void stopGui();

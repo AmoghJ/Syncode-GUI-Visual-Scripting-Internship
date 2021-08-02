@@ -25,7 +25,7 @@
 
 namespace SynGUI {
 
-	class BaseWindow : Component, EventHandler {
+	class BaseWindow : public Component, public EventHandler {
 	private:
 		Rectangle* backgroundRect;
 		Rectangle* topRect;
@@ -36,6 +36,8 @@ namespace SynGUI {
 
 		float layer;
 
+		void calculateBoundingBox();
+
 	public:
 
 		BaseWindow(const std::string& _title, const std::string& icon, glm::vec2 _size = glm::vec2(120.0f, 70.0f), glm::vec2 _pos = glm::vec2(0.0f), glm::vec3 color = glm::vec3(1.0f), float layer = 0.0f);
@@ -45,6 +47,7 @@ namespace SynGUI {
 		glm::vec3 color;
 
 		void setPosition(glm::vec2 _pos);
+		void translate(glm::vec2 _trans);
 
 		Slider* addSlider(const std::string& title, float currentValue = 0.0f, float startValue = 0.0f, float endValue = 1.0f);
 

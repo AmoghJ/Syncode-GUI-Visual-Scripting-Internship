@@ -2,6 +2,7 @@
 
 #include "glm.hpp"
 #include <vector>
+#include "Enum.h"
 
 /* The Component class is a base class for all components.
 *	
@@ -26,6 +27,10 @@ public:
 
 	virtual void setPosition(glm::vec2 pos);
 	virtual void translate(glm::vec2 translate);
+
+	BoundingBox componentBoundingBox;
+
+	virtual void calculateBoundingBox();
 
 	void addChildComponent(Component* component);
 };

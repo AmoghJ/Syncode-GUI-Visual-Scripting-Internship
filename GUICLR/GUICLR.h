@@ -37,6 +37,8 @@ public:
 	unsigned char* getPixelData();
 	void resize(int newWidth, int newHeight);
 	void onMouseMove(float x, float y);
+	void onMouseDown(float x, float y);
+	void onMouseUp(float x, float y);
 	void onPaint();
 
 	int windowWidth;
@@ -58,6 +60,8 @@ namespace GUICLR {
 		void getPixelData(array<unsigned char>^% pixelData);
 
 		void onMouseMove(float x, float y);
+		void onMouseDown(float x, float y);
+		void onMouseUp(float x, float y);
 		void onPaint();
 		// TODO: Add your methods for this class here.
 	};
@@ -101,6 +105,14 @@ void GUICLR::ManagedContext::resize(int newWidth, int newHeight) {
 
 void GUICLR::ManagedContext::onMouseMove(float x, float y) {
 	mc->onMouseMove(x, y);
+}
+
+void GUICLR::ManagedContext::onMouseDown(float x, float y) {
+	mc->onMouseDown(x, y);
+}
+
+void GUICLR::ManagedContext::onMouseUp(float x, float y) {
+	mc->onMouseUp(x, y);
 }
 
 void GUICLR::ManagedContext::onPaint() {
@@ -153,6 +165,18 @@ void GuiContext::onMouseMove(float x, float y) {
 
 	if (initialized)
 		gui->addEventToQueue(new SynGUI::MouseEvent(EventType::MOUSEMOVE, x, y, MouseButton::NONE));
+}
+
+void GuiContext::onMouseDown(float x, float y) {
+
+	if (initialized)
+		gui->addEventToQueue(new SynGUI::MouseEvent(EventType::MOUSEDOWN, x, y, MouseButton::LEFT));
+}
+
+void GuiContext::onMouseUp(float x, float y) {
+
+	if (initialized)
+		gui->addEventToQueue(new SynGUI::MouseEvent(EventType::MOUSEUP, x, y, MouseButton::LEFT));
 }
 
 void GuiContext::onPaint() {

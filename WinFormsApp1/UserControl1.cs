@@ -70,7 +70,7 @@ namespace WinFormsApp1
             base.OnMouseMove(e);
 
             context.onMouseMove(e.X, e.Y);
-
+            
             this.Invalidate();
         }
 
@@ -80,14 +80,22 @@ namespace WinFormsApp1
 
         }
 
-        protected override void OnMouseClick(MouseEventArgs e)
+        protected override void OnMouseDown(MouseEventArgs e)
         {
             base.OnMouseClick(e);
+
+            context.onMouseDown(e.X, e.Y);
+
+            this.Invalidate();
         }
 
         protected override void OnMouseUp(MouseEventArgs e)
         {
             base.OnMouseUp(e);
+
+            context.onMouseUp(e.X, e.Y);
+
+            this.Invalidate();
         }
 
         protected override void OnPaint(PaintEventArgs e)

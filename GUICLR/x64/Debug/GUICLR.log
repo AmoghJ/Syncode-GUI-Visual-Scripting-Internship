@@ -1,5 +1,3 @@
-﻿  GUICLR.cpp
-  The contents of <optional> are available only with C++17 or later.
-  AssemblyInfo.obj : MSIL module encountered; incremental linking is disabled for MSIL; performing full link
+﻿  AssemblyInfo.obj : MSIL module encountered; incremental linking is disabled for MSIL; performing full link
 GuiBase.lib(TextRenderer.obj) : warning LNK4075: ignoring '/EDITANDCONTINUE' due to '/INCREMENTAL:NO' specification
   GUICLR.vcxproj -> D:\Work\ARPM Internship\ImGUI\GuiBase\x64\Debug\GUICLR.dll

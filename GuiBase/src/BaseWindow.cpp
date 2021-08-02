@@ -26,13 +26,27 @@ BaseWindow::BaseWindow(const std::string& _title, const std::string& _icon, glm:
 	//Tracker to keep the current height of the component, so more elements can be added dynamically
 	currentHeight = 24.0f;
 
+	calculateBoundingBox();
 }
 
 void BaseWindow::OnMouseMove(MouseEvent* eventArgs) {
+	
+	translate(glm::vec2(eventArgs->deltaMouseX,eventArgs->deltaMouseY));
+}
 
-	glm::vec4 mousePos = glm::inverse(Camera::GetInstance()->getViewMatrix()) * glm::vec4(eventArgs->x * 2.0f, eventArgs->y * 2.0f, 0.0f, 1.0f);
+void BaseWindow::translate(glm::vec2 _trans) {
 
-	setPosition(glm::vec2(mousePos.x, mousePos.y));
+	glm::vec2 translate = _trans;
+
+	Component::translate(translate);
+
+	backgroundRect->translate(translate);
+	topRect->translate(translate);
+	titleLabel->translate(translate);
+
+	icon->translate(translate);
+
+	calculateBoundingBox();
 }
 
 
@@ -48,6 +62,8 @@ void BaseWindow::setPosition(glm::vec2 _pos) {
 	titleLabel->translate(translate);
 
 	icon->translate(translate);
+
+	calculateBoundingBox();
 }
 
 //Adds a slider to the component
@@ -60,6 +76,13 @@ Slider* BaseWindow::addSlider(const std::string& title, float currentValue, floa
 	backgroundRect->setSize(glm::vec2(size.x, currentHeight));
 
 	return slider;
+}
+
+void BaseWindow::calculateBoundingBox() {
+	componentBoundingBox.x0 = backgroundRect->box.x0;
+	componentBoundingBox.y0 = backgroundRect->box.y0;
+	componentBoundingBox.x1 = backgroundRect->box.x1;
+	componentBoundingBox.y1 = backgroundRect->box.y1;
 }
 
 BaseWindow::~BaseWindow() {

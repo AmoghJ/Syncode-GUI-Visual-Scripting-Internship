@@ -30,6 +30,10 @@ void Component::addChildComponent(Component* comp) {
 	childComponents.push_back(comp);
 }
 
+void Component::calculateBoundingBox() {
+
+}
+
 Component::~Component() {
 
 	for (int i = 0; i < childComponents.size(); i++) {

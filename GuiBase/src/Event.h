@@ -2,6 +2,8 @@
 
 #include <vector>
 #include "Enum.h"
+#include "Component.h"
+#include "Camera.h"
 
 namespace SynGUI {
 
@@ -13,10 +15,12 @@ namespace SynGUI {
 
 	class MouseEvent : public Event {
 	public:
-		MouseEvent(EventType type, float mouseX, float mouseY, MouseButton button);
+		MouseEvent(EventType type, float mouseX, float mouseY, MouseButton button, float _deltaMouseX = 0, float _deltaMouseY = 0);
 
 		float x;
 		float y;
+		float deltaMouseX;
+		float deltaMouseY;
 		MouseButton button;
 	};
 
@@ -34,11 +38,20 @@ namespace SynGUI {
 	private:
 		std::vector<EventHandler*> listeners;
 		std::vector<Event*> events;
+
 	public:
 		EventManager();
 		~EventManager();
 		void pollEvents();
 		void addEvent(Event* eve);
 		void addListener(EventHandler* listener);
+		void removeListener(EventHandler* listener);
+
+		bool leftMouseDown = false;
+		float mouseXGlobal = 0;
+		float mouseYGlobal = 0;
+
+		float deltaMouseXGlobal = 0;
+		float deltaMouseYGlobal = 0;
 	};
 }
