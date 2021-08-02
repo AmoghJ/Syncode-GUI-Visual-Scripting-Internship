@@ -24,6 +24,8 @@ private:
 	HGLRC RC;
 	HWND windowHandle;
 	SynGUI::GuiBase* gui;
+
+	bool initialized = false;
 public:
 	GuiContext();
 	~GuiContext();
@@ -31,6 +33,7 @@ public:
 	int createContext();
 	unsigned char* getPixelData();
 	void resize(int newWidth, int newHeight);
+	void onMouseMove(float x, float y);
 
 	int windowWidth;
 	int windowHeight;
@@ -49,6 +52,8 @@ namespace GUICLR {
 		void createContext(int windowWidth, int windowHeight);
 		void resize(int newWidth, int newHeight);
 		void getPixelData(array<unsigned char>^% pixelData);
+
+		void onMouseMove(float x, float y);
 		// TODO: Add your methods for this class here.
 	};
 }
@@ -87,6 +92,10 @@ void  GUICLR::ManagedContext::createContext(int _windowWidth, int _windowHeight)
 
 void GUICLR::ManagedContext::resize(int newWidth, int newHeight) {
 	mc->resize(newWidth, newHeight);
+}
+
+void GUICLR::ManagedContext::onMouseMove(float x, float y) {
+	mc->onMouseMove(x, y);
 }
 
 
@@ -130,6 +139,12 @@ void GuiContext::resize(int newWidth, int newHeight) {
 	SetWindowPos(windowHandle, NULL, 0, 0, r.right - r.left, r.bottom - r.top, NULL);
 
 	gui->resize(newWidth, newHeight);
+}
+
+void GuiContext::onMouseMove(float x, float y) {
+
+	if(initialized)
+		gui->onMouseMove(x, y);
 }
 
 int GuiContext::createContext() {
@@ -304,22 +319,24 @@ int GuiContext::createContext() {
 
 	gui = new SynGUI::GuiBase(windowWidth, windowHeight);
 
+	initialized = true;
+
 	while (true) {
 		if (PeekMessage(&msg, NULL, 0, 0, PM_REMOVE)) {
 			if (msg.message == WM_QUIT) {
 				break;
 			}
 
-			std::this_thread::sleep_for(std::chrono::milliseconds(1));
-
 			TranslateMessage(&msg);
 			DispatchMessage(&msg);
-
-			gui->update();
-			gui->render();
-
-			SwapBuffers(DC);
 		}
+
+		std::this_thread::sleep_for(std::chrono::milliseconds(10));
+
+		gui->update();
+		gui->render();
+
+		SwapBuffers(DC);
 	}
 	
 	gui->stopGui();

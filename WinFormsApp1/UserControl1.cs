@@ -23,6 +23,7 @@ namespace WinFormsApp1
         int windowWidth;
         int windowHeight;
         bool initializedContext = false;
+        Bitmap drawingBitmap;
         public UserControl1()
         {
             InitializeComponent();
@@ -31,6 +32,8 @@ namespace WinFormsApp1
             windowHeight = this.Size.Height;
 
             pixelData = new byte[4*windowWidth*windowHeight];
+
+            this.DoubleBuffered = true;
         }
 
         protected override void OnResize(EventArgs e)
@@ -51,11 +54,22 @@ namespace WinFormsApp1
                 context.resize(this.Size.Width, this.Size.Height);
             }
 
+            drawingBitmap = new Bitmap(windowWidth, windowHeight, PixelFormat.Format32bppArgb);
+
         }
 
         protected override void OnMouseHover(EventArgs e)
         {
             base.OnMouseHover(e);
+
+            this.Invalidate();
+        }
+
+        protected override void OnMouseMove(MouseEventArgs e)
+        {
+            base.OnMouseMove(e);
+
+            context.onMouseMove(e.X, e.Y);
 
             this.Invalidate();
         }
@@ -68,21 +82,19 @@ namespace WinFormsApp1
             var area = new Rectangle(new Point(0, 0), new Size(windowWidth, windowHeight));
 
             context.getPixelData(ref pixelData);
-
-            Image screenImage = CreateBitmap(pixelData, windowWidth, windowHeight,PixelFormat.Format32bppArgb);
-
-            e.Graphics.DrawImage(screenImage, area);
+            UpdateBitmap(pixelData, windowWidth, windowHeight,drawingBitmap);
+            e.Graphics.DrawImage(drawingBitmap, area);
         }
 
 
-        private static Image CreateBitmap(byte[] arr, int width, int height, PixelFormat pixelFormat)
+        private static void UpdateBitmap(byte[] arr, int width, int height,Bitmap bit)
         {
-            var output = new Bitmap(width, height, pixelFormat);
+            //var output = new Bitmap(width, height, pixelFormat);
             var rect = new Rectangle(0, 0, width, height);
-            var bmpData = output.LockBits(rect, ImageLockMode.ReadWrite, output.PixelFormat);
+            var bmpData = bit.LockBits(rect, ImageLockMode.ReadWrite, bit.PixelFormat);
 
             // Row-by-row copy
-            var arrRowLength = width * Image.GetPixelFormatSize(output.PixelFormat) / 8;
+            var arrRowLength = width * Image.GetPixelFormatSize(bit.PixelFormat) / 8;
             var ptr = bmpData.Scan0;
             for (var i = height-1; i >= 0; i--)
             {
@@ -90,8 +102,7 @@ namespace WinFormsApp1
                 ptr += bmpData.Stride;
             }
             //output.Save("test.png");
-            output.UnlockBits(bmpData);
-            return output;
+            bit.UnlockBits(bmpData);
         }
 
 

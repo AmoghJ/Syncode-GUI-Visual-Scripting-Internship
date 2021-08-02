@@ -63,6 +63,8 @@ namespace SynGUI {
 
 		void resize(int newWidth, int newHeight);
 
+		void onMouseMove(float x, float y);
+
 		unsigned char* getPixelData();
 	};
 }

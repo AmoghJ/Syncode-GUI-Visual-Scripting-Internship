@@ -28,3 +28,7 @@
 *.out
 *.app
 
+*.vs/
+.vs/GuiBase/v16/Solution.VC.db
+.vs/GuiBase/v16/Browse.VC.db
+.vs/GuiBase/v16/.suo

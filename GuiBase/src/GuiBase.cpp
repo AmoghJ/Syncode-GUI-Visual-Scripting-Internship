@@ -163,6 +163,13 @@ void GuiBase::resize(int newWidth, int newHeight) {
 	GUIRenderer::GetInstance()->setScreenSize(newWidth, newHeight);
 }
 
+void GuiBase::onMouseMove(float x, float y) {
+
+	glm::vec4 mousePos = glm::inverse(Camera::GetInstance()->getViewMatrix()) * glm::vec4(x * 2.0f, y * 2.0f, 0.0f, 1.0f);
+
+	windows.at(0)->setPosition(glm::vec2(mousePos.x, mousePos.y));
+}
+
 int GuiBase::startGui()
 {
 	GUIRenderer::GetInstance()->init(frameWidth, frameHeight);
