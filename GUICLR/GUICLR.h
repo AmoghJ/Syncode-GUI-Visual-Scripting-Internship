@@ -115,6 +115,8 @@ void GuiContext::resize(int newWidth, int newHeight) {
 	windowWidth = newWidth;
 	windowHeight = newHeight;
 
+	wglMakeCurrent(DC, RC);
+
 	DWORD style = WS_CAPTION | WS_SYSMENU | WS_CLIPSIBLINGS | WS_CLIPCHILDREN;
 
 	RECT r = RECT();

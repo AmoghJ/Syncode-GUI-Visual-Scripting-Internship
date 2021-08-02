@@ -22,6 +22,7 @@ namespace WinFormsApp1
 
         int windowWidth;
         int windowHeight;
+        bool initializedContext = false;
         public UserControl1()
         {
             InitializeComponent();
@@ -30,21 +31,33 @@ namespace WinFormsApp1
             windowHeight = this.Size.Height;
 
             pixelData = new byte[4*windowWidth*windowHeight];
-
-            context = new ManagedContext();
-            context.createContext(windowWidth,windowHeight);
-            
         }
 
         protected override void OnResize(EventArgs e)
         {
             base.OnResize(e);
 
-            //windowWidth = this.Size.Width;
-            //windowHeight = this.Size.Height;
+            windowWidth = this.Size.Width;
+            windowHeight = this.Size.Height;
 
-            //context.resize(windowWidth,windowHeight);
-            //pixelData = new byte[4 * windowWidth*windowHeight];
+            pixelData = new byte[4 * windowWidth*windowHeight];
+
+            if (!initializedContext)
+            {
+                context = new ManagedContext();
+                context.createContext(windowWidth, windowHeight);
+                initializedContext = true;
+            } else {
+                context.resize(this.Size.Width, this.Size.Height);
+            }
+
+        }
+
+        protected override void OnMouseHover(EventArgs e)
+        {
+            base.OnMouseHover(e);
+
+            this.Invalidate();
         }
 
         protected override void OnPaint(PaintEventArgs e)
@@ -60,6 +73,7 @@ namespace WinFormsApp1
 
             e.Graphics.DrawImage(screenImage, area);
         }
+
 
         private static Image CreateBitmap(byte[] arr, int width, int height, PixelFormat pixelFormat)
         {
