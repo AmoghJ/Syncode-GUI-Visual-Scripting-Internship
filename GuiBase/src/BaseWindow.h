@@ -12,6 +12,7 @@
 #include "Icon.h"
 #include "IconRenderer.h"
 
+#include "Event.h"
 
 #include "dllExport.h"
 
@@ -24,7 +25,7 @@
 
 namespace SynGUI {
 
-	class BaseWindow : Component {
+	class BaseWindow : Component, EventHandler {
 	private:
 		Rectangle* backgroundRect;
 		Rectangle* topRect;
@@ -46,6 +47,8 @@ namespace SynGUI {
 		void setPosition(glm::vec2 _pos);
 
 		Slider* addSlider(const std::string& title, float currentValue = 0.0f, float startValue = 0.0f, float endValue = 1.0f);
+
+		void OnMouseMove(MouseEvent* eventArgs);
 	};
 }
 

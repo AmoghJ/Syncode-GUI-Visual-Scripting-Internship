@@ -28,6 +28,14 @@ BaseWindow::BaseWindow(const std::string& _title, const std::string& _icon, glm:
 
 }
 
+void BaseWindow::OnMouseMove(MouseEvent* eventArgs) {
+
+	glm::vec4 mousePos = glm::inverse(Camera::GetInstance()->getViewMatrix()) * glm::vec4(eventArgs->x * 2.0f, eventArgs->y * 2.0f, 0.0f, 1.0f);
+
+	setPosition(glm::vec2(mousePos.x, mousePos.y));
+}
+
+
 //Sets the positions of the component and children components
 void BaseWindow::setPosition(glm::vec2 _pos) {
 

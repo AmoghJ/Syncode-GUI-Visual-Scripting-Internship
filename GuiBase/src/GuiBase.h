@@ -35,6 +35,8 @@
 
 #include "BaseWindow.h"
 
+#include "Event.h"
+
 #include "gtc/random.hpp"
 
 #include "dllExport.h"
@@ -55,6 +57,8 @@ namespace SynGUI {
 		//GLFWwindow* window;
 		std::vector<BaseWindow*> windows;
 
+		EventManager* eventManager;
+
 		int startGui();
 		void stopGui();
 		void addWindow();
@@ -63,7 +67,7 @@ namespace SynGUI {
 
 		void resize(int newWidth, int newHeight);
 
-		void onMouseMove(float x, float y);
+		void addEventToQueue(Event* event);
 
 		unsigned char* getPixelData();
 	};

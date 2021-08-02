@@ -27,6 +27,7 @@ private:
 
 	bool initialized = false;
 	bool onPaintEvent = false;
+
 public:
 	GuiContext();
 	~GuiContext();
@@ -150,8 +151,8 @@ void GuiContext::resize(int newWidth, int newHeight) {
 
 void GuiContext::onMouseMove(float x, float y) {
 
-	if(initialized)
-		gui->onMouseMove(x, y);
+	if (initialized)
+		gui->addEventToQueue(new SynGUI::MouseEvent(EventType::MOUSEMOVE, x, y, MouseButton::NONE));
 }
 
 void GuiContext::onPaint() {

@@ -3,6 +3,8 @@
 /* Contains useful data structures used throughout the application
 */
 
+#include "glm.hpp"
+
 enum class Pivot {
 	CENTER,
 	TOP_LEFT,
@@ -34,4 +36,18 @@ struct AtlasInfo {
 struct IconInfo {
 	glm::vec2 pos;
 	glm::vec2 size;
+};
+
+
+enum class MouseButton {
+	NONE,
+	LEFT,
+	MIDDLE,
+	RIGHT
+};
+
+enum class EventType {
+	MOUSEMOVE,
+	MOUSEDOWN,
+	MOUSEUP
 };

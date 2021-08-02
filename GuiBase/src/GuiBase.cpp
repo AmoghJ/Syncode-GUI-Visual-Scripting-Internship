@@ -127,6 +127,8 @@ void GuiBase::addWindow() {
 	BaseWindow* windowComp = new BaseWindow("Window " + std::to_string(maxWindow + 1), "add.png", glm::vec2(120.0f, 70.0f), glm::vec2(-150.0f,0), glm::vec3(glm::linearRand(0.0f, 1.0f), glm::linearRand(0.0f, 1.0f), glm::linearRand(0.0f, 1.0f)), 0.001f * (float)(maxWindow + 1));
 	windows.push_back(windowComp);
 
+	eventManager->addListener((EventHandler*)windowComp);
+
 	int numSlider = glm::linearRand(1, 7);
 
 	for (int j = 0; j < numSlider; j++) {
@@ -145,9 +147,12 @@ void GuiBase::stopGui() {
 
 	//Cleanup
 	GUIRenderer::GetInstance()->deinit();
+
+	delete eventManager;
 }
 
 void GuiBase::update() {
+	eventManager->pollEvents();
 	GUIRenderer::GetInstance()->update();
 }
 
@@ -163,11 +168,8 @@ void GuiBase::resize(int newWidth, int newHeight) {
 	GUIRenderer::GetInstance()->setScreenSize(newWidth, newHeight);
 }
 
-void GuiBase::onMouseMove(float x, float y) {
-
-	glm::vec4 mousePos = glm::inverse(Camera::GetInstance()->getViewMatrix()) * glm::vec4(x * 2.0f, y * 2.0f, 0.0f, 1.0f);
-
-	windows.at(0)->setPosition(glm::vec2(mousePos.x, mousePos.y));
+void GuiBase::addEventToQueue(Event* _event) {
+	eventManager->addEvent(_event);
 }
 
 int GuiBase::startGui()
@@ -186,6 +188,8 @@ int GuiBase::startGui()
 	IconRenderer::GetInstance()->addIcon("text.png", glm::vec2(45.0f, 0.0f));
 
 	int frame = 0;
+
+	eventManager = new EventManager();
 
 	addWindow();
 
