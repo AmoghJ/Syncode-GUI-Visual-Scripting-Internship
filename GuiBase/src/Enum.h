@@ -49,5 +49,6 @@ enum class MouseButton {
 enum class EventType {
 	MOUSEMOVE,
 	MOUSEDOWN,
-	MOUSEUP
+	MOUSEUP,
+	MOUSEWHEEL
 };

@@ -6,6 +6,8 @@
 
 #include <stdio.h>
 
+using namespace SynGUI;
+
 IconRenderer* IconRenderer::iconRenderer_ = nullptr;
 
 IconRenderer::IconRenderer() {

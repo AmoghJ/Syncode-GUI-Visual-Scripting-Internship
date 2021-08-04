@@ -119,6 +119,40 @@ GuiBase::GuiBase(int _frameWidth, int _frameHeight) {
 	startGui();
 }
 
+void GuiBase::OnMouseDown(MouseEvent* eventArgs) {
+
+	if (activeWindow == nullptr && eventArgs->button == MouseButton::LEFT) {
+		for (BaseWindow* window : windows) {
+			BoundingBox b = ((Component*)window)->componentBoundingBox;
+
+			glm::vec2 mousePos = eventArgs->pos;
+			
+			if (mousePos.x > b.x0 && mousePos.x < b.x1 && mousePos.y > b.y0 && mousePos.y < b.y1) {
+				eventManager->addListener(window);
+				activeWindow = window;
+				break;
+			}
+		}
+	}
+}
+
+void GuiBase::OnMouseUp(MouseEvent* eventArgs) {
+
+	if (activeWindow != nullptr && eventArgs->button == MouseButton::LEFT) {
+		eventManager->removeListener((BaseWindow*)activeWindow);
+		activeWindow = nullptr;
+	}
+}
+
+void GuiBase::OnMouseMove(MouseEvent* eventArgs) {
+
+}
+
+void GuiBase::OnMouseWheel(MouseEvent* eventArgs) {
+	std::string msg = std::to_string(eventArgs->wheelDelta) + "\n";
+	std::wstring l = std::wstring(msg.begin(), msg.end());
+	OutputDebugString(l.c_str());
+}
 
 void GuiBase::addWindow() {
 
@@ -152,25 +186,6 @@ void GuiBase::stopGui() {
 }
 
 void GuiBase::update() {
-
-	if (eventManager->leftMouseDown && activeWindow == nullptr) {
-		for (BaseWindow* window : windows) {
-			BoundingBox b = ((Component*)window)->componentBoundingBox;
-
-			glm::vec2 mousePos = glm::vec2(eventManager->mouseXGlobal, eventManager->mouseYGlobal);
-
-			if (mousePos.x > b.x0 && mousePos.x < b.x1 && mousePos.y > b.y0 && mousePos.y < b.y1) {
-				eventManager->addListener(window);
-				activeWindow = window;
-				break;
-			}
-		}
-	}
-	else if (!eventManager->leftMouseDown && activeWindow != nullptr) {
-		eventManager->removeListener((BaseWindow*)activeWindow);
-		activeWindow = nullptr;
-	}
-
 	eventManager->pollEvents();
 	GUIRenderer::GetInstance()->update();
 }
@@ -209,6 +224,9 @@ int GuiBase::startGui()
 	int frame = 0;
 
 	eventManager = new EventManager();
+
+	eventManager->addListener(this);
+	eventManager->addListener(Camera::GetInstance());
 
 	addWindow();
 	addWindow();

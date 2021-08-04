@@ -36,9 +36,11 @@ public:
 
 	unsigned char* getPixelData();
 	void resize(int newWidth, int newHeight);
-	void onMouseMove(float x, float y);
-	void onMouseDown(float x, float y);
-	void onMouseUp(float x, float y);
+	void onMouseMove(float x, float y, int mouseButton);
+	void onMouseDown(float x, float y, int mouseButton);
+	void onMouseUp(float x, float y, int mouseButton);
+	void onMouseWheel(int delta);
+
 	void onPaint();
 
 	int windowWidth;
@@ -59,9 +61,11 @@ namespace GUICLR {
 		void resize(int newWidth, int newHeight);
 		void getPixelData(array<unsigned char>^% pixelData);
 
-		void onMouseMove(float x, float y);
-		void onMouseDown(float x, float y);
-		void onMouseUp(float x, float y);
+		void onMouseMove(float x, float y, Int32 mouseButton);
+		void onMouseDown(float x, float y, Int32 mouseButton);
+		void onMouseUp(float x, float y, Int32 mouseButton);
+		void onMouseWheel(int delta);
+
 		void onPaint();
 		// TODO: Add your methods for this class here.
 	};
@@ -103,16 +107,20 @@ void GUICLR::ManagedContext::resize(int newWidth, int newHeight) {
 	mc->resize(newWidth, newHeight);
 }
 
-void GUICLR::ManagedContext::onMouseMove(float x, float y) {
-	mc->onMouseMove(x, y);
+void GUICLR::ManagedContext::onMouseMove(float x, float y, Int32 mouseButton) {
+	mc->onMouseMove(x, y, mouseButton);
 }
 
-void GUICLR::ManagedContext::onMouseDown(float x, float y) {
-	mc->onMouseDown(x, y);
+void GUICLR::ManagedContext::onMouseDown(float x, float y, Int32 mouseButton) {
+	mc->onMouseDown(x, y, mouseButton);
 }
 
-void GUICLR::ManagedContext::onMouseUp(float x, float y) {
-	mc->onMouseUp(x, y);
+void GUICLR::ManagedContext::onMouseUp(float x, float y, Int32 mouseButton) {
+	mc->onMouseUp(x, y, mouseButton);
+}
+
+void GUICLR::ManagedContext::onMouseWheel(int delta) {
+	mc->onMouseWheel(delta);
 }
 
 void GUICLR::ManagedContext::onPaint() {
@@ -161,22 +169,50 @@ void GuiContext::resize(int newWidth, int newHeight) {
 	gui->resize(newWidth, newHeight);
 }
 
-void GuiContext::onMouseMove(float x, float y) {
 
-	if (initialized)
-		gui->addEventToQueue(new SynGUI::MouseEvent(EventType::MOUSEMOVE, x, y, MouseButton::NONE));
+static MouseButton convertMouseButton(int button) {
+	MouseButton buttonClicked;
+
+	switch (button) {
+	case 0:
+		buttonClicked = MouseButton::NONE;
+		break;
+	case 1048576:
+		buttonClicked = MouseButton::LEFT;
+		break;
+	case 2097152:
+		buttonClicked = MouseButton::RIGHT;
+		break;
+	case 4194304:
+		buttonClicked = MouseButton::MIDDLE;
+		break;
+	}
+
+	return buttonClicked;
 }
 
-void GuiContext::onMouseDown(float x, float y) {
+void GuiContext::onMouseMove(float x, float y, int mouseButton) {
 
 	if (initialized)
-		gui->addEventToQueue(new SynGUI::MouseEvent(EventType::MOUSEDOWN, x, y, MouseButton::LEFT));
+		gui->addEventToQueue(new SynGUI::MouseEvent(EventType::MOUSEMOVE, x, y, convertMouseButton(mouseButton)));
 }
 
-void GuiContext::onMouseUp(float x, float y) {
+void GuiContext::onMouseDown(float x, float y, int mouseButton) {
 
 	if (initialized)
-		gui->addEventToQueue(new SynGUI::MouseEvent(EventType::MOUSEUP, x, y, MouseButton::LEFT));
+		gui->addEventToQueue(new SynGUI::MouseEvent(EventType::MOUSEDOWN, x, y, convertMouseButton(mouseButton)));
+}
+
+void GuiContext::onMouseUp(float x, float y, int mouseButton) {
+
+	if (initialized)
+		gui->addEventToQueue(new SynGUI::MouseEvent(EventType::MOUSEUP, x, y, convertMouseButton(mouseButton)));
+}
+
+void GuiContext::onMouseWheel(int delta) {
+
+	if (initialized)
+		gui->addEventToQueue(new SynGUI::MouseEvent(EventType::MOUSEWHEEL,delta));
 }
 
 void GuiContext::onPaint() {
@@ -349,7 +385,7 @@ int GuiContext::createContext() {
 	OutputDebugString(out);
 
 	//SetWindowText(WND, reinterpret_cast<LPCSTR>(glGetString(GL_VERSION)));
-	ShowWindow(WND, SW_SHOW);
+	//ShowWindow(WND, SW_SHOW);
 
 
 	MSG msg;

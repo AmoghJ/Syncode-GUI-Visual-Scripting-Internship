@@ -45,7 +45,7 @@
 
 namespace SynGUI {
 
-	class GuiBase {
+	class GuiBase : public EventHandler {
 	public:
 		GuiBase(int _frameWidth, int _frameHeight);
 
@@ -69,6 +69,11 @@ namespace SynGUI {
 		void resize(int newWidth, int newHeight);
 
 		void addEventToQueue(Event* event);
+
+		void OnMouseDown(MouseEvent* eventArgs);
+		void OnMouseUp(MouseEvent* eventArgs);
+		void OnMouseMove(MouseEvent* eventArgs);
+		void OnMouseWheel(MouseEvent* eventArgs);
 
 		unsigned char* getPixelData();
 	};

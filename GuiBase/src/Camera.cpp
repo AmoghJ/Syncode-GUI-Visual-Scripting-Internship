@@ -2,6 +2,11 @@
 
 #include "Camera.h"
 
+#include <sstream>
+
+
+using namespace SynGUI;
+
 Camera* Camera::camera_ = nullptr;
 
 //Called when window is resized to recalculate the matrices
@@ -57,9 +62,15 @@ void Camera::update() {
 
 	center = glm::vec3(windowSize.x/2.0f, windowSize.y/2.0f, 0.0f) + position;
 
-	view = glm::translate(glm::mat4(1.0f), -position) * glm::translate(glm::mat4(1.0f), center) * glm::scale(glm::mat4(1.0f),zoom) * glm::translate(glm::mat4(1.0f), -center);
+	zoomMat = glm::scale(glm::mat4(1.0f), zoom);
+
+	view = glm::translate(glm::mat4(1.0f), -position) * glm::translate(glm::mat4(1.0f), center) * zoomMat * glm::translate(glm::mat4(1.0f), -center);
 	
 	mvp = proj * view;
+}
+
+glm::mat4 Camera::getZoomMatrix() {
+	return zoomMat;
 }
 
 glm::mat4 Camera::getProjectionMatrix() {
@@ -84,6 +95,31 @@ void Camera::setZoom(glm::vec3 _zoom) {
 
 glm::vec3 Camera::getPosition() {
 	return position;
+}
+
+void Camera::OnMouseMove(MouseEvent* eventArgs) {
+
+	if (panning) {
+		position += glm::vec3(-eventArgs->delta.x, -eventArgs->delta.y,0.0f);
+	}
+}
+
+void Camera::OnMouseDown(MouseEvent* eventArgs) {
+
+	if (eventArgs->button == MouseButton::RIGHT) {
+		panning = true;
+	}
+}
+
+void Camera::OnMouseUp(MouseEvent* eventArgs) {
+
+	if (eventArgs->button == MouseButton::RIGHT) {
+		panning = false;
+	}
+}
+
+void Camera::OnMouseWheel(MouseEvent* eventArgs) {
+	zoom += eventArgs->wheelDelta/480.0f;
 }
 
 //Key callback is used for now to gather key events and move the camera accordingly

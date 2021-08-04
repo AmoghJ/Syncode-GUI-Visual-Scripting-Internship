@@ -31,7 +31,8 @@ BaseWindow::BaseWindow(const std::string& _title, const std::string& _icon, glm:
 
 void BaseWindow::OnMouseMove(MouseEvent* eventArgs) {
 	
-	translate(glm::vec2(eventArgs->deltaMouseX,eventArgs->deltaMouseY));
+	if(eventArgs->button == MouseButton::LEFT)
+		translate(eventArgs->delta);
 }
 
 void BaseWindow::translate(glm::vec2 _trans) {

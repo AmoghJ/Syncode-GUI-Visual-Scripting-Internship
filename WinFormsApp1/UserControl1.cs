@@ -69,7 +69,7 @@ namespace WinFormsApp1
         {
             base.OnMouseMove(e);
 
-            context.onMouseMove(e.X, e.Y);
+            context.onMouseMove(e.X, e.Y, (int)e.Button);
             
             this.Invalidate();
         }
@@ -84,7 +84,7 @@ namespace WinFormsApp1
         {
             base.OnMouseClick(e);
 
-            context.onMouseDown(e.X, e.Y);
+            context.onMouseDown(e.X, e.Y, (int)e.Button);
 
             this.Invalidate();
         }
@@ -93,7 +93,16 @@ namespace WinFormsApp1
         {
             base.OnMouseUp(e);
 
-            context.onMouseUp(e.X, e.Y);
+            context.onMouseUp(e.X, e.Y, (int)e.Button);
+
+            this.Invalidate();
+        }
+
+        protected override void OnMouseWheel(MouseEventArgs e)
+        {
+            base.OnMouseWheel(e);
+
+            context.onMouseWheel(e.Delta);
 
             this.Invalidate();
         }

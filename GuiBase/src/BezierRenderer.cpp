@@ -3,6 +3,8 @@
 #include "BezierRenderer.h"
 #include "Bezier.h"
 
+using namespace SynGUI;
+
 BezierRenderer* BezierRenderer::bezierRenderer_ = nullptr;
 
 BezierRenderer* BezierRenderer::GetInstance()

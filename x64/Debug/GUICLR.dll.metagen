@@ -19,8 +19,9 @@ Class GUICLR.ManagedContext: AutoLayout, AnsiClass, Class, Public, BeforeFieldIn
     createContext(Int32, Int32): PrivateScope, Public, HideBySig
     resize(Int32, Int32): PrivateScope, Public, HideBySig
     getPixelData(Byte[]&): PrivateScope, Public, HideBySig
-    onMouseMove(Single, Single): PrivateScope, Public, HideBySig
-    onMouseDown(Single, Single): PrivateScope, Public, HideBySig
-    onMouseUp(Single, Single): PrivateScope, Public, HideBySig
+    onMouseMove(Single, Single, Int32): PrivateScope, Public, HideBySig
+    onMouseDown(Single, Single, Int32): PrivateScope, Public, HideBySig
+    onMouseUp(Single, Single, Int32): PrivateScope, Public, HideBySig
+    onMouseWheel(Int32): PrivateScope, Public, HideBySig
     onPaint(): PrivateScope, Public, HideBySig
     Dispose(): PrivateScope, Public, Final, Virtual, HideBySig
