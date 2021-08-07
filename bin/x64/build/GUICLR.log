@@ -1,0 +1,10 @@
+﻿C:\Program Files (x86)\Microsoft Visual Studio\2019\Community\MSBuild\Microsoft\VC\v160\Microsoft.CppBuild.targets(513,5): warning MSB8028: The intermediate directory (D:\Work\ARPM Internship\ImGUI\GuiBase\bin\x64\build\) contains files shared from another project (GuiBase.vcxproj).  This can lead to incorrect clean and rebuild behavior.
+  pch.cpp
+  AssemblyInfo.cpp
+  GUICLR.cpp
+  The contents of <optional> are available only with C++17 or later.
+  Generating Code...
+  .NETFramework,Version=v4.7.2.AssemblyAttributes.cpp
+  AssemblyInfo.obj : MSIL module encountered; incremental linking is disabled for MSIL; performing full link
+GuiBase.lib(TextRenderer.obj) : warning LNK4075: ignoring '/EDITANDCONTINUE' due to '/INCREMENTAL:NO' specification
+  GUICLR.vcxproj -> D:\Work\ARPM Internship\ImGUI\GuiBase\bin\x64\GUICLR.dll

@@ -149,9 +149,7 @@ void GuiBase::OnMouseMove(MouseEvent* eventArgs) {
 }
 
 void GuiBase::OnMouseWheel(MouseEvent* eventArgs) {
-	std::string msg = std::to_string(eventArgs->wheelDelta) + "\n";
-	std::wstring l = std::wstring(msg.begin(), msg.end());
-	OutputDebugString(l.c_str());
+	
 }
 
 void GuiBase::addWindow() {

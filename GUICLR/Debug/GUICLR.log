@@ -1,0 +1,156 @@
+﻿C:\Program Files (x86)\Microsoft Visual Studio\2019\Community\MSBuild\Microsoft\VC\v160\Microsoft.CppBuild.targets(498,5): warning MSB8004: Intermediate Directory does not end with a trailing slash.  This build instance will add the slash as it is required to allow proper evaluation of the Intermediate Directory.
+C:\Program Files (x86)\Microsoft Visual Studio\2019\Community\MSBuild\Microsoft\VC\v160\Microsoft.CppBuild.targets(513,5): warning MSB8028: The intermediate directory (D:\Work\ARPM Internship\ImGUI\GuiBase\bin\build\) contains files shared from another project (DesktopApp.vcxproj).  This can lead to incorrect clean and rebuild behavior.
+  pch.cpp
+  AssemblyInfo.cpp
+  GUICLR.cpp
+  The contents of <optional> are available only with C++17 or later.
+  Generating Code...
+  .NETFramework,Version=v4.7.2.AssemblyAttributes.cpp
+  AssemblyInfo.obj : MSIL module encountered; incremental linking is disabled for MSIL; performing full link
+GuiBase.lib(TextRenderer.obj) : warning LNK4075: ignoring '/EDITANDCONTINUE' due to '/INCREMENTAL:NO' specification
+GUICLR.obj : error LNK2020: unresolved token (0A000754) __imp____wglewCreateContextAttribsARB
+GUICLR.obj : error LNK2020: unresolved token (0A000756) __imp____wglewChoosePixelFormatARB
+GUICLR.obj : error LNK2028: unresolved token (0A000757) "extern "C" unsigned int __stdcall glewInit(void)" (?glewInit@@$$J10YGIXZ) referenced in function "public: int __thiscall GuiContext::createContext(void)" (?createContext@GuiContext@@$$FQAEHXZ)
+GUICLR.obj : error LNK2019: unresolved external symbol "extern "C" unsigned int __stdcall glewInit(void)" (?glewInit@@$$J10YGIXZ) referenced in function "public: int __thiscall GuiContext::createContext(void)" (?createContext@GuiContext@@$$FQAEHXZ)
+GUICLR.obj : error LNK2001: unresolved external symbol __imp____wglewChoosePixelFormatARB
+GUICLR.obj : error LNK2001: unresolved external symbol __imp____wglewCreateContextAttribsARB
+GuiBase.lib(TextRenderer.obj) : error LNK2019: unresolved external symbol __imp____glewActiveTexture referenced in function "public: void __thiscall SynGUI::TextRenderer::init(void)" (?init@TextRenderer@SynGUI@@QAEXXZ)
+GuiBase.lib(IconRenderer.obj) : error LNK2001: unresolved external symbol __imp____glewActiveTexture
+GuiBase.lib(GUIRenderer.obj) : error LNK2001: unresolved external symbol __imp____glewActiveTexture
+GuiBase.lib(RectangleRenderer.obj) : error LNK2001: unresolved external symbol __imp____glewBindBuffer
+GuiBase.lib(TextRenderer.obj) : error LNK2001: unresolved external symbol __imp____glewBindBuffer
+GuiBase.lib(IconRenderer.obj) : error LNK2001: unresolved external symbol __imp____glewBindBuffer
+GuiBase.lib(GUIRenderer.obj) : error LNK2001: unresolved external symbol __imp____glewBindBuffer
+GuiBase.lib(BezierRenderer.obj) : error LNK2001: unresolved external symbol __imp____glewBindBuffer
+GuiBase.lib(RectangleRenderer.obj) : error LNK2001: unresolved external symbol __imp____glewBufferData
+GuiBase.lib(TextRenderer.obj) : error LNK2001: unresolved external symbol __imp____glewBufferData
+GuiBase.lib(IconRenderer.obj) : error LNK2001: unresolved external symbol __imp____glewBufferData
+GuiBase.lib(GUIRenderer.obj) : error LNK2001: unresolved external symbol __imp____glewBufferData
+GuiBase.lib(BezierRenderer.obj) : error LNK2001: unresolved external symbol __imp____glewBufferData
+GuiBase.lib(TextRenderer.obj) : error LNK2019: unresolved external symbol __imp____glewBufferSubData referenced in function "public: void __thiscall SynGUI::TextRenderer::updateLabel(class TextLabel *)" (?updateLabel@TextRenderer@SynGUI@@QAEXPAVTextLabel@@@Z)
+GuiBase.lib(IconRenderer.obj) : error LNK2001: unresolved external symbol __imp____glewBufferSubData
+GuiBase.lib(BezierRenderer.obj) : error LNK2001: unresolved external symbol __imp____glewBufferSubData
+GuiBase.lib(RectangleRenderer.obj) : error LNK2001: unresolved external symbol __imp____glewBufferSubData
+GuiBase.lib(RectangleRenderer.obj) : error LNK2001: unresolved external symbol __imp____glewDeleteBuffers
+GuiBase.lib(TextRenderer.obj) : error LNK2001: unresolved external symbol __imp____glewDeleteBuffers
+GuiBase.lib(IconRenderer.obj) : error LNK2001: unresolved external symbol __imp____glewDeleteBuffers
+GuiBase.lib(GUIRenderer.obj) : error LNK2001: unresolved external symbol __imp____glewDeleteBuffers
+GuiBase.lib(BezierRenderer.obj) : error LNK2001: unresolved external symbol __imp____glewDeleteBuffers
+GuiBase.lib(RectangleRenderer.obj) : error LNK2001: unresolved external symbol __imp____glewGenBuffers
+GuiBase.lib(TextRenderer.obj) : error LNK2001: unresolved external symbol __imp____glewGenBuffers
+GuiBase.lib(IconRenderer.obj) : error LNK2001: unresolved external symbol __imp____glewGenBuffers
+GuiBase.lib(GUIRenderer.obj) : error LNK2001: unresolved external symbol __imp____glewGenBuffers
+GuiBase.lib(BezierRenderer.obj) : error LNK2001: unresolved external symbol __imp____glewGenBuffers
+GuiBase.lib(RectangleRenderer.obj) : error LNK2001: unresolved external symbol __imp____glewAttachShader
+GuiBase.lib(TextRenderer.obj) : error LNK2001: unresolved external symbol __imp____glewAttachShader
+GuiBase.lib(IconRenderer.obj) : error LNK2001: unresolved external symbol __imp____glewAttachShader
+GuiBase.lib(GUIRenderer.obj) : error LNK2001: unresolved external symbol __imp____glewAttachShader
+GuiBase.lib(BezierRenderer.obj) : error LNK2001: unresolved external symbol __imp____glewAttachShader
+GuiBase.lib(RectangleRenderer.obj) : error LNK2001: unresolved external symbol __imp____glewCompileShader
+GuiBase.lib(TextRenderer.obj) : error LNK2001: unresolved external symbol __imp____glewCompileShader
+GuiBase.lib(IconRenderer.obj) : error LNK2001: unresolved external symbol __imp____glewCompileShader
+GuiBase.lib(GUIRenderer.obj) : error LNK2001: unresolved external symbol __imp____glewCompileShader
+GuiBase.lib(BezierRenderer.obj) : error LNK2001: unresolved external symbol __imp____glewCompileShader
+GuiBase.lib(RectangleRenderer.obj) : error LNK2001: unresolved external symbol __imp____glewCreateProgram
+GuiBase.lib(TextRenderer.obj) : error LNK2001: unresolved external symbol __imp____glewCreateProgram
+GuiBase.lib(IconRenderer.obj) : error LNK2001: unresolved external symbol __imp____glewCreateProgram
+GuiBase.lib(GUIRenderer.obj) : error LNK2001: unresolved external symbol __imp____glewCreateProgram
+GuiBase.lib(BezierRenderer.obj) : error LNK2001: unresolved external symbol __imp____glewCreateProgram
+GuiBase.lib(RectangleRenderer.obj) : error LNK2001: unresolved external symbol __imp____glewCreateShader
+GuiBase.lib(TextRenderer.obj) : error LNK2001: unresolved external symbol __imp____glewCreateShader
+GuiBase.lib(IconRenderer.obj) : error LNK2001: unresolved external symbol __imp____glewCreateShader
+GuiBase.lib(GUIRenderer.obj) : error LNK2001: unresolved external symbol __imp____glewCreateShader
+GuiBase.lib(BezierRenderer.obj) : error LNK2001: unresolved external symbol __imp____glewCreateShader
+GuiBase.lib(RectangleRenderer.obj) : error LNK2001: unresolved external symbol __imp____glewDeleteProgram
+GuiBase.lib(TextRenderer.obj) : error LNK2001: unresolved external symbol __imp____glewDeleteProgram
+GuiBase.lib(IconRenderer.obj) : error LNK2001: unresolved external symbol __imp____glewDeleteProgram
+GuiBase.lib(GUIRenderer.obj) : error LNK2001: unresolved external symbol __imp____glewDeleteProgram
+GuiBase.lib(BezierRenderer.obj) : error LNK2001: unresolved external symbol __imp____glewDeleteProgram
+GuiBase.lib(RectangleRenderer.obj) : error LNK2001: unresolved external symbol __imp____glewDeleteShader
+GuiBase.lib(TextRenderer.obj) : error LNK2001: unresolved external symbol __imp____glewDeleteShader
+GuiBase.lib(IconRenderer.obj) : error LNK2001: unresolved external symbol __imp____glewDeleteShader
+GuiBase.lib(GUIRenderer.obj) : error LNK2001: unresolved external symbol __imp____glewDeleteShader
+GuiBase.lib(BezierRenderer.obj) : error LNK2001: unresolved external symbol __imp____glewDeleteShader
+GuiBase.lib(TextRenderer.obj) : error LNK2019: unresolved external symbol __imp____glewEnableVertexAttribArray referenced in function "public: void __thiscall SynGUI::TextRenderer::init(void)" (?init@TextRenderer@SynGUI@@QAEXXZ)
+GuiBase.lib(IconRenderer.obj) : error LNK2001: unresolved external symbol __imp____glewEnableVertexAttribArray
+GuiBase.lib(GUIRenderer.obj) : error LNK2001: unresolved external symbol __imp____glewEnableVertexAttribArray
+GuiBase.lib(RectangleRenderer.obj) : error LNK2001: unresolved external symbol __imp____glewEnableVertexAttribArray
+GuiBase.lib(RectangleRenderer.obj) : error LNK2001: unresolved external symbol __imp____glewGetShaderInfoLog
+GuiBase.lib(TextRenderer.obj) : error LNK2001: unresolved external symbol __imp____glewGetShaderInfoLog
+GuiBase.lib(IconRenderer.obj) : error LNK2001: unresolved external symbol __imp____glewGetShaderInfoLog
+GuiBase.lib(GUIRenderer.obj) : error LNK2001: unresolved external symbol __imp____glewGetShaderInfoLog
+GuiBase.lib(BezierRenderer.obj) : error LNK2001: unresolved external symbol __imp____glewGetShaderInfoLog
+GuiBase.lib(RectangleRenderer.obj) : error LNK2001: unresolved external symbol __imp____glewGetShaderiv
+GuiBase.lib(TextRenderer.obj) : error LNK2001: unresolved external symbol __imp____glewGetShaderiv
+GuiBase.lib(IconRenderer.obj) : error LNK2001: unresolved external symbol __imp____glewGetShaderiv
+GuiBase.lib(GUIRenderer.obj) : error LNK2001: unresolved external symbol __imp____glewGetShaderiv
+GuiBase.lib(BezierRenderer.obj) : error LNK2001: unresolved external symbol __imp____glewGetShaderiv
+GuiBase.lib(RectangleRenderer.obj) : error LNK2001: unresolved external symbol __imp____glewGetUniformLocation
+GuiBase.lib(TextRenderer.obj) : error LNK2001: unresolved external symbol __imp____glewGetUniformLocation
+GuiBase.lib(IconRenderer.obj) : error LNK2001: unresolved external symbol __imp____glewGetUniformLocation
+GuiBase.lib(GUIRenderer.obj) : error LNK2001: unresolved external symbol __imp____glewGetUniformLocation
+GuiBase.lib(BezierRenderer.obj) : error LNK2001: unresolved external symbol __imp____glewGetUniformLocation
+GuiBase.lib(RectangleRenderer.obj) : error LNK2001: unresolved external symbol __imp____glewLinkProgram
+GuiBase.lib(TextRenderer.obj) : error LNK2001: unresolved external symbol __imp____glewLinkProgram
+GuiBase.lib(IconRenderer.obj) : error LNK2001: unresolved external symbol __imp____glewLinkProgram
+GuiBase.lib(GUIRenderer.obj) : error LNK2001: unresolved external symbol __imp____glewLinkProgram
+GuiBase.lib(BezierRenderer.obj) : error LNK2001: unresolved external symbol __imp____glewLinkProgram
+GuiBase.lib(RectangleRenderer.obj) : error LNK2001: unresolved external symbol __imp____glewShaderSource
+GuiBase.lib(TextRenderer.obj) : error LNK2001: unresolved external symbol __imp____glewShaderSource
+GuiBase.lib(IconRenderer.obj) : error LNK2001: unresolved external symbol __imp____glewShaderSource
+GuiBase.lib(GUIRenderer.obj) : error LNK2001: unresolved external symbol __imp____glewShaderSource
+GuiBase.lib(BezierRenderer.obj) : error LNK2001: unresolved external symbol __imp____glewShaderSource
+GuiBase.lib(TextRenderer.obj) : error LNK2019: unresolved external symbol __imp____glewUniform1i referenced in function "public: void __thiscall SynGUI::TextRenderer::render(void)" (?render@TextRenderer@SynGUI@@QAEXXZ)
+GuiBase.lib(IconRenderer.obj) : error LNK2001: unresolved external symbol __imp____glewUniform1i
+GuiBase.lib(GUIRenderer.obj) : error LNK2001: unresolved external symbol __imp____glewUniform1i
+GuiBase.lib(TextRenderer.obj) : error LNK2019: unresolved external symbol __imp____glewUniformMatrix4fv referenced in function "public: void __thiscall SynGUI::TextRenderer::render(void)" (?render@TextRenderer@SynGUI@@QAEXXZ)
+GuiBase.lib(IconRenderer.obj) : error LNK2001: unresolved external symbol __imp____glewUniformMatrix4fv
+GuiBase.lib(BezierRenderer.obj) : error LNK2001: unresolved external symbol __imp____glewUniformMatrix4fv
+GuiBase.lib(RectangleRenderer.obj) : error LNK2001: unresolved external symbol __imp____glewUniformMatrix4fv
+GuiBase.lib(RectangleRenderer.obj) : error LNK2001: unresolved external symbol __imp____glewUseProgram
+GuiBase.lib(TextRenderer.obj) : error LNK2001: unresolved external symbol __imp____glewUseProgram
+GuiBase.lib(IconRenderer.obj) : error LNK2001: unresolved external symbol __imp____glewUseProgram
+GuiBase.lib(GUIRenderer.obj) : error LNK2001: unresolved external symbol __imp____glewUseProgram
+GuiBase.lib(BezierRenderer.obj) : error LNK2001: unresolved external symbol __imp____glewUseProgram
+GuiBase.lib(RectangleRenderer.obj) : error LNK2001: unresolved external symbol __imp____glewValidateProgram
+GuiBase.lib(TextRenderer.obj) : error LNK2001: unresolved external symbol __imp____glewValidateProgram
+GuiBase.lib(IconRenderer.obj) : error LNK2001: unresolved external symbol __imp____glewValidateProgram
+GuiBase.lib(GUIRenderer.obj) : error LNK2001: unresolved external symbol __imp____glewValidateProgram
+GuiBase.lib(BezierRenderer.obj) : error LNK2001: unresolved external symbol __imp____glewValidateProgram
+GuiBase.lib(TextRenderer.obj) : error LNK2019: unresolved external symbol __imp____glewVertexAttribPointer referenced in function "public: void __thiscall SynGUI::TextRenderer::init(void)" (?init@TextRenderer@SynGUI@@QAEXXZ)
+GuiBase.lib(IconRenderer.obj) : error LNK2001: unresolved external symbol __imp____glewVertexAttribPointer
+GuiBase.lib(GUIRenderer.obj) : error LNK2001: unresolved external symbol __imp____glewVertexAttribPointer
+GuiBase.lib(RectangleRenderer.obj) : error LNK2001: unresolved external symbol __imp____glewVertexAttribPointer
+GuiBase.lib(RectangleRenderer.obj) : error LNK2001: unresolved external symbol __imp____glewBindVertexArray
+GuiBase.lib(TextRenderer.obj) : error LNK2001: unresolved external symbol __imp____glewBindVertexArray
+GuiBase.lib(IconRenderer.obj) : error LNK2001: unresolved external symbol __imp____glewBindVertexArray
+GuiBase.lib(GUIRenderer.obj) : error LNK2001: unresolved external symbol __imp____glewBindVertexArray
+GuiBase.lib(BezierRenderer.obj) : error LNK2001: unresolved external symbol __imp____glewBindVertexArray
+GuiBase.lib(RectangleRenderer.obj) : error LNK2001: unresolved external symbol __imp____glewDeleteVertexArrays
+GuiBase.lib(TextRenderer.obj) : error LNK2001: unresolved external symbol __imp____glewDeleteVertexArrays
+GuiBase.lib(IconRenderer.obj) : error LNK2001: unresolved external symbol __imp____glewDeleteVertexArrays
+GuiBase.lib(GUIRenderer.obj) : error LNK2001: unresolved external symbol __imp____glewDeleteVertexArrays
+GuiBase.lib(BezierRenderer.obj) : error LNK2001: unresolved external symbol __imp____glewDeleteVertexArrays
+GuiBase.lib(RectangleRenderer.obj) : error LNK2001: unresolved external symbol __imp____glewGenVertexArrays
+GuiBase.lib(TextRenderer.obj) : error LNK2001: unresolved external symbol __imp____glewGenVertexArrays
+GuiBase.lib(IconRenderer.obj) : error LNK2001: unresolved external symbol __imp____glewGenVertexArrays
+GuiBase.lib(GUIRenderer.obj) : error LNK2001: unresolved external symbol __imp____glewGenVertexArrays
+GuiBase.lib(BezierRenderer.obj) : error LNK2001: unresolved external symbol __imp____glewGenVertexArrays
+GuiBase.lib(GUIRenderer.obj) : error LNK2019: unresolved external symbol __imp____glewBindFramebuffer referenced in function "public: void __thiscall GUIRenderer::init(int,int)" (?init@GUIRenderer@@QAEXHH@Z)
+GuiBase.lib(GUIRenderer.obj) : error LNK2019: unresolved external symbol __imp____glewBindRenderbuffer referenced in function "public: void __thiscall GUIRenderer::init(int,int)" (?init@GUIRenderer@@QAEXHH@Z)
+GuiBase.lib(GUIRenderer.obj) : error LNK2019: unresolved external symbol __imp____glewCheckFramebufferStatus referenced in function "public: void __thiscall GUIRenderer::init(int,int)" (?init@GUIRenderer@@QAEXHH@Z)
+GuiBase.lib(GUIRenderer.obj) : error LNK2019: unresolved external symbol __imp____glewDeleteFramebuffers referenced in function "public: void __thiscall GUIRenderer::deinit(void)" (?deinit@GUIRenderer@@QAEXXZ)
+GuiBase.lib(GUIRenderer.obj) : error LNK2019: unresolved external symbol __imp____glewDeleteRenderbuffers referenced in function "public: void __thiscall GUIRenderer::deinit(void)" (?deinit@GUIRenderer@@QAEXXZ)
+GuiBase.lib(GUIRenderer.obj) : error LNK2019: unresolved external symbol __imp____glewFramebufferRenderbuffer referenced in function "public: void __thiscall GUIRenderer::init(int,int)" (?init@GUIRenderer@@QAEXHH@Z)
+GuiBase.lib(GUIRenderer.obj) : error LNK2019: unresolved external symbol __imp____glewFramebufferTexture2D referenced in function "public: void __thiscall GUIRenderer::init(int,int)" (?init@GUIRenderer@@QAEXHH@Z)
+GuiBase.lib(GUIRenderer.obj) : error LNK2019: unresolved external symbol __imp____glewGenFramebuffers referenced in function "public: void __thiscall GUIRenderer::init(int,int)" (?init@GUIRenderer@@QAEXHH@Z)
+GuiBase.lib(GUIRenderer.obj) : error LNK2019: unresolved external symbol __imp____glewGenRenderbuffers referenced in function "public: void __thiscall GUIRenderer::init(int,int)" (?init@GUIRenderer@@QAEXHH@Z)
+GuiBase.lib(GUIRenderer.obj) : error LNK2019: unresolved external symbol __imp____glewRenderbufferStorage referenced in function "public: void __thiscall GUIRenderer::init(int,int)" (?init@GUIRenderer@@QAEXHH@Z)
+GuiBase.lib(BezierRenderer.obj) : error LNK2019: unresolved external symbol __imp____glewUniform1f referenced in function "public: void __thiscall BezierRenderer::render(void)" (?render@BezierRenderer@@QAEXXZ)
+GuiBase.lib(BezierRenderer.obj) : error LNK2019: unresolved external symbol __imp____glewUniform2f referenced in function "public: void __thiscall BezierRenderer::render(void)" (?render@BezierRenderer@@QAEXXZ)
+GuiBase.lib(BezierRenderer.obj) : error LNK2019: unresolved external symbol __imp____glewUniform3f referenced in function "public: void __thiscall BezierRenderer::render(void)" (?render@BezierRenderer@@QAEXXZ)
+GuiBase.lib(BezierRenderer.obj) : error LNK2019: unresolved external symbol __imp____glewBindBufferBase referenced in function "public: void __thiscall BezierRenderer::render(void)" (?render@BezierRenderer@@QAEXXZ)
+GuiBase.lib(RectangleRenderer.obj) : error LNK2019: unresolved external symbol __imp____glewDrawArraysInstanced referenced in function "public: void __thiscall SynGUI::RectangleRenderer::render(void)" (?render@RectangleRenderer@SynGUI@@QAEXXZ)
+GuiBase.lib(RectangleRenderer.obj) : error LNK2019: unresolved external symbol __imp____glewVertexAttribDivisor referenced in function "protected: void __thiscall SynGUI::RectangleRenderer::addRectangleToBuffer(class SynGUI::Rectangle *)" (?addRectangleToBuffer@RectangleRenderer@SynGUI@@IAEXPAVRectangle@2@@Z)
+D:\Work\ARPM Internship\ImGUI\GuiBase\bin\\glew32.lib : warning LNK4272: library machine type 'x64' conflicts with target machine type 'x86'
+D:\Work\ARPM Internship\ImGUI\GuiBase\Debug\GUICLR.dll : fatal error LNK1120: 48 unresolved externals
